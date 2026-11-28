@@ -93,6 +93,7 @@ int ha_vdb_mysql_storage::records(ha_rows *num_rows) {
   if (c == nullptr) return err;
   vdb::Count m;
   m.set_table(tid);
+  *m.mutable_facts() = lock_facts;
   vdb::CountReply r;
   vdb::Error e;
   int rc = c->call(vdb_proto::OP_COUNT, m, &r, &e);

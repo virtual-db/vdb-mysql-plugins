@@ -29,7 +29,7 @@ int ha_vdb_mysql_storage::open_ordered(const vdb::Range *range, bool back) {
   m.set_backward(back);
   for (uint32_t col : cols) m.add_columns(col);
   m.set_pushed(pushed);
-  m.set_lock(static_cast<vdb::LockMode>(lock_mode));
+  *m.mutable_facts() = lock_facts;
   vdb::ScanOpenReply r;
   vdb::Error e;
   int rc = c->call(vdb_proto::OP_SCAN_OPEN, m, &r, &e);
