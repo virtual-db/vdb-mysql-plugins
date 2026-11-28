@@ -75,7 +75,7 @@ int ha_vdb_mysql_storage::rnd_init(bool scan) {
   m.set_kind(vdb::SCAN_UNORDERED);
   set_columns(&m, cols);
   m.set_pushed(pushed);
-  m.set_lock(static_cast<vdb::LockMode>(lock_mode));
+  *m.mutable_facts() = lock_facts;
   vdb::ScanOpenReply r;
   vdb::Error e;
   int rc = c->call(vdb_proto::OP_SCAN_OPEN, m, &r, &e);
@@ -181,16 +181,16 @@ void ha_vdb_mysql_storage::position(const uchar *record) {
 
 /* unlock_row: mysqld found that the row a locking read just returned does
    not match the WHERE, and asks the engine to release that row's lock
-   (Source scaling plan 03, L3). vdb.so forwards the call for every row a
-   locking read returned (a plain read asked for no lock, so there is none to
-   name). vdb-mysql-engine decides whether anything is released, by
-   InnoDB's rule (only at READ COMMITTED and READ UNCOMMITTED), and
-   vdb-core's lock table keeps a lock the transaction held before the
-   statement.
+   (Source scaling plan 03, L3). vdb.so forwards the call for a row whose
+   reference vdb-mysql marked new_lock: the read newly created that row's
+   lock (a plain read, or a lock the transaction already held, has nothing
+   to release). vdb-mysql-engine decides whether anything is released, by
+   InnoDB's rule (only at READ COMMITTED and READ UNCOMMITTED, only that
+   lock).
    unlock_row returns nothing, so a failed request is ignored: the lock then
    stays until commit, which is stricter, never wrong. */
 void ha_vdb_mysql_storage::unlock_row() {
-  if (lock_mode == vdb::LOCK_NONE) return;
+  if (cur_ref.new_lock() == vdb::LOCK_NONE) return;
   int err = 0;
   Vdb_conn *c = conn(&err);
   if (c == nullptr) return;
@@ -236,7 +236,7 @@ int ha_vdb_mysql_storage::read_position(uchar *buf, const uchar *pos) {
   m.set_index(identity);
   make_range_key(identity, pos, k->key_length, k->user_defined_key_parts, m.add_keys());
   for (uint32_t col : cols) m.add_columns(col);
-  m.set_lock(static_cast<vdb::LockMode>(lock_mode));
+  *m.mutable_facts() = lock_facts;
   vdb::LookupReply r;
   vdb::Error e;
   int rc = c->call(vdb_proto::OP_LOOKUP, m, &r, &e);
@@ -290,7 +290,7 @@ int ha_vdb_mysql_storage::lookup(uint idx, const std::vector<vdb::Key> &keys, uc
   m.set_index(idx);
   for (const auto &k : keys) *m.add_keys() = k;
   for (uint32_t col : cols) m.add_columns(col);
-  m.set_lock(static_cast<vdb::LockMode>(lock_mode));
+  *m.mutable_facts() = lock_facts;
   vdb::LookupReply r;
   vdb::Error e;
   int rc = c->call(vdb_proto::OP_LOOKUP, m, &r, &e);

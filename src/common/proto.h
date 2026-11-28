@@ -13,7 +13,7 @@
 namespace vdb_proto {
 
 /* The protocol version this library speaks. */
-constexpr uint32_t kVersion = 1;
+constexpr uint32_t kVersion = 2;
 /* The largest body accepted: 64 MiB. */
 constexpr uint32_t kMaxBody = 64u << 20;
 
