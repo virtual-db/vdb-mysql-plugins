@@ -6,6 +6,7 @@
 #ifndef VDB_STORAGE_HA_VDB_H
 #define VDB_STORAGE_HA_VDB_H
 
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -13,6 +14,7 @@
 #include "my_base.h"
 #include "sql/handler.h"
 #include "storage/vdb/common/conn.h"
+#include "storage/vdb/common/counters.h"
 #include "thr_lock.h"
 
 /* Shared per table: MySQL's table lock structure. */
@@ -21,7 +23,18 @@ class Vdb_share : public Handler_share {
   THR_LOCK lock;
   Vdb_share() { thr_lock_init(&lock); }
   ~Vdb_share() override { thr_lock_delete(&lock); }
+  Vdb_share(const Vdb_share &) = delete;
+  Vdb_share &operator=(const Vdb_share &) = delete;
+  Vdb_share(Vdb_share &&) = delete;
+  Vdb_share &operator=(Vdb_share &&) = delete;
 };
+
+/* A record buffer from mysqld's allocator (my_malloc), freed with my_free
+   when its owner goes away. */
+struct Vdb_my_free {
+  void operator()(uchar *p) const { my_free(p); }
+};
+using Vdb_record_buf = std::unique_ptr<uchar, Vdb_my_free>;
 
 /* One cursor's batch from vdb-mysql. */
 struct Vdb_rows {
@@ -39,14 +52,17 @@ struct Vdb_rows {
 /* Engine status counters (SHOW GLOBAL STATUS LIKE 'vdb%'). */
 extern unsigned long long vdb_st_requests, vdb_st_rows_received, vdb_st_rows_sent, vdb_st_bytes_received,
     vdb_st_lock_waits, vdb_st_order_violations;
-inline void vdb_bump(unsigned long long &c, unsigned long long n = 1) { __atomic_add_fetch(&c, n, __ATOMIC_RELAXED); }
 
 class Field_blob;
 
 class ha_vdb_mysql_storage : public handler {
  public:
   ha_vdb_mysql_storage(handlerton *hton, TABLE_SHARE *share);
-  ~ha_vdb_mysql_storage() override;
+  ~ha_vdb_mysql_storage() override = default;
+  ha_vdb_mysql_storage(const ha_vdb_mysql_storage &) = delete;
+  ha_vdb_mysql_storage &operator=(const ha_vdb_mysql_storage &) = delete;
+  ha_vdb_mysql_storage(ha_vdb_mysql_storage &&) = delete;
+  ha_vdb_mysql_storage &operator=(ha_vdb_mysql_storage &&) = delete;
 
   /* ── ha_vdb.cc ── */
   const char *table_type() const override { return "vdb_mysql_storage"; }
@@ -155,7 +171,7 @@ class ha_vdb_mysql_storage : public handler {
   std::string prev_src, prev_dlt;    // last images, for the order check
   bool have_src_head = false, have_dlt_head = false;
   std::string src_img, dlt_img;
-  uchar *src_head = nullptr, *dlt_head = nullptr;  // each cursor's next row, decoded once
+  Vdb_record_buf src_head, dlt_head;  // each cursor's next row, decoded once
   std::string lookup_cont;
   uint32_t last_keyidx = 0;
   double batch_cost = 1.0;
@@ -176,7 +192,7 @@ class ha_vdb_mysql_storage : public handler {
   bool mrr_own = false;
   std::vector<char *> mrr_ptrs;
 
-  uchar *scratch = nullptr;  // a record buffer for keys and images
+  Vdb_record_buf scratch;  // a record buffer for keys and images
 
   /* Values of BLOB, TEXT and JSON fields, per record buffer and field. */
   std::unordered_map<const uchar *, std::vector<std::string>> blob_store;
@@ -184,7 +200,7 @@ class ha_vdb_mysql_storage : public handler {
   /* ── helpers (ha_vdb.cc, rows.cc, keys.cc, scan.cc) ── */
   Vdb_conn *conn(int *err);
   int begin(THD *thd);
-  int detach(uint8_t op, const google::protobuf::MessageLite &m, google::protobuf::MessageLite *reply);
+  int detach(vdb_proto::Op op, const google::protobuf::MessageLite &m, google::protobuf::MessageLite *reply);
   int fail(int rc, const vdb::Error &e);
   int table_open();
   void pick_columns(bool all);

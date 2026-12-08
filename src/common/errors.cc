@@ -5,7 +5,7 @@
 
 int vdb_ha_error(const vdb::Error &e, std::string *msg, unsigned *errkey) {
   *msg = e.message();
-  switch (e.code()) {
+  switch (static_cast<vdb_proto::Code>(e.code())) {
     case vdb_proto::E_DUPLICATE_KEY:
       if (errkey) *errkey = e.index();
       return HA_ERR_FOUND_DUPP_KEY;

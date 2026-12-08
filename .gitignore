@@ -2,3 +2,6 @@ build/out/
 /build-*/
 *.so
 .DS_Store
+# IDE files (docs/ide.md)
+/compile_commands.json
+/.cache/

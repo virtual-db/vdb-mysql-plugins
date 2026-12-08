@@ -8,7 +8,7 @@
 
 class Field;
 struct TABLE;
-struct KEY_PART_INFO;
+class KEY_PART_INFO;
 class THD;
 namespace dd {
 class Table;

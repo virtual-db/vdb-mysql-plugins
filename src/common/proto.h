@@ -7,6 +7,7 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 
 #include "vdb.pb.h"
 
@@ -17,7 +18,10 @@ constexpr uint32_t kVersion = 1;
 /* The largest body accepted: 64 MiB. */
 constexpr uint32_t kMaxBody = 64u << 20;
 
-enum Op : uint8_t {
+/* The op code of a frame. A scoped enum, so only a named op can be sent;
+   `using enum` keeps the short names (vdb_proto::OP_HELLO). The values are
+   the wire format and never change. */
+enum class Op : uint8_t {
   OP_HELLO = 0x01,
   OP_TABLE_OPEN = 0x10,
   OP_STMT_BEGIN = 0x11,
@@ -63,11 +67,18 @@ enum Op : uint8_t {
   OP_WAITING = 0xFE,
   OP_ERROR = 0xFF,
 };
+using enum Op;
 
 constexpr uint8_t kReplyBit = 0x80;
 
+/* Whether a frame's op is the reply to a request with op (the request's op
+   with kReplyBit set). */
+constexpr bool is_reply_to(Op got, Op req) {
+  return static_cast<uint8_t>(got) == (static_cast<uint8_t>(req) | kReplyBit);
+}
+
 /* Error codes: the core's (types.ErrorCode) and the protocol's. */
-enum Code : uint32_t {
+enum class Code : uint32_t {
   E_DUPLICATE_KEY = 1,
   E_NO_REFERENCED_ROW = 2,
   E_ROW_IS_REFERENCED = 3,
@@ -84,17 +95,22 @@ enum Code : uint32_t {
   E_VERSION = 1001,
   E_UNAVAILABLE = 1002,
 };
+using enum Code;
+
+/* Whether an error code is the protocol's own (the connection is then unusable). */
+constexpr bool is_protocol_error(uint32_t code) { return code >= static_cast<uint32_t>(E_PROTOCOL); }
 
 /* Write one frame to fd: op, little-endian length, body. Returns false on
    any write error. */
-bool write_frame(int fd, uint8_t op, const std::string &body);
+bool write_frame(int fd, Op op, const std::string &body);
 
-/* Read one frame from fd. Returns false on any read error or oversize body. */
-bool read_frame(int fd, uint8_t *op, std::string *body);
+/* Read one frame from fd. Returns false on any read error or oversize body.
+ *op is whatever byte arrived; the caller checks it is one it expects. */
+bool read_frame(int fd, Op *op, std::string *body);
 
 /* The text-value encoding of keys and Source keys: per value a 4-byte
    little-endian length (0xFFFFFFFF for NULL) and the bytes. */
-void put_value(std::string *out, const char *p, size_t n);
+void put_value(std::string *out, std::string_view v);
 void put_null(std::string *out);
 
 }  // namespace vdb_proto

@@ -3,6 +3,8 @@
    implementation plan doc 08 §3.2, §3.3). */
 #include "storage/vdb/common/session.h"
 
+#include <memory>
+
 #include "mysql/plugin.h"
 #include "sql/auth/sql_security_ctx.h"
 #include "sql/handler.h"
@@ -16,23 +18,25 @@
 
 handlerton *vdb_hton = nullptr;
 
+/* mysqld's per-session slot holds a plain pointer: the session is handed to
+   it on creation and taken back (and freed) by vdb_free_session. */
 Vdb_session *vdb_get_session(THD *thd) {
   auto *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
   if (s == nullptr) {
-    s = new Vdb_session();
-    thd_set_ha_data(thd, vdb_hton, s);
+    auto owned = std::make_unique<Vdb_session>();
+    s = owned.get();
+    thd_set_ha_data(thd, vdb_hton, owned.release());
   }
   return s;
 }
 
 void vdb_free_session(THD *thd) {
-  auto *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
+  const std::unique_ptr<Vdb_session> s(static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton)));
   if (s == nullptr) return;
   if (s->conn.is_open()) {
-    vdb::Empty req;
+    const vdb::Empty req;
     s->conn.call(vdb_proto::OP_SESSION_END, req, nullptr, nullptr);
   }
-  delete s;
   thd_set_ha_data(thd, vdb_hton, nullptr);
 }
 
@@ -48,7 +52,7 @@ Vdb_conn *vdb_data_conn(THD *thd, std::string *err) {
 bool vdb_is_control(THD *thd) {
   const Security_context *sc = thd->security_context();
   if (sc == nullptr) return false;
-  LEX_CSTRING u = sc->priv_user(), h = sc->priv_host();
+  const LEX_CSTRING u = sc->priv_user(), h = sc->priv_host();
   return u.length == 9 && memcmp(u.str, "vdb_admin", 9) == 0 && h.length == 9 && memcmp(h.str, "localhost", 9) == 0;
 }
 
@@ -79,7 +83,7 @@ int vdb_begin_statement(THD *thd, std::string *msg) {
   if (!s->stmt_open || s->stmt_query_id != static_cast<uint64_t>(thd->query_id)) {
     vdb::StmtBegin m;
     const Security_context *sc = thd->security_context();
-    LEX_CSTRING u = sc->priv_user(), h = sc->priv_host();
+    const LEX_CSTRING u = sc->priv_user(), h = sc->priv_host();
     m.set_account(std::string("'") + std::string(u.str, u.length) + "'@'" + std::string(h.str, h.length) + "'");
     if (thd->db().str) m.set_database(thd->db().str, thd->db().length);
     m.set_control(vdb_is_control(thd));
@@ -102,7 +106,7 @@ int vdb_begin_statement(THD *thd, std::string *msg) {
     vdb::StmtBeginReply r;
     vdb::Error e;
     s->keep_unmatched_locks = false;
-    int rc = c->call(vdb_proto::OP_STMT_BEGIN, m, &r, &e);
+    const int rc = c->call(vdb_proto::OP_STMT_BEGIN, m, &r, &e);
     if (rc < 0) return vdb_unavailable(msg);
     if (rc > 0) return vdb_ha_error(e, msg, nullptr);
     s->keep_unmatched_locks = r.keep_unmatched_locks();

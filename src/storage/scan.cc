@@ -26,7 +26,7 @@ void ha_vdb_mysql_storage::add_key_columns(uint idx) {
     if (k >= table->s->keys) return;
     KEY *key = &table->key_info[k];
     for (uint i = 0; i < key->user_defined_key_parts; i++) {
-      uint c = key->key_part[i].fieldnr - 1;
+      const uint c = key->key_part[i].fieldnr - 1;
       if (std::find(cols.begin(), cols.end(), c) == cols.end()) cols.push_back(c);
     }
   };
@@ -58,7 +58,7 @@ int ha_vdb_mysql_storage::scan_close() {
 }
 
 static void set_columns(vdb::ScanOpen *m, const std::vector<uint32_t> &cols) {
-  for (uint32_t c : cols) m->add_columns(c);
+  for (const uint32_t c : cols) m->add_columns(c);
 }
 
 int ha_vdb_mysql_storage::rnd_init(bool scan) {
@@ -79,7 +79,7 @@ int ha_vdb_mysql_storage::rnd_init(bool scan) {
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::ScanOpenReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_SCAN_OPEN, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_SCAN_OPEN, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   scan_id = r.scan();
@@ -100,7 +100,7 @@ int ha_vdb_mysql_storage::fetch_more(Vdb_rows *rows, vdb::CursorKind k) {
     vdb::LookupNext m;
     m.set_continuation(lookup_cont);
     vdb::LookupReply r;
-    int rc = c->call(vdb_proto::OP_LOOKUP_NEXT, m, &r, &e);
+    const int rc = c->call(vdb_proto::OP_LOOKUP_NEXT, m, &r, &e);
     vdb_bump(vdb_st_requests);
     if (rc != 0) return fail(rc, e);
     rows->batch = r.batch();
@@ -113,7 +113,7 @@ int ha_vdb_mysql_storage::fetch_more(Vdb_rows *rows, vdb::CursorKind k) {
   m.set_scan(scan_id);
   m.set_cursor(k);
   vdb::ScanNextReply r;
-  int rc = c->call(vdb_proto::OP_SCAN_NEXT, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_SCAN_NEXT, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   rows->batch = r.batch();
@@ -128,12 +128,12 @@ int ha_vdb_mysql_storage::next_unordered(uchar *buf) {
   for (;;) {
     if (!merged.more()) {
       if (merged.end && lookup_cont.empty()) return HA_ERR_END_OF_FILE;
-      if (int e = fetch_more(&merged, vdb::CURSOR_MERGED)) return e;
+      if (const int e = fetch_more(&merged, vdb::CURSOR_MERGED)) return e;
       if (!merged.more() && merged.end) return HA_ERR_END_OF_FILE;
       continue;
     }
-    int i = merged.pos++;
-    if (int e = decode_row(merged.batch.rows(i), buf)) return e;
+    const int i = merged.pos++;
+    if (const int e = decode_row(merged.batch.rows(i), buf)) return e;
     const vdb::RowRef &ref = merged.batch.refs(i);
     if (ref.origin() == vdb::ORIGIN_SOURCE && shadowed(buf)) continue;
     last_keyidx = i < merged.batch.key_idx_size() ? merged.batch.key_idx(i) : 0;
@@ -142,10 +142,7 @@ int ha_vdb_mysql_storage::next_unordered(uchar *buf) {
   }
 }
 
-int ha_vdb_mysql_storage::rnd_next(uchar *buf) {
-  int e = next_unordered(buf);
-  return e;
-}
+int ha_vdb_mysql_storage::rnd_next(uchar *buf) { return next_unordered(buf); }
 
 int ha_vdb_mysql_storage::rnd_end() { return scan_close(); }
 
@@ -206,22 +203,22 @@ void ha_vdb_mysql_storage::unlock_row() {
 }
 
 int ha_vdb_mysql_storage::rnd_pos(uchar *buf, uchar *pos) {
-  std::vector<uint32_t> saved = cols;
+  const std::vector<uint32_t> saved = cols;
   cols.clear();
   for (uint i = 0; i < table->s->fields; i++) cols.push_back(i);
-  int e = identity != MAX_KEY ? read_position(buf, pos) : read_saved(buf, pos);
+  const int e = identity != MAX_KEY ? read_position(buf, pos) : read_saved(buf, pos);
   cols = saved;
   return e;
 }
 
 /* A keyless table's position: its saved row. */
 int ha_vdb_mysql_storage::read_saved(uchar *buf, const uchar *pos) {
-  uint64_t n;
+  uint64_t n = 0;
   memcpy(&n, pos, sizeof(n));
   if (n >= pos_rows.size()) return HA_ERR_KEY_NOT_FOUND;
   vdb::Row r;
   r.ParseFromString(pos_rows[n]);
-  int e = decode_row(r, buf);
+  const int e = decode_row(r, buf);
   remember(pos_refs[n]);
   return e;
 }
@@ -239,11 +236,11 @@ int ha_vdb_mysql_storage::read_position(uchar *buf, const uchar *pos) {
   m.set_version(tversion);
   m.set_index(identity);
   make_range_key(identity, pos, k->key_length, k->user_defined_key_parts, m.add_keys());
-  for (uint32_t col : cols) m.add_columns(col);
+  for (const uint32_t col : cols) m.add_columns(col);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::LookupReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_LOOKUP, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_LOOKUP, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   std::vector<std::string> saved_shadows;
@@ -251,7 +248,7 @@ int ha_vdb_mysql_storage::read_position(uchar *buf, const uchar *pos) {
   take_shadows(r.shadow_images(), &shadows);
   int out = HA_ERR_KEY_NOT_FOUND;
   for (int i = 0; i < r.batch().rows_size(); i++) {
-    if (int d = decode_row(r.batch().rows(i), buf)) {
+    if (const int d = decode_row(r.batch().rows(i), buf)) {
       out = d;
       break;
     }
@@ -293,11 +290,11 @@ int ha_vdb_mysql_storage::lookup(uint idx, const std::vector<vdb::Key> &keys, uc
   m.set_version(tversion);
   m.set_index(idx);
   for (const auto &k : keys) *m.add_keys() = k;
-  for (uint32_t col : cols) m.add_columns(col);
+  for (const uint32_t col : cols) m.add_columns(col);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::LookupReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_LOOKUP, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_LOOKUP, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   merged.batch = r.batch();
@@ -322,14 +319,14 @@ static void set_bound(vdb::Range *r, bool low, const vdb::Key &k, uint parts, bo
 }
 
 int ha_vdb_mysql_storage::index_read_map(uchar *buf, const uchar *key, key_part_map kpm, enum ha_rkey_function f) {
-  uint key_len;
-  uint parts = parts_of(active_index, kpm, key, &key_len);
+  uint key_len = 0;
+  const uint parts = parts_of(active_index, kpm, key, &key_len);
   KEY *k = &table->key_info[active_index];
   vdb::Key vk;
   make_range_key(active_index, key, key_len, parts, &vk);
   if (f == HA_READ_KEY_EXACT && (k->flags & HA_NOSAME) && parts == k->user_defined_key_parts) {
-    std::vector<vdb::Key> keys{vk};
-    int e = lookup(active_index, keys, buf);
+    const std::vector<vdb::Key> keys{vk};
+    const int e = lookup(active_index, keys, buf);
     return e == HA_ERR_END_OF_FILE ? HA_ERR_KEY_NOT_FOUND : e;
   }
   vdb::Range r;
@@ -362,8 +359,8 @@ int ha_vdb_mysql_storage::index_read_map(uchar *buf, const uchar *key, key_part_
     default:
       return HA_ERR_WRONG_COMMAND;
   }
-  if (int e = open_ordered(&r, back)) return e;
-  int e = next_ordered(buf);
+  if (const int e = open_ordered(&r, back)) return e;
+  const int e = next_ordered(buf);
   if (e == HA_ERR_END_OF_FILE && f == HA_READ_KEY_EXACT) return HA_ERR_KEY_NOT_FOUND;
   return e;
 }
@@ -373,12 +370,12 @@ int ha_vdb_mysql_storage::index_read_last_map(uchar *buf, const uchar *key, key_
 }
 
 int ha_vdb_mysql_storage::index_first(uchar *buf) {
-  if (int e = open_ordered(nullptr, false)) return e;
+  if (const int e = open_ordered(nullptr, false)) return e;
   return next_ordered(buf);
 }
 
 int ha_vdb_mysql_storage::index_last(uchar *buf) {
-  if (int e = open_ordered(nullptr, true)) return e;
+  if (const int e = open_ordered(nullptr, true)) return e;
   return next_ordered(buf);
 }
 
@@ -396,7 +393,7 @@ int ha_vdb_mysql_storage::index_prev(uchar *buf) {
 }
 
 int ha_vdb_mysql_storage::index_next_same(uchar *buf, const uchar *key, uint keylen) {
-  int e = index_next(buf);
+  const int e = index_next(buf);
   if (e == 0 && key_cmp_if_same(table, key, active_index, keylen)) return HA_ERR_END_OF_FILE;
   return e;
 }
@@ -411,20 +408,20 @@ int ha_vdb_mysql_storage::read_range_first(const key_range *start, const key_ran
   vdb::Range r;
   if (start) {
     vdb::Key vk;
-    uint len;
-    uint parts = parts_of(active_index, start->keypart_map, start->key, &len);
+    uint len = 0;
+    const uint parts = parts_of(active_index, start->keypart_map, start->key, &len);
     make_range_key(active_index, start->key, len, parts, &vk);
     set_bound(&r, true, vk, parts, start->flag != HA_READ_AFTER_KEY);
   }
   if (end) {
     vdb::Key vk;
-    uint len;
-    uint parts = parts_of(active_index, end->keypart_map, end->key, &len);
+    uint len = 0;
+    const uint parts = parts_of(active_index, end->keypart_map, end->key, &len);
     make_range_key(active_index, end->key, len, parts, &vk);
     set_bound(&r, false, vk, parts, end->flag == HA_READ_AFTER_KEY);
   }
-  if (int e = open_ordered(&r, false)) return e;
-  int e = next_ordered(table->record[0]);
+  if (const int e = open_ordered(&r, false)) return e;
+  const int e = next_ordered(table->record[0]);
   if (e == 0 && end_range && compare_key(end_range) > 0) return HA_ERR_END_OF_FILE;
   return e;
 }

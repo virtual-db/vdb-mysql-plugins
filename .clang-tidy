@@ -1,0 +1,62 @@
+# clang-tidy checks for src/. IDEs that use clangd (VS Code, CLion, Zed, ...)
+# read this file and show these checks as you type, once compile_commands.json
+# is in place (docs/ide.md). Every check below passes on src/ today.
+#
+# Turned off, and why:
+#   bugprone-easily-swappable-parameters  MySQL's handler API fixes the signatures
+#   bugprone-narrowing-conversions        MySQL's API mixes uint, ulong and size_t
+#   misc-include-cleaner                  MySQL headers do not follow include-what-you-use
+#   misc-header-include-cycle             reports cycles inside MySQL's own headers
+#   misc-non-private-member-variables-in-classes  the handler's state is shared by
+#                                         its .cc files on purpose (ha_vdb.h)
+#   misc-use-anonymous-namespace          plug-in entry points are file-static by
+#                                         MySQL's convention
+#   modernize-use-trailing-return-type    style only
+#   modernize-avoid-c-arrays              MySQL's plug-in declarations are C arrays
+#   performance-enum-size                 the op and error enums keep the types
+#                                         vdb-mysql-engine's protocol uses
+#   readability-named-parameter           an unnamed parameter says "unused"
+#   readability-identifier-length, readability-magic-numbers,
+#   readability-function-cognitive-complexity, readability-braces-around-statements,
+#   readability-implicit-bool-conversion, readability-isolate-declaration,
+#   readability-uppercase-literal-suffix  style only; MySQL's own code does the same
+---
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  cert-err33-c,
+  cert-err58-cpp,
+  clang-analyzer-*,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-pro-type-member-init,
+  cppcoreguidelines-special-member-functions,
+  cppcoreguidelines-prefer-member-initializer,
+  cppcoreguidelines-virtual-class-destructor,
+  cppcoreguidelines-slicing,
+  misc-*,
+  -misc-include-cleaner,
+  -misc-header-include-cycle,
+  -misc-non-private-member-variables-in-classes,
+  -misc-no-recursion,
+  -misc-use-anonymous-namespace,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -modernize-avoid-c-arrays,
+  -modernize-use-nodiscard,
+  performance-*,
+  -performance-enum-size,
+  readability-*,
+  -readability-named-parameter,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -readability-braces-around-statements,
+  -readability-implicit-bool-conversion,
+  -readability-uppercase-literal-suffix,
+  -readability-isolate-declaration,
+  -readability-avoid-unconditional-preprocessor-if
+WarningsAsErrors: ''
+HeaderFilterRegex: 'storage/vdb/|src/(auth|common|statements|storage)/'
+FormatStyle: file

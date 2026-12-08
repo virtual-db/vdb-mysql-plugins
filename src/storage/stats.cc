@@ -42,7 +42,7 @@ int ha_vdb_mysql_storage::info(uint flag) {
   }
   if (!(flag & (HA_STATUS_VARIABLE | HA_STATUS_CONST))) return 0;
   if (tid == 0) {
-    if (int e = table_open()) return e;
+    if (const int e = table_open()) return e;
   }
   int err = 0;
   Vdb_conn *c = conn(&err);
@@ -57,7 +57,7 @@ int ha_vdb_mysql_storage::info(uint flag) {
   m.set_whole_table_delete((flag & HA_STATUS_NO_LOCK) && whole_table_delete(ha_thd()));
   vdb::StatsReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_STATS, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_STATS, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   /* An estimate is never below 2, so the optimizer never treats the table as a
@@ -72,7 +72,7 @@ int ha_vdb_mysql_storage::info(uint flag) {
     if (ix.index() >= table->s->keys) continue;
     KEY *key = &table->key_info[ix.index()];
     for (int j = 0; j < ix.rec_per_key_size() && j < static_cast<int>(key->user_defined_key_parts); j++) {
-      rec_per_key_t rpk = static_cast<rec_per_key_t>(ix.rec_per_key(j));
+      auto rpk = static_cast<rec_per_key_t>(ix.rec_per_key(j));
       if (rpk < 1.0f) rpk = 1.0f;
       key->set_records_per_key(j, rpk);
       key->rec_per_key[j] = static_cast<ulong>(rpk);
@@ -87,7 +87,7 @@ int ha_vdb_mysql_storage::info(uint flag) {
 }
 
 int ha_vdb_mysql_storage::records(ha_rows *num_rows) {
-  if (int e = begin(ha_thd())) return e;
+  if (const int e = begin(ha_thd())) return e;
   int err = 0;
   Vdb_conn *c = conn(&err);
   if (c == nullptr) return err;
@@ -95,7 +95,7 @@ int ha_vdb_mysql_storage::records(ha_rows *num_rows) {
   m.set_table(tid);
   vdb::CountReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_COUNT, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_COUNT, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   if (r.declined()) return handler::records(num_rows);
@@ -111,18 +111,18 @@ ha_rows ha_vdb_mysql_storage::records_in_range(uint inx, key_range *min_key, key
   m.set_table(tid);
   m.set_index(inx);
   vdb::Range *r = m.mutable_range();
-  uint saved = active_index;
+  const uint saved = active_index;
   active_index = inx;
   if (min_key) {
-    uint len;
-    uint parts = parts_of(inx, min_key->keypart_map, min_key->key, &len);
+    uint len = 0;
+    const uint parts = parts_of(inx, min_key->keypart_map, min_key->key, &len);
     make_range_key(inx, min_key->key, len, parts, r->mutable_low());
     r->set_low_incl(min_key->flag != HA_READ_AFTER_KEY);
     r->set_low_parts(parts);
   }
   if (max_key) {
-    uint len;
-    uint parts = parts_of(inx, max_key->keypart_map, max_key->key, &len);
+    uint len = 0;
+    const uint parts = parts_of(inx, max_key->keypart_map, max_key->key, &len);
     make_range_key(inx, max_key->key, len, parts, r->mutable_high());
     r->set_high_incl(max_key->flag == HA_READ_AFTER_KEY);
     r->set_high_parts(parts);

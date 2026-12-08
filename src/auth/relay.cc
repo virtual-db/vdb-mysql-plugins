@@ -24,12 +24,10 @@
 #include "storage/vdb/common/conn.h"
 #include "violite.h"
 
-extern Rsa_authentication_keys *g_caching_sha2_rsa_keys;
-
 namespace {
-const unsigned char kFastAuthSuccess = '\3';
-const unsigned char kPerformFullAuth = '\4';
-const unsigned char kRequestPublicKey = '\2';
+constexpr unsigned char kFastAuthSuccess = '\3';
+constexpr unsigned char kPerformFullAuth = '\4';
+constexpr unsigned char kRequestPublicKey = '\2';
 
 void wipe(std::string *s) {
   if (!s->empty()) memset(s->data(), 0, s->size());
@@ -48,9 +46,14 @@ int deny(uint32_t code, const std::string &msg) {
 struct Login {
   Vdb_conn conn;
   bool open = false;
+  Login() = default;
+  Login(const Login &) = delete;
+  Login &operator=(const Login &) = delete;
+  Login(Login &&) = delete;
+  Login &operator=(Login &&) = delete;
   ~Login() {
     if (open) {
-      vdb::Empty m;
+      const vdb::Empty m;
       conn.call(vdb_proto::OP_AUTH_ABORT, m, nullptr, nullptr);
     }
   }
@@ -62,13 +65,13 @@ int accept(const vdb::AuthReply &r, MYSQL_SERVER_AUTH_INFO *info, bool tls) {
      Unix socket does not count, as in stock MySQL. */
   if (r.require_ssl() && !tls) return CR_ERROR;
   strmake(info->authenticated_as, r.user().c_str(), sizeof(info->authenticated_as) - 1);
-  snprintf(info->external_user, sizeof(info->external_user), "%s", r.account().c_str());
+  strmake(info->external_user, r.account().c_str(), sizeof(info->external_user) - 1);
   return CR_OK;
 }
 }  // namespace
 
 int vdb_relay_authenticate(MYSQL_PLUGIN_VIO *vio, MYSQL_SERVER_AUTH_INFO *info, const char *method) {
-  MPVIO_EXT *mpvio = reinterpret_cast<MPVIO_EXT *>(vio);
+  auto *mpvio = reinterpret_cast<MPVIO_EXT *>(vio);
   const enum_vio_type vt = mpvio->protocol->get_vio()->type;
   const bool secure = is_secure_transport(vt), tls = vt == VIO_TYPE_SSL;
   Login login;
@@ -95,7 +98,7 @@ int vdb_relay_authenticate(MYSQL_PLUGIN_VIO *vio, MYSQL_SERVER_AUTH_INFO *info, 
     return CR_AUTH_HANDSHAKE;
   memcpy(mpvio->scramble, nonce, SCRAMBLE_LENGTH + 1);
 
-  unsigned char *pkt;
+  unsigned char *pkt = nullptr;
   int len = vio->read_packet(vio, &pkt);
   if (len < 0) return CR_AUTH_HANDSHAKE;
   const bool empty = len == 0 || (len == 1 && pkt[0] == 0);
@@ -118,7 +121,8 @@ int vdb_relay_authenticate(MYSQL_PLUGIN_VIO *vio, MYSQL_SERVER_AUTH_INFO *info, 
 
   /* The Source wants the password: the same exchange as stock mysqld on a cache miss. */
   if (vio->write_packet(vio, &kPerformFullAuth, 1)) return CR_AUTH_HANDSHAKE;
-  if ((len = vio->read_packet(vio, &pkt)) <= 0) return CR_AUTH_HANDSHAKE;
+  len = vio->read_packet(vio, &pkt);
+  if (len <= 0) return CR_AUTH_HANDSHAKE;
   std::string password;
   if (secure) {
     password.assign(reinterpret_cast<const char *>(pkt), strnlen(reinterpret_cast<const char *>(pkt), len));
@@ -130,9 +134,10 @@ int vdb_relay_authenticate(MYSQL_PLUGIN_VIO *vio, MYSQL_SERVER_AUTH_INFO *info, 
       const char *pem = keys->get_public_key_as_pem();
       if (vio->write_packet(vio, reinterpret_cast<const unsigned char *>(pem), static_cast<int>(strlen(pem))))
         return CR_ERROR;
-      if ((len = vio->read_packet(vio, &pkt)) <= 0) return CR_ERROR;
+      len = vio->read_packet(vio, &pkt);
+      if (len <= 0) return CR_ERROR;
     }
-    int cipher = keys->get_cipher_length();
+    const int cipher = keys->get_cipher_length();
     if (len != cipher || cipher > 1024) return CR_ERROR;
     unsigned char plain[1025];
     if (decrypt_RSA_private_key(pkt, cipher, plain, sizeof(plain) - 1, keys->get_private_key())) return CR_ERROR;
@@ -145,7 +150,7 @@ int vdb_relay_authenticate(MYSQL_PLUGIN_VIO *vio, MYSQL_SERVER_AUTH_INFO *info, 
   p.set_password(password);
   wipe(&password);
   vdb::AuthReply pr;
-  int rc = login.conn.call(vdb_proto::OP_AUTH_PASS, p, &pr, &e);
+  const int rc = login.conn.call(vdb_proto::OP_AUTH_PASS, p, &pr, &e);
   std::string *pw = p.mutable_password();
   wipe(pw);
   login.open = false;  // vdb-mysql closes the Source connection after a password step

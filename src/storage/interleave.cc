@@ -27,12 +27,12 @@ int ha_vdb_mysql_storage::open_ordered(const vdb::Range *range, bool back) {
   m.set_kind(active_index == identity ? vdb::SCAN_PRIMARY_RANGE : vdb::SCAN_INDEX_RANGE);
   if (range) *m.add_ranges() = *range;
   m.set_backward(back);
-  for (uint32_t col : cols) m.add_columns(col);
+  for (const uint32_t col : cols) m.add_columns(col);
   m.set_pushed(pushed);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::ScanOpenReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_SCAN_OPEN, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_SCAN_OPEN, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   scan_id = r.scan();
@@ -62,26 +62,26 @@ int ha_vdb_mysql_storage::next_ordered(uchar *buf) {
   for (;;) {
     if (!have_src_head) {
       if (src.more()) {
-        if (int e = decode_row(src.batch.rows(src.pos), src_head)) return e;
-        src_img = head_image(this, table, active_index, identity, src_head);
+        if (const int e = decode_row(src.batch.rows(src.pos), src_head.get())) return e;
+        src_img = head_image(this, table, active_index, identity, src_head.get());
         have_src_head = true;
       } else if (!src.end) {
-        if (int e = fetch_more(&src, vdb::CURSOR_SOURCE)) return e;
+        if (const int e = fetch_more(&src, vdb::CURSOR_SOURCE)) return e;
         continue;
       }
     }
     if (!have_dlt_head) {
       if (dlt.more()) {
-        if (int e = decode_row(dlt.batch.rows(dlt.pos), dlt_head)) return e;
-        dlt_img = head_image(this, table, active_index, identity, dlt_head);
+        if (const int e = decode_row(dlt.batch.rows(dlt.pos), dlt_head.get())) return e;
+        dlt_img = head_image(this, table, active_index, identity, dlt_head.get());
         have_dlt_head = true;
       } else if (!dlt.end) {
-        if (int e = fetch_more(&dlt, vdb::CURSOR_DELTA)) return e;
+        if (const int e = fetch_more(&dlt, vdb::CURSOR_DELTA)) return e;
         continue;
       }
     }
     if (!have_src_head && !have_dlt_head) return HA_ERR_END_OF_FILE;
-    bool take_src;
+    bool take_src = false;
     if (have_src_head && have_dlt_head) {
       int cmp = src_img.compare(dlt_img);
       if (backward) cmp = -cmp;
@@ -96,10 +96,10 @@ int ha_vdb_mysql_storage::next_ordered(uchar *buf) {
       take_src = have_src_head;
     }
     Vdb_rows &rows = take_src ? src : dlt;
-    std::string &img = take_src ? src_img : dlt_img;
+    std::string const &img = take_src ? src_img : dlt_img;
     std::string &prev = take_src ? prev_src : prev_dlt;
     if (!prev.empty()) {
-      int c = prev.compare(img);
+      const int c = prev.compare(img);
       if (backward ? c < 0 : c > 0) {
         vdb_bump(vdb_st_order_violations);
         err_msg = std::string("VDB: rows of index ") + table->key_info[active_index].name +
@@ -108,9 +108,9 @@ int ha_vdb_mysql_storage::next_ordered(uchar *buf) {
       }
     }
     prev = img;
-    int i = rows.pos++;
+    const int i = rows.pos++;
     (take_src ? have_src_head : have_dlt_head) = false;
-    copy_row(take_src ? src_head : dlt_head, buf);
+    copy_row(take_src ? src_head.get() : dlt_head.get(), buf);
     remember(rows.batch.refs(i));
     return 0;
   }

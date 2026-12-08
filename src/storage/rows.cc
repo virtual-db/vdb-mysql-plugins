@@ -34,7 +34,7 @@ my_timeval parse_unix(const std::string &s) {
 /* Store one batch row into buf: the values are in the order of cols. */
 int ha_vdb_mysql_storage::decode_row(const vdb::Row &row, uchar *buf) {
   memcpy(buf, table->s->default_values, table->s->null_bytes);
-  ptrdiff_t off = buf - table->record[0];
+  const ptrdiff_t off = buf - table->record[0];
   my_bitmap_map *old = dbug_tmp_use_all_columns(table, table->write_set);
   for (int i = 0; i < row.values_size() && i < static_cast<int>(cols.size()); i++) {
     Field *f = table->field[cols[i]];
@@ -45,7 +45,7 @@ int ha_vdb_mysql_storage::decode_row(const vdb::Row &row, uchar *buf) {
     } else {
       f->set_notnull();
       if (f->type() == MYSQL_TYPE_TIMESTAMP) {
-        my_timeval tv = parse_unix(v.b());
+        const my_timeval tv = parse_unix(v.b());
         f->store_timestamp(&tv);
       } else {
         if (f->is_flag_set(BLOB_FLAG) && buf != table->record[0]) {
@@ -102,8 +102,8 @@ void ha_vdb_mysql_storage::keep_blob(Field_blob *b, const uchar *buf, uint32_t f
    decoded into buf directly (keep_blob). */
 void ha_vdb_mysql_storage::copy_row(const uchar *from, uchar *buf) {
   memcpy(buf, from, table->s->null_bytes);
-  ptrdiff_t off = buf - table->record[0];
-  for (uint32_t c : cols) {
+  const ptrdiff_t off = buf - table->record[0];
+  for (const uint32_t c : cols) {
     Field *f = table->field[c];
     if (f->is_real_null(off)) continue;
     const size_t at = f->offset(table->record[0]);
@@ -118,7 +118,7 @@ void ha_vdb_mysql_storage::copy_row(const uchar *from, uchar *buf) {
 
 /* Encode fields of a record as text values. */
 void ha_vdb_mysql_storage::encode_fields(const uchar *rec, const std::vector<Field *> &fs, vdb::Row *out) {
-  ptrdiff_t off = rec - table->record[0];
+  const ptrdiff_t off = rec - table->record[0];
   my_bitmap_map *old = dbug_tmp_use_all_columns(table, table->read_set);
   char tmp[MAX_FIELD_WIDTH];
   for (Field *f : fs) {
@@ -127,12 +127,12 @@ void ha_vdb_mysql_storage::encode_fields(const uchar *rec, const std::vector<Fie
     if (f->is_null()) {
       v->set_null(true);
     } else if (f->type() == MYSQL_TYPE_TIMESTAMP) {
-      my_timeval tv;
+      my_timeval tv{};
       int warnings = 0;
       f->get_timestamp(&tv, &warnings);
       char b[48];
-      int n = snprintf(b, sizeof(b), "%lld.%06lld", static_cast<long long>(tv.m_tv_sec),
-                       static_cast<long long>(tv.m_tv_usec));
+      const int n = snprintf(b, sizeof(b), "%lld.%06lld", static_cast<long long>(tv.m_tv_sec),
+                             static_cast<long long>(tv.m_tv_usec));
       v->set_b(b, n);
     } else {
       String s(tmp, sizeof(tmp), f->charset());
@@ -146,7 +146,7 @@ void ha_vdb_mysql_storage::encode_fields(const uchar *rec, const std::vector<Fie
 
 /* Every column of a record, in definition order (the Delta holds whole rows). */
 void ha_vdb_mysql_storage::encode_row(const uchar *rec, vdb::Row *out) {
-  std::vector<Field *> all(table->field, table->field + table->s->fields);
+  const std::vector<Field *> all(table->field, table->field + table->s->fields);
   encode_fields(rec, all, out);
   vdb_bump(vdb_st_rows_sent);
 }
@@ -160,7 +160,7 @@ void vdb_store_value(Field *f, const vdb::Value &v) {
   }
   f->set_notnull();
   if (f->type() == MYSQL_TYPE_TIMESTAMP) {
-    my_timeval tv = parse_unix(v.b());
+    const my_timeval tv = parse_unix(v.b());
     f->store_timestamp(&tv);
   } else {
     f->store(v.b().data(), v.b().size(), f->charset());
@@ -173,12 +173,12 @@ void vdb_value_of(Field *f, vdb::Value *v) {
     return;
   }
   if (f->type() == MYSQL_TYPE_TIMESTAMP) {
-    my_timeval tv;
+    my_timeval tv{};
     int warnings = 0;
     f->get_timestamp(&tv, &warnings);
     char b[48];
-    int n = snprintf(b, sizeof(b), "%lld.%06lld", static_cast<long long>(tv.m_tv_sec),
-                     static_cast<long long>(tv.m_tv_usec));
+    const int n = snprintf(b, sizeof(b), "%lld.%06lld", static_cast<long long>(tv.m_tv_sec),
+                           static_cast<long long>(tv.m_tv_usec));
     v->set_b(b, n);
     return;
   }

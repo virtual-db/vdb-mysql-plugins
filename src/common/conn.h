@@ -15,9 +15,16 @@ extern char *vdb_socket_path;
 /* The library's build string, sent in Hello. */
 extern const char *vdb_build;
 
+/* Owns one socket: the destructor closes it. Not copyable, so two objects
+   can never close the same descriptor. */
 class Vdb_conn {
  public:
+  Vdb_conn() = default;
   ~Vdb_conn();
+  Vdb_conn(const Vdb_conn &) = delete;
+  Vdb_conn &operator=(const Vdb_conn &) = delete;
+  Vdb_conn(Vdb_conn &&) = delete;
+  Vdb_conn &operator=(Vdb_conn &&) = delete;
 
   /* Connect and send Hello with the connection kind and the mysqld
      connection id. On failure *err says why. */
@@ -26,10 +33,11 @@ class Vdb_conn {
   /* Send a request and read its reply. Returns 0 on success, 1 when
      vdb-mysql replied with an error (in *err), -1 when the connection failed
      (it is then closed; the next statement reconnects). */
-  int call(uint8_t op, const google::protobuf::MessageLite &req, google::protobuf::MessageLite *reply, vdb::Error *err);
+  int call(vdb_proto::Op op, const google::protobuf::MessageLite &req, google::protobuf::MessageLite *reply,
+           vdb::Error *err);
 
   /* Send a frame with no reply (Event). Returns false on failure. */
-  bool send(uint8_t op, const google::protobuf::MessageLite &req);
+  bool send(vdb_proto::Op op, const google::protobuf::MessageLite &req);
 
   /* Called with the holder's connection id when a Waiting frame arrives. */
   std::function<void(uint64_t)> on_wait;
