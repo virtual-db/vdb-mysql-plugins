@@ -66,6 +66,7 @@ class ha_vdb_mysql_storage : public handler {
   int external_lock(THD *thd, int lock_type) override;
   int start_stmt(THD *thd, thr_lock_type lock_type) override;
   THR_LOCK_DATA **store_lock(THD *thd, THR_LOCK_DATA **to, enum thr_lock_type lt) override;
+  void init_table_handle_for_HANDLER() override;
   bool get_error_message(int error, String *buf) override;
   const handlerton *hton_supporting_engine_pushdown() override { return ht; }
 
@@ -141,7 +142,11 @@ class ha_vdb_mysql_storage : public handler {
   std::vector<int> fetch;  // vdb::FetchMode per column
   std::string err_msg;
   uint dup_key{MAX_KEY};  // the key of the last duplicate-key error
-  int lock_mode = 0;      // vdb::LockMode of the current statement
+  /* Raw lock facts for vdb-mysql (lockfacts.cc); sent on every read. */
+  vdb::ReadLockFacts lock_facts;
+  void note_store_lock(THD *thd, thr_lock_type lt);
+  void note_external_lock(int lock_type);
+  void note_start_stmt(THD *thd, thr_lock_type lt);
   std::string pushed;
 
   /* The current scan. */
