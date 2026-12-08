@@ -236,7 +236,7 @@ int ha_vdb_mysql_storage::read_position(uchar *buf, const uchar *pos) {
   m.set_version(tversion);
   m.set_index(identity);
   make_range_key(identity, pos, k->key_length, k->user_defined_key_parts, m.add_keys());
-  for (const uint32_t col : cols) m.add_columns(col);
+  for (uint32_t col : cols) m.add_columns(col);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::LookupReply r;
   vdb::Error e;
@@ -290,7 +290,7 @@ int ha_vdb_mysql_storage::lookup(uint idx, const std::vector<vdb::Key> &keys, uc
   m.set_version(tversion);
   m.set_index(idx);
   for (const auto &k : keys) *m.add_keys() = k;
-  for (const uint32_t col : cols) m.add_columns(col);
+  for (uint32_t col : cols) m.add_columns(col);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::LookupReply r;
   vdb::Error e;
