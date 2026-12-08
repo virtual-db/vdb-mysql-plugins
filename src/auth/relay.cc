@@ -8,7 +8,7 @@
    mysqld's own RSA keys), sends it once and wipes it. The session then runs
    as the account vdb-mysql returns. Starts from the authentication spike,
    which passed 73 of 73 checks. */
-#include "storage/vdb/auth/relay.h"
+#include "auth/relay.h"
 
 #include <cstring>
 #include <string>
@@ -21,7 +21,7 @@
 #include "sql/auth/auth_internal.h"
 #include "sql/auth/sql_authentication.h"
 #include "sql/protocol_classic.h"
-#include "storage/vdb/common/conn.h"
+#include "common/conn.h"
 #include "violite.h"
 
 namespace {

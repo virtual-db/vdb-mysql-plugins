@@ -8,7 +8,7 @@
 #include <functional>
 #include <string>
 
-#include "storage/vdb/common/proto.h"
+#include "common/proto.h"
 
 /* The socket path, from the system variable vdb_mysql_storage_socket. */
 extern char *vdb_socket_path;

@@ -14,9 +14,9 @@
 namespace vdb_proto {
 
 /* The protocol version this library speaks. */
-constexpr uint32_t kVersion = 1;
+inline constexpr uint32_t kVersion = 1;
 /* The largest body accepted: 64 MiB. */
-constexpr uint32_t kMaxBody = 64u << 20;
+inline constexpr uint32_t kMaxBody = 64u << 20;
 
 /* The op code of a frame. A scoped enum, so only a named op can be sent;
    `using enum` keeps the short names (vdb_proto::OP_HELLO). The values are
@@ -69,7 +69,7 @@ enum class Op : uint8_t {
 };
 using enum Op;
 
-constexpr uint8_t kReplyBit = 0x80;
+inline constexpr uint8_t kReplyBit = 0x80;
 
 /* Whether a frame's op is the reply to a request with op (the request's op
    with kReplyBit set). */

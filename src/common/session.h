@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <string>
 
-#include "storage/vdb/common/conn.h"
+#include "common/conn.h"
 
 class THD;
 struct handlerton;

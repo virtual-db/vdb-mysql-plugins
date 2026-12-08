@@ -10,8 +10,8 @@
    order is MySQL's order here. */
 #include "sql/handler.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/errors.h"
+#include "storage/ha_vdb.h"
 
 int ha_vdb_mysql_storage::open_ordered(const vdb::Range *range, bool back) {
   scan_close();

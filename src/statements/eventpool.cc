@@ -8,7 +8,7 @@
 #include <mutex>
 #include <thread>
 
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 unsigned long long vdb_st_events_dropped, vdb_st_rewrites;
 

@@ -9,7 +9,7 @@
 #include "sql/sql_class.h"
 #include "sql/sql_lex.h"
 #include "sql/table.h"
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 bool vdb_is_object_ddl(enum_sql_command c);
 

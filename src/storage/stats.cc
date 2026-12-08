@@ -11,8 +11,8 @@
 #include "sql/sql_class.h"
 #include "sql/sql_lex.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/errors.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 #ifndef NDEBUG

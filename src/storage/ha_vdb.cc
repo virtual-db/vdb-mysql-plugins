@@ -2,7 +2,7 @@
    the table id, version and flags; table and index flags; external_lock and
    start_stmt send StmtBegin and register with the transaction coordinator;
    store_lock keeps MySQL's table lock levels (row locks are vdb-core's). */
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 #include "my_dbug.h"
 #include "mysql/plugin.h"
@@ -10,8 +10,8 @@
 #include "sql/sql_class.h"
 #include "sql/sql_lex.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
+#include "common/errors.h"
+#include "common/session.h"
 
 unsigned long long vdb_st_requests, vdb_st_rows_received, vdb_st_rows_sent, vdb_st_bytes_received, vdb_st_lock_waits,
     vdb_st_order_violations;
@@ -172,10 +172,13 @@ int ha_vdb_mysql_storage::external_lock(THD *thd, int lock_type) {
   return begin(thd);
 }
 
-int ha_vdb_mysql_storage::start_stmt(THD *thd, thr_lock_type lt) {
-  lock_mode = lt >= TL_WRITE_ALLOW_WRITE        ? vdb::LOCK_EXCLUSIVE
-              : lt == TL_READ_WITH_SHARED_LOCKS ? vdb::LOCK_SHARED
-                                                : vdb::LOCK_NONE;
+int ha_vdb_mysql_storage::start_stmt(THD *thd, thr_lock_type lock_type) {
+  if (lock_type >= TL_WRITE_ALLOW_WRITE)
+    lock_mode = vdb::LOCK_EXCLUSIVE;
+  else if (lock_type == TL_READ_WITH_SHARED_LOCKS)
+    lock_mode = vdb::LOCK_SHARED;
+  else
+    lock_mode = vdb::LOCK_NONE;
   return begin(thd);
 }
 

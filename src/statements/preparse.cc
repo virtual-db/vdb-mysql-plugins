@@ -10,7 +10,7 @@
 
 #include "my_sys.h"
 #include "sql/sql_class.h"
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 static PSI_memory_key key_memory_vdb_rewrite = PSI_NOT_INSTRUMENTED;
 

@@ -4,7 +4,7 @@
 
 #include <string>
 
-#include "storage/vdb/common/proto.h"
+#include "common/proto.h"
 
 class Field;
 struct TABLE;

@@ -1,7 +1,7 @@
 /* session.cc: per-THD state, the data connection, and StmtBegin with the
    session's identity, isolation and evaluation context (product doc 03 §2.8,
    implementation plan doc 08 §3.2, §3.3). */
-#include "storage/vdb/common/session.h"
+#include "common/session.h"
 
 #include <memory>
 
@@ -14,7 +14,7 @@
 #include "sql/system_variables.h"
 #include "sql/transaction.h"
 #include "sql/tztime.h"
-#include "storage/vdb/common/errors.h"
+#include "common/errors.h"
 
 handlerton *vdb_hton = nullptr;
 

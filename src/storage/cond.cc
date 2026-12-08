@@ -17,7 +17,7 @@
 #include "sql/sql_class.h"
 #include "sql/sql_const.h"
 #include "sql/table.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 

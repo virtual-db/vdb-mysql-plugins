@@ -3,7 +3,7 @@
    answers. Range scans keep MySQL's default implementation. */
 #include "sql/handler.h"
 #include "sql/table.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 ha_rows ha_vdb_mysql_storage::multi_range_read_info_const(uint keyno, RANGE_SEQ_IF *seq, void *seq_init_param,
                                                           uint n_ranges, uint *bufsz, uint *flags,

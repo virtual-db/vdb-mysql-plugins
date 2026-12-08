@@ -1,5 +1,5 @@
 /* proto.cc: frame reading and writing over a Unix socket (doc 07 §1). */
-#include "storage/vdb/common/proto.h"
+#include "common/proto.h"
 
 #include <cerrno>
 #include <cstring>

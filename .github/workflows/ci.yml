@@ -69,3 +69,9 @@ jobs:
             (/usr/local/mysql/bin/mysqld --no-defaults --datadir=/tmp/d --user=root --plugin-load-add=vdb.so --socket=/tmp/s &)
             for i in $(seq 60); do /usr/local/mysql/bin/mysqladmin -uroot -S /tmp/s ping >/dev/null 2>&1 && break; sleep 1; done
             /usr/local/mysql/bin/mysql -uroot -S /tmp/s -N -e "SELECT COUNT(*) FROM information_schema.PLUGINS WHERE PLUGIN_NAME LIKE '\''vdb_mysql_%'\'' AND PLUGIN_STATUS='\''ACTIVE'\''" | grep -x 4'
+      - name: ide/ has the vdb.pb.h this build generated
+        # Editors read the protocol code from ide/ (ide/README.md); after a
+        # change to vdb.proto, copy the new vdb.pb.h there.
+        run: |
+          docker run --rm installed cat /work/build/storage/vdb/generated/vdb.pb.h |
+            cmp - ide/mysql-build/storage/vdb/generated/vdb.pb.h

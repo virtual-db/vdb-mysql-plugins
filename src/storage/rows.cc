@@ -9,7 +9,7 @@
 #include "sql/field.h"
 #include "sql/table.h"
 #include "sql_string.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 

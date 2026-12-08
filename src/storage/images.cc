@@ -8,7 +8,7 @@
 #include "sql/sql_base.h"
 #include "sql/sql_class.h"
 #include "sql/table.h"
-#include "storage/vdb/storage/vdb_util.h"
+#include "storage/vdb_util.h"
 
 void vdb_compute_images(THD *thd, const vdb::ImagesNeeded &q, vdb::ImagesReply *r) {
   const std::string &db = q.database(), &name = q.name();

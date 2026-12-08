@@ -4,8 +4,8 @@
 
 #include "mysql/plugin.h"
 #include "mysql/plugin_audit.h"
-#include "storage/vdb/common/conn.h"
-#include "storage/vdb/common/counters.h"
+#include "common/conn.h"
+#include "common/counters.h"
 
 /* Event connections (eventpool.cc). A synchronous call borrows one of four
    connections; an asynchronous Event goes to a bounded queue and is dropped

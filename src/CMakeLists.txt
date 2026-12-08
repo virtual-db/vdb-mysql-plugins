@@ -46,6 +46,8 @@ MYSQL_ADD_PLUGIN(vdb ${VDB_SOURCES}
   STORAGE_ENGINE MODULE_ONLY MODULE_OUTPUT_NAME "vdb"
   LINK_LIBRARIES vdb_protocol_lite extra::rapidjson)
 IF(TARGET vdb)
+  # Our own headers by their path in src/ ("common/conn.h"), wherever src/ is.
+  TARGET_INCLUDE_DIRECTORIES(vdb BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
   TARGET_INCLUDE_DIRECTORIES(vdb SYSTEM BEFORE PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
   STRING(REPLACE " " ";" vdb_pb_flags "${MY_PUBLIC_PROTOBUF_FLAGS}")
   TARGET_COMPILE_OPTIONS(vdb PRIVATE ${vdb_pb_flags})

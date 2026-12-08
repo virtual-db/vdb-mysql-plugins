@@ -1,5 +1,5 @@
 /* errors.cc: the one table from error codes to HA_ERR_* (product doc 04 §6). */
-#include "storage/vdb/common/errors.h"
+#include "common/errors.h"
 
 #include "my_base.h"
 

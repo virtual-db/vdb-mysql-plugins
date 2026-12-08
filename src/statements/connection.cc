@@ -1,6 +1,6 @@
 /* connection.cc: MYSQL_AUDIT_CONNECTION_CONNECT and _DISCONNECT become
    Events, asynchronously (doc 08 §5). */
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 int vdb_on_connection(MYSQL_THD, const mysql_event_connection *ev) {
   if (ev->event_subclass != MYSQL_AUDIT_CONNECTION_CONNECT && ev->event_subclass != MYSQL_AUDIT_CONNECTION_DISCONNECT)

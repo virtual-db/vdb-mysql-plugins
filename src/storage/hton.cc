@@ -6,9 +6,9 @@
 
 #include "sql/handler.h"
 #include "sql/sql_class.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/errors.h"
+#include "common/session.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 

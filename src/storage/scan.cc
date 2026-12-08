@@ -8,9 +8,9 @@
 #include "sql/handler.h"
 #include "sql/key.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/errors.h"
+#include "common/session.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 void take_shadows(const google::protobuf::RepeatedPtrField<std::string> &in, std::vector<std::string> *out) {
@@ -236,7 +236,7 @@ int ha_vdb_mysql_storage::read_position(uchar *buf, const uchar *pos) {
   m.set_version(tversion);
   m.set_index(identity);
   make_range_key(identity, pos, k->key_length, k->user_defined_key_parts, m.add_keys());
-  for (uint32_t col : cols) m.add_columns(col);
+  for (const uint32_t col : cols) m.add_columns(col);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::LookupReply r;
   vdb::Error e;
@@ -290,7 +290,7 @@ int ha_vdb_mysql_storage::lookup(uint idx, const std::vector<vdb::Key> &keys, uc
   m.set_version(tversion);
   m.set_index(idx);
   for (const auto &k : keys) *m.add_keys() = k;
-  for (uint32_t col : cols) m.add_columns(col);
+  for (const uint32_t col : cols) m.add_columns(col);
   m.set_lock(static_cast<vdb::LockMode>(lock_mode));
   vdb::LookupReply r;
   vdb::Error e;

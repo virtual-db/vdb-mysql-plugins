@@ -21,10 +21,10 @@
 #include "sql/sql_show.h"
 #include "sql/sql_table.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
-#include "storage/vdb/storage/ha_vdb.h"
-#include "storage/vdb/storage/vdb_util.h"
+#include "common/errors.h"
+#include "common/session.h"
+#include "storage/ha_vdb.h"
+#include "storage/vdb_util.h"
 
 namespace {
 

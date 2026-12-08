@@ -1,6 +1,6 @@
 /* conn.cc: socket, framing, Hello, and the Waiting and ImagesNeeded frames
    (implementation plan doc 07 §1, D-86). */
-#include "storage/vdb/common/conn.h"
+#include "common/conn.h"
 
 #include "mysql_version.h"
 

@@ -5,7 +5,7 @@
 #include "my_sys.h"
 #include "mysqld_error.h"
 #include "sql/sql_class.h"
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 bool vdb_is_object_ddl(enum_sql_command c) {
   switch (c) {

@@ -1,10 +1,10 @@
 /* audit.cc: the statements plug-in's class mask and event dispatch
    (implementation plan doc 08 §5, D-47). It is an audit plug-in in MySQL's
    terms; VDB calls it the statements plug-in because it acts on statements. */
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 #include "sql/sql_class.h"
-#include "storage/vdb/common/session.h"
+#include "common/session.h"
 
 bool vdb_statements_skip(MYSQL_THD thd) { return thd == nullptr || vdb_is_control(thd); }
 

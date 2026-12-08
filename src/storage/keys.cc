@@ -12,8 +12,8 @@
 #include "sql/handler.h"
 #include "sql/key.h"
 #include "sql/table.h"
-#include "storage/vdb/common/proto.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/proto.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 

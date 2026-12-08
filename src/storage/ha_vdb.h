@@ -13,8 +13,8 @@
 
 #include "my_base.h"
 #include "sql/handler.h"
-#include "storage/vdb/common/conn.h"
-#include "storage/vdb/common/counters.h"
+#include "common/conn.h"
+#include "common/counters.h"
 #include "thr_lock.h"
 
 /* Shared per table: MySQL's table lock structure. */
