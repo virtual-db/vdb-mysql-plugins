@@ -17,7 +17,7 @@
 #include "sql/sql_class.h"
 #include "sql/sql_const.h"
 #include "sql/table.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 
@@ -36,9 +36,13 @@ std::string hex(const char *p, size_t n) {
 bool cache_literal(Item_cache *c, std::string *lit) {
   switch (c->result_type()) {
     case INT_RESULT: {
-      longlong x = c->val_int();
-      *lit =
-          c->null_value ? "NULL" : (c->unsigned_flag ? std::to_string(static_cast<ulonglong>(x)) : std::to_string(x));
+      const longlong x = c->val_int();
+      if (c->null_value)
+        *lit = "NULL";
+      else if (c->unsigned_flag)
+        *lit = std::to_string(static_cast<ulonglong>(x));
+      else
+        *lit = std::to_string(x);
       return true;
     }
     case DECIMAL_RESULT: {
@@ -87,7 +91,7 @@ void collect(THD *thd, const Item *cond, table_map self, std::string *out) {
     if (i->type() == Item::CACHE_ITEM) caches.push_back(down_cast<Item_cache *>(i));
     return false;
   });
-  static const std::string tag = "<cache>(";
+  const static std::string tag = "<cache>(";
   size_t from = 0, ci = 0;
   while ((from = text.find(tag, from)) != std::string::npos) {
     if (ci >= caches.size()) return;  // cannot map: do not push this part
@@ -102,7 +106,7 @@ void collect(THD *thd, const Item *cond, table_map self, std::string *out) {
         depth--;
       }
     }
-    std::string inner = text.substr(from, i - from);
+    const std::string inner = text.substr(from, i - from);
     size_t nested = 0;
     for (size_t k = inner.find(tag, 1); k != std::string::npos; k = inner.find(tag, k + 1)) nested++;
     std::string lit;

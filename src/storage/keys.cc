@@ -12,8 +12,8 @@
 #include "sql/handler.h"
 #include "sql/key.h"
 #include "sql/table.h"
-#include "storage/vdb/common/proto.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/proto.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 
@@ -29,7 +29,7 @@ size_t part_width(const Field *f) {
 }
 
 void append_part(std::string *out, Field *f) {
-  size_t w = part_width(f);
+  const size_t w = part_width(f);
   if (f->is_nullable()) {
     if (f->is_null()) {
       out->push_back('\0');
@@ -38,7 +38,7 @@ void append_part(std::string *out, Field *f) {
     }
     out->push_back('\1');
   }
-  size_t at = out->size();
+  const size_t at = out->size();
   out->resize(at + w, '\0');
   f->make_sort_key(reinterpret_cast<uchar *>(out->data() + at), w);
 }
@@ -51,7 +51,7 @@ size_t vdb_part_len(const KEY_PART_INFO *kp) { return (kp->field->is_nullable() 
 std::string ha_vdb_mysql_storage::key_image(uint idx, const uchar *rec, uint parts) {
   std::string out;
   KEY *k = &table->key_info[idx];
-  ptrdiff_t off = rec - table->record[0];
+  const ptrdiff_t off = rec - table->record[0];
   my_bitmap_map *old = dbug_tmp_use_all_columns(table, table->read_set);
   for (uint i = 0; i < parts && i < k->user_defined_key_parts; i++) {
     Field *f = k->key_part[i].field;
@@ -81,7 +81,7 @@ std::string ha_vdb_mysql_storage::key_raw(uint idx, const uchar *rec, uint parts
     if (v.null())
       vdb_proto::put_null(&out);
     else
-      vdb_proto::put_value(&out, v.b().data(), v.b().size());
+      vdb_proto::put_value(&out, v.b());
   }
   return out;
 }
@@ -98,15 +98,15 @@ uint ha_vdb_mysql_storage::parts_of(uint idx, key_part_map kpm, const uchar *, u
 /* A key from MySQL's key buffer: restored into the scratch record, then its
    raw values and image. */
 void ha_vdb_mysql_storage::make_range_key(uint idx, const uchar *key, uint key_len, uint parts, vdb::Key *out) {
-  key_restore(scratch, key, &table->key_info[idx], key_len);
-  out->set_raw(key_raw(idx, scratch, parts));
-  out->set_image(key_image(idx, scratch, parts));
+  key_restore(scratch.get(), key, &table->key_info[idx], key_len);
+  out->set_raw(key_raw(idx, scratch.get(), parts));
+  out->set_image(key_image(idx, scratch.get(), parts));
 }
 
 /* Whether a Source row is hidden by a collation-equal Delta key (doc 03 §2.4). */
 bool ha_vdb_mysql_storage::shadowed(const uchar *rec) {
   if (shadows.empty() || identity == MAX_KEY) return false;
-  std::string img = key_image(identity, rec, table->key_info[identity].user_defined_key_parts);
+  const std::string img = key_image(identity, rec, table->key_info[identity].user_defined_key_parts);
   return std::binary_search(shadows.begin(), shadows.end(), img);
 }
 

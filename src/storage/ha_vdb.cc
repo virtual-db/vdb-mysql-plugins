@@ -2,7 +2,7 @@
    the table id, version and flags; table and index flags; external_lock and
    start_stmt send StmtBegin and register with the transaction coordinator;
    store_lock keeps MySQL's table lock levels (row locks are vdb-core's). */
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 #include "my_dbug.h"
 #include "mysql/plugin.h"
@@ -10,8 +10,8 @@
 #include "sql/sql_class.h"
 #include "sql/sql_lex.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
+#include "common/errors.h"
+#include "common/session.h"
 
 unsigned long long vdb_st_requests, vdb_st_rows_received, vdb_st_rows_sent, vdb_st_bytes_received, vdb_st_lock_waits,
     vdb_st_order_violations;
@@ -25,12 +25,6 @@ handler *vdb_create_handler(handlerton *hton, TABLE_SHARE *table, bool, MEM_ROOT
 
 ha_vdb_mysql_storage::ha_vdb_mysql_storage(handlerton *hton, TABLE_SHARE *s) : handler(hton, s) {
   ref_length = 8;  // set in open(), from the table's keys
-}
-
-ha_vdb_mysql_storage::~ha_vdb_mysql_storage() {
-  my_free(scratch);
-  my_free(src_head);
-  my_free(dlt_head);
 }
 
 /* The primary key or identity is the row reference; ordered and reverse
@@ -70,7 +64,7 @@ void ha_vdb_mysql_storage::wire_callbacks(Vdb_conn *c) {
 int ha_vdb_mysql_storage::fail(int rc, const vdb::Error &e) {
   if (rc < 0) return vdb_unavailable(&err_msg);
   unsigned key = 0;
-  int err = vdb_ha_error(e, &err_msg, &key);
+  const int err = vdb_ha_error(e, &err_msg, &key);
   if (err == HA_ERR_FOUND_DUPP_KEY) errkey = dup_key = key;
   return err;
 }
@@ -90,7 +84,7 @@ int ha_vdb_mysql_storage::table_open() {
   m.set_table(table_share->table_name.str, table_share->table_name.length);
   vdb::TableOpenReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_TABLE_OPEN, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_TABLE_OPEN, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   tid = r.table();
@@ -118,13 +112,17 @@ int ha_vdb_mysql_storage::open(const char *, int, uint, const dd::Table *) {
   }
   unlock_shared_ha_data();
   thr_lock_data_init(&share->lock, &lock_data, nullptr);
-  scratch = static_cast<uchar *>(my_malloc(PSI_NOT_INSTRUMENTED, table_share->rec_buff_length + 1, MYF(MY_WME)));
-  if (scratch == nullptr) return HA_ERR_OUT_OF_MEM;
-  src_head = static_cast<uchar *>(my_malloc(PSI_NOT_INSTRUMENTED, table_share->rec_buff_length + 1, MYF(MY_WME)));
-  dlt_head = static_cast<uchar *>(my_malloc(PSI_NOT_INSTRUMENTED, table_share->rec_buff_length + 1, MYF(MY_WME)));
-  if (src_head == nullptr || dlt_head == nullptr) return HA_ERR_OUT_OF_MEM;
-  memcpy(src_head, table_share->default_values, table_share->reclength);
-  memcpy(dlt_head, table_share->default_values, table_share->reclength);
+  /* Assigning frees any buffer of an earlier open of this handler. */
+  const auto record_buf = [this] {
+    return Vdb_record_buf(
+        static_cast<uchar *>(my_malloc(PSI_NOT_INSTRUMENTED, table_share->rec_buff_length + 1, MYF(MY_WME))));
+  };
+  scratch = record_buf();
+  src_head = record_buf();
+  dlt_head = record_buf();
+  if (scratch == nullptr || src_head == nullptr || dlt_head == nullptr) return HA_ERR_OUT_OF_MEM;
+  memcpy(src_head.get(), table_share->default_values, table_share->reclength);
+  memcpy(dlt_head.get(), table_share->default_values, table_share->reclength);
   /* A position is the row's identity key in MySQL's key format (scan.cc).
      mysqld allocates ref right after open(), before vdb-mysql names the
      identity (TableOpen comes at the first statement), so ref_length fits
@@ -156,7 +154,7 @@ int ha_vdb_mysql_storage::reset() {
 /* Statement start: StmtBegin once per statement, the transaction
    registration, the lock mode, and TableOpen on first use. */
 int ha_vdb_mysql_storage::begin(THD *thd) {
-  if (int e = vdb_begin_statement(thd, &err_msg)) return e;
+  if (const int e = vdb_begin_statement(thd, &err_msg)) return e;
   if (tid == 0) return table_open();
   return 0;
 }
@@ -170,8 +168,8 @@ int ha_vdb_mysql_storage::external_lock(THD *thd, int lock_type) {
   return begin(thd);
 }
 
-int ha_vdb_mysql_storage::start_stmt(THD *thd, thr_lock_type lt) {
-  note_start_stmt(thd, lt);
+int ha_vdb_mysql_storage::start_stmt(THD *thd, thr_lock_type lock_type) {
+  note_start_stmt(thd, lock_type);
   return begin(thd);
 }
 

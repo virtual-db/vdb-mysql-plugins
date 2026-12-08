@@ -4,11 +4,11 @@
 
 #include <string>
 
-#include "storage/vdb/common/proto.h"
+#include "common/proto.h"
 
 /* HA_ERR_VDB is returned for VDB's own refusals; handler::print_error
    reports it with the engine's message from get_error_message. */
-constexpr int HA_ERR_VDB = 1000 + 190;
+inline constexpr int HA_ERR_VDB = 1000 + 190;
 
 /* Map an error reply to a handler error code. *msg receives the message to
    report through get_error_message; *errkey the duplicate key's index. */

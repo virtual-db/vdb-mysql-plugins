@@ -21,10 +21,10 @@
 #include "sql/sql_show.h"
 #include "sql/sql_table.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
-#include "storage/vdb/storage/ha_vdb.h"
-#include "storage/vdb/storage/vdb_util.h"
+#include "common/errors.h"
+#include "common/session.h"
+#include "storage/ha_vdb.h"
+#include "storage/vdb_util.h"
 
 namespace {
 
@@ -43,12 +43,12 @@ uint32_t rule(dd::Foreign_key::enum_rule r) {
 
 /* Split "./db/table" into database and table names. */
 void split_path(const char *path, std::string *db, std::string *table) {
-  std::string p(path);
-  size_t slash = p.rfind('/');
-  std::string tname = slash == std::string::npos ? p : p.substr(slash + 1);
-  std::string rest = slash == std::string::npos ? "" : p.substr(0, slash);
-  size_t s2 = rest.rfind('/');
-  std::string dname = s2 == std::string::npos ? rest : rest.substr(s2 + 1);
+  const std::string p(path);
+  const size_t slash = p.rfind('/');
+  const std::string tname = slash == std::string::npos ? p : p.substr(slash + 1);
+  const std::string rest = slash == std::string::npos ? "" : p.substr(0, slash);
+  const size_t s2 = rest.rfind('/');
+  const std::string dname = s2 == std::string::npos ? rest : rest.substr(s2 + 1);
   char buf[NAME_LEN + 1];
   filename_to_tablename(dname.c_str(), buf, sizeof(buf));
   *db = buf;
@@ -59,12 +59,12 @@ void split_path(const char *path, std::string *db, std::string *table) {
 bool is_tmp_name(const std::string &t) { return t.compare(0, 4, "#sql") == 0; }
 
 int send_catalog(THD *thd, const vdb::Catalog &m, std::string *err_msg) {
-  if (int e = vdb_begin_statement(thd, err_msg)) return e;
+  if (const int e = vdb_begin_statement(thd, err_msg)) return e;
   Vdb_conn *c = vdb_data_conn(thd, err_msg);
   if (c == nullptr) return HA_ERR_VDB;
   vdb::CatalogReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_CATALOG, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_CATALOG, m, &r, &e);
   if (rc < 0) return vdb_unavailable(err_msg);
   if (rc > 0) return vdb_ha_error(e, err_msg, nullptr);
   return 0;
@@ -82,7 +82,7 @@ void vdb_table_definition(THD *thd, TABLE *t, const dd::Table *dd, vdb::TableDef
   if (!store_create_info(thd, &tl, &text, nullptr, false, true) && text.length() > 0)
     out->set_definition(text.ptr(), text.length());
   my_bitmap_map *old = dbug_tmp_use_all_columns(t, t->read_set);
-  ptrdiff_t defoff = s->default_values - t->record[0];
+  const ptrdiff_t defoff = s->default_values - t->record[0];
   for (uint i = 0; i < s->fields; i++) {
     Field *f = t->field[i];
     vdb::ColumnDef *c = out->add_columns();
@@ -206,14 +206,14 @@ int ha_vdb_mysql_storage::rename_table(const char *from, const char *to, const d
    (product doc 05 §1; Source scaling plan 07, B1), with the same call. The
    engine keeps them apart only where MySQL does: a DELETE rolls back with
    its transaction and keeps AUTO_INCREMENT. */
-int ha_vdb_mysql_storage::detach(uint8_t op, const google::protobuf::MessageLite &m,
+int ha_vdb_mysql_storage::detach(vdb_proto::Op op, const google::protobuf::MessageLite &m,
                                  google::protobuf::MessageLite *reply) {
-  if (int e = begin(ha_thd())) return e;
+  if (const int e = begin(ha_thd())) return e;
   int err = 0;
   Vdb_conn *c = conn(&err);
   if (c == nullptr) return err;
   vdb::Error e;
-  int rc = c->call(op, m, reply, &e);
+  const int rc = c->call(op, m, reply, &e);
   vdb_bump(vdb_st_requests);
   return rc == 0 ? 0 : fail(rc, e);
 }
@@ -232,7 +232,7 @@ int ha_vdb_mysql_storage::delete_all_rows() {
   vdb::DeleteAll m;
   m.set_table(tid);
   vdb::DeleteAllReply r;
-  if (int e = detach(vdb_proto::OP_DELETE_ALL, m, &r)) return e;
+  if (const int e = detach(vdb_proto::OP_DELETE_ALL, m, &r)) return e;
   return r.declined() ? HA_ERR_WRONG_COMMAND : 0;
 }
 
@@ -297,7 +297,7 @@ std::string object_of(TABLE *old, TABLE *altered) {
 }  // namespace
 
 enum_alter_inplace_result ha_vdb_mysql_storage::check_if_supported_inplace_alter(TABLE *, Alter_inplace_info *ai) {
-  F::HA_ALTER_FLAGS f = ai->handler_flags;
+  const F::HA_ALTER_FLAGS f = ai->handler_flags;
   if (f & ~(kInstant | kReshape | kSourceOnly)) return HA_ALTER_INPLACE_NOT_SUPPORTED;
   if (tid == 0 && begin(ha_thd()) != 0) return HA_ALTER_ERROR;
   if ((f & kSourceOnly) && mirrored && !vdb_is_control(ha_thd())) {
@@ -335,9 +335,9 @@ bool ha_vdb_mysql_storage::prepare_inplace_alter_table(TABLE *altered, Alter_inp
   m.set_statement(thd->query().str, thd->query().length);
   vdb::AlterReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_ALTER, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_ALTER, m, &r, &e);
   if (rc != 0) {
-    int code = fail(rc, e);
+    const int code = fail(rc, e);
     my_error(ER_GET_ERRMSG, MYF(0), code, err_msg.c_str(), "vdb_mysql_storage");
     return true;
   }
@@ -363,7 +363,7 @@ bool ha_vdb_mysql_storage::inplace_alter_table(TABLE *altered, Alter_inplace_inf
     my_error(ER_GET_ERRMSG, MYF(0), HA_ERR_VDB, ("VDB: " + e.message()).c_str(), "vdb_mysql_storage");
     return true;
   }
-  std::vector<uint32_t> saved = cols;
+  const std::vector<uint32_t> saved = cols;
   cols.clear();
   for (uint i = 0; i < table->s->fields; i++) cols.push_back(i);
   /* For each new field: the old field it comes from, by Create_field. */
@@ -392,7 +392,10 @@ bool ha_vdb_mysql_storage::inplace_alter_table(TABLE *altered, Alter_inplace_inf
     }
     vdb_images_of(altered, put.add_images());
     if (put.rows_size() >= 1000) {
-      if (c->call(vdb_proto::OP_ALTER_PUT, put, nullptr, &e) != 0) failed = true;
+      if (c->call(vdb_proto::OP_ALTER_PUT, put, nullptr, &e) != 0) {
+        failed = true;  // the ALTER fails; send no more rows
+        break;
+      }
       put.clear_rows();
       put.clear_images();
     }

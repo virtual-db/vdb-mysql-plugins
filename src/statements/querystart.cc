@@ -5,7 +5,7 @@
 #include "my_sys.h"
 #include "mysqld_error.h"
 #include "sql/sql_class.h"
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 bool vdb_is_object_ddl(enum_sql_command c) {
   switch (c) {
@@ -44,7 +44,7 @@ int vdb_on_query_start(MYSQL_THD thd, const mysql_event_query *ev) {
       break;
   }
   if (vdb_is_object_ddl(ev->sql_command_id)) {
-    vdb::Empty ping;
+    const vdb::Empty ping;
     if (vdb_event_call(vdb_proto::OP_PING, ping, nullptr, nullptr, nullptr) != 0) {
       my_printf_error(ER_UNKNOWN_ERROR, "VDB is unavailable", MYF(0));
       return 1;

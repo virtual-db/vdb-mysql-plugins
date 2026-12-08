@@ -8,8 +8,8 @@
 #include "sql/sql_class.h"
 #include "sql/sql_lex.h"
 #include "sql/table.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/errors.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 constexpr int kInsertBatch = 1000;
@@ -30,7 +30,7 @@ int ha_vdb_mysql_storage::flush_bulk() {
   bulk_req.set_table(tid);
   vdb::InsertReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_INSERT_BATCH, bulk_req, &r, &e);
+  const int rc = c->call(vdb_proto::OP_INSERT_BATCH, bulk_req, &r, &e);
   vdb_bump(vdb_st_requests);
   bulk_req.Clear();
   if (rc != 0) return fail(rc, e);
@@ -40,14 +40,14 @@ int ha_vdb_mysql_storage::flush_bulk() {
 }
 
 int ha_vdb_mysql_storage::end_bulk_insert() {
-  int e = flush_bulk();
+  const int e = flush_bulk();
   bulk = false;
   return e;
 }
 
 int ha_vdb_mysql_storage::write_row(uchar *buf) {
   if (table->next_number_field && buf == table->record[0]) {
-    if (int e = update_auto_increment()) return e;
+    if (const int e = update_auto_increment()) return e;
   }
   if (bulk) {
     encode_row(buf, bulk_req.add_rows());
@@ -64,7 +64,7 @@ int ha_vdb_mysql_storage::write_row(uchar *buf) {
   row_images(buf, m.mutable_images());
   vdb::InsertReply r;
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_INSERT, m, &r, &e);
+  const int rc = c->call(vdb_proto::OP_INSERT, m, &r, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   if (r.results_size() > 0 && !r.results(0).ok()) return fail(1, r.results(0).error());
@@ -72,7 +72,10 @@ int ha_vdb_mysql_storage::write_row(uchar *buf) {
 }
 
 int ha_vdb_mysql_storage::update_row(const uchar *old_data, uchar *new_data) {
-  if (bulk) flush_bulk();
+  /* Rows buffered for a bulk insert go first; their error is this call's. */
+  if (bulk) {
+    if (const int e = flush_bulk()) return e;
+  }
   int err = 0;
   Vdb_conn *c = conn(&err);
   if (c == nullptr) return err;
@@ -84,14 +87,17 @@ int ha_vdb_mysql_storage::update_row(const uchar *old_data, uchar *new_data) {
   encode_row(new_data, m.mutable_row());
   row_images(new_data, m.mutable_images());
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_UPDATE, m, nullptr, &e);
+  const int rc = c->call(vdb_proto::OP_UPDATE, m, nullptr, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   return 0;
 }
 
 int ha_vdb_mysql_storage::delete_row(const uchar *buf) {
-  if (bulk) flush_bulk();
+  /* Rows buffered for a bulk insert go first; their error is this call's. */
+  if (bulk) {
+    if (const int e = flush_bulk()) return e;
+  }
   int err = 0;
   Vdb_conn *c = conn(&err);
   if (c == nullptr) return err;
@@ -101,7 +107,7 @@ int ha_vdb_mysql_storage::delete_row(const uchar *buf) {
   m.mutable_old()->clear_whole();
   encode_row(buf, m.mutable_old()->mutable_whole());
   vdb::Error e;
-  int rc = c->call(vdb_proto::OP_DELETE, m, nullptr, &e);
+  const int rc = c->call(vdb_proto::OP_DELETE, m, nullptr, &e);
   vdb_bump(vdb_st_requests);
   if (rc != 0) return fail(rc, e);
   return 0;

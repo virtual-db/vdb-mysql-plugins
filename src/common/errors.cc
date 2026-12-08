@@ -1,11 +1,11 @@
 /* errors.cc: the one table from error codes to HA_ERR_* (product doc 04 §6). */
-#include "storage/vdb/common/errors.h"
+#include "common/errors.h"
 
 #include "my_base.h"
 
 int vdb_ha_error(const vdb::Error &e, std::string *msg, unsigned *errkey) {
   *msg = e.message();
-  switch (e.code()) {
+  switch (static_cast<vdb_proto::Code>(e.code())) {
     case vdb_proto::E_DUPLICATE_KEY:
       if (errkey) *errkey = e.index();
       return HA_ERR_FOUND_DUPP_KEY;

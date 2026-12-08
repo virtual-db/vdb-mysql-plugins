@@ -9,14 +9,14 @@
 #include "sql/sql_class.h"
 #include "sql/sql_lex.h"
 #include "sql/table.h"
-#include "storage/vdb/statements/statements.h"
+#include "statements/statements.h"
 
 bool vdb_is_object_ddl(enum_sql_command c);
 
 namespace {
 std::string account_of(THD *thd) {
   const Security_context *sc = thd->security_context();
-  LEX_CSTRING u = sc->priv_user(), h = sc->priv_host();
+  const LEX_CSTRING u = sc->priv_user(), h = sc->priv_host();
   return "'" + std::string(u.str, u.length) + "'@'" + std::string(h.str, h.length) + "'";
 }
 
@@ -26,7 +26,7 @@ std::string object_name(THD *thd) {
   if (lex->spname != nullptr)
     return std::string(lex->spname->m_db.str, lex->spname->m_db.length) + "." +
            std::string(lex->spname->m_name.str, lex->spname->m_name.length);
-  if (lex->query_tables != nullptr)
+  if (lex->query_tables != nullptr && lex->query_tables->db != nullptr && lex->query_tables->table_name != nullptr)
     return std::string(lex->query_tables->db) + "." + std::string(lex->query_tables->table_name);
   return "";
 }
@@ -57,9 +57,9 @@ int vdb_on_query_end(MYSQL_THD thd, const mysql_event_query *ev) {
   e.set_account(account_of(thd));
   e.set_query(ev->query.str, ev->query.length);
   if (thd->db().str) e.set_database(thd->db().str, thd->db().length);
-  ulonglong now = my_micro_time();
+  const ulonglong now = my_micro_time();
   if (now > thd->start_utime) e.set_duration_us(now - thd->start_utime);
-  longlong rows = thd->get_row_count_func();
+  const longlong rows = thd->get_row_count_func();
   e.set_rows(rows > 0 ? static_cast<uint64_t>(rows) : 0);
   e.set_rows_sent(thd->get_sent_row_count());
   e.set_error_code(static_cast<uint32_t>(ev->status));

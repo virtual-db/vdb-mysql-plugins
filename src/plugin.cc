@@ -6,9 +6,9 @@
 #include "mysql/plugin_audit.h"
 #include "mysql/plugin_auth.h"
 #include "sql/handler.h"
-#include "storage/vdb/common/conn.h"
-#include "storage/vdb/statements/statements.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/conn.h"
+#include "statements/statements.h"
+#include "storage/ha_vdb.h"
 
 int vdb_storage_init(void *p);
 int vdb_storage_deinit(void *p);

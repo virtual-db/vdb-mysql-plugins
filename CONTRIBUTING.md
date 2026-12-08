@@ -15,6 +15,9 @@ decides anything (visibility, pushdown, logins, privileges, which clause to remo
 
 - One file per concern, with a header comment saying what it does and which plan section it implements.
 - `.clang-format` (Google, as MySQL's tree; checked with clang-format 23.1.5: `pip install clang-format==23.1.5`); no exceptions; errors are `HA_ERR_*` and `CR_*` codes.
+- `.clang-tidy` lists the checks `src/` passes. Editors that use clangd (Zed, VS Code, CLion) show them and compile
+  errors as you type, with no setup: `compile_flags.txt` points clangd at the headers in `ide/` (`ide/README.md`).
+- Include this repository's headers by their path in `src/` (`#include "common/conn.h"`).
 - No C++ unit tests: behaviour is tested from Go in `vdb-tests` (the ENGINE, STATS, ALTER, STATEMENTS, PROTO and FAIL
   suites).
 - `src/common/vdb.proto` is a copy of `vdb-mysql-engine/protocol/vdb.proto`; change it there and copy it here.

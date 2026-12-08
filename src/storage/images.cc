@@ -8,13 +8,14 @@
 #include "sql/sql_base.h"
 #include "sql/sql_class.h"
 #include "sql/table.h"
-#include "storage/vdb/storage/vdb_util.h"
+#include "storage/vdb_util.h"
 
 void vdb_compute_images(THD *thd, const vdb::ImagesNeeded &q, vdb::ImagesReply *r) {
   const std::string &db = q.database(), &name = q.name();
   /* The table definition cache key: "db\0table\0", as sql_base.cc builds it. */
-  char key[NAME_LEN * 2 + 2];
-  size_t key_length = strmake(strmake(key, db.c_str(), NAME_LEN) + 1, name.c_str(), NAME_LEN) - key + 1;
+  constexpr size_t kNameLen = NAME_LEN;  // NOLINT(bugprone-implicit-widening-of-multiplication-result): MySQL's macro
+  char key[(kNameLen * 2) + 2];
+  const size_t key_length = strmake(strmake(key, db.c_str(), kNameLen) + 1, name.c_str(), kNameLen) - key + 1;
   mysql_mutex_lock(&LOCK_open);
   TABLE_SHARE *share = get_table_share(thd, db.c_str(), name.c_str(), key, key_length, false);
   mysql_mutex_unlock(&LOCK_open);

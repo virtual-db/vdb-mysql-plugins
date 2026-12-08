@@ -2,3 +2,6 @@ build/out/
 /build-*/
 *.so
 .DS_Store
+# clangd's files (ide/README.md); compile_flags.txt is committed
+/compile_commands.json
+/.cache/

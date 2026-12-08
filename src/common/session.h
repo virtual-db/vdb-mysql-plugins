@@ -7,13 +7,13 @@
 #include <cstdint>
 #include <string>
 
-#include "storage/vdb/common/conn.h"
+#include "common/conn.h"
 
 class THD;
 struct handlerton;
 
 struct Vdb_session {
-  Vdb_conn conn;
+  Vdb_conn conn;               // not copyable, so neither is the session
   bool stmt_open = false;      // StmtBegin sent for the current statement
   uint64_t stmt_query_id = 0;  // the statement it was sent for
   bool in_trx = false;         // registered for the transaction

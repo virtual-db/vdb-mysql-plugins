@@ -1,6 +1,6 @@
 /* conn.cc: socket, framing, Hello, and the Waiting and ImagesNeeded frames
    (implementation plan doc 07 §1, D-86). */
-#include "storage/vdb/common/conn.h"
+#include "common/conn.h"
 
 #include "mysql_version.h"
 
@@ -22,12 +22,17 @@ void Vdb_conn::close() {
 bool Vdb_conn::connect(vdb::ConnKind kind, uint64_t conn_id, std::string *err) {
   close();
   const char *path = vdb_socket_path ? vdb_socket_path : "/run/vdb/vdb.sock";
-  int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
+  sockaddr_un a{};
+  /* A longer path would be cut short and name another socket. */
+  if (strlen(path) >= sizeof(a.sun_path)) {
+    *err = "VDB is unavailable: the socket path in vdb_mysql_storage_socket is too long";
+    return false;
+  }
+  const int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
   if (fd < 0) {
     *err = "VDB is unavailable: cannot create a socket";
     return false;
   }
-  sockaddr_un a{};
   a.sun_family = AF_UNIX;
   strncpy(a.sun_path, path, sizeof(a.sun_path) - 1);
   if (::connect(fd, reinterpret_cast<sockaddr *>(&a), sizeof(a)) != 0) {
@@ -43,7 +48,7 @@ bool Vdb_conn::connect(vdb::ConnKind kind, uint64_t conn_id, std::string *err) {
   hello.set_conn_id(conn_id);
   vdb::HelloReply reply;
   vdb::Error e;
-  int rc = call(vdb_proto::OP_HELLO, hello, &reply, &e);
+  const int rc = call(vdb_proto::OP_HELLO, hello, &reply, &e);
   if (rc != 0) {
     *err = rc == 1 ? "VDB is unavailable: " + e.message() : "VDB is unavailable";
     close();
@@ -53,7 +58,7 @@ bool Vdb_conn::connect(vdb::ConnKind kind, uint64_t conn_id, std::string *err) {
   return true;
 }
 
-bool Vdb_conn::send(uint8_t op, const google::protobuf::MessageLite &req) {
+bool Vdb_conn::send(vdb_proto::Op op, const google::protobuf::MessageLite &req) {
   if (fd_ < 0) return false;
   std::string body;
   if (!req.SerializeToString(&body) || !vdb_proto::write_frame(fd_, op, body)) {
@@ -63,11 +68,11 @@ bool Vdb_conn::send(uint8_t op, const google::protobuf::MessageLite &req) {
   return true;
 }
 
-int Vdb_conn::call(uint8_t op, const google::protobuf::MessageLite &req, google::protobuf::MessageLite *reply,
+int Vdb_conn::call(vdb_proto::Op op, const google::protobuf::MessageLite &req, google::protobuf::MessageLite *reply,
                    vdb::Error *err) {
   if (!send(op, req)) return -1;
   for (;;) {
-    uint8_t rop;
+    vdb_proto::Op rop{};
     std::string body;
     if (!vdb_proto::read_frame(fd_, &rop, &body)) {
       close();
@@ -94,10 +99,10 @@ int Vdb_conn::call(uint8_t op, const google::protobuf::MessageLite &req, google:
     }
     if (rop == vdb_proto::OP_ERROR) {
       if (err && !err->ParseFromString(body)) err->set_message("malformed error reply");
-      if (err && err->code() >= vdb_proto::E_PROTOCOL) close();
+      if (err && vdb_proto::is_protocol_error(err->code())) close();
       return 1;
     }
-    if (rop != static_cast<uint8_t>(op | vdb_proto::kReplyBit)) {
+    if (!vdb_proto::is_reply_to(rop, op)) {
       close();
       return -1;
     }

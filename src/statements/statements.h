@@ -4,13 +4,17 @@
 
 #include "mysql/plugin.h"
 #include "mysql/plugin_audit.h"
-#include "storage/vdb/common/conn.h"
+#include "common/conn.h"
+#include "common/counters.h"
 
 /* Event connections (eventpool.cc). A synchronous call borrows one of four
    connections; an asynchronous Event goes to a bounded queue and is dropped
    and counted when the queue is full (product doc 04 §2.3). */
-int vdb_event_call(uint8_t op, const google::protobuf::MessageLite &req, google::protobuf::MessageLite *reply,
+int vdb_event_call(vdb_proto::Op op, const google::protobuf::MessageLite &req, google::protobuf::MessageLite *reply,
                    vdb::Error *err, bool *query_intercept);
+/* Whether vdb-mysql has an intercept handler attached (the event
+   connection's Hello flag); false when vdb-mysql is unreachable. */
+bool vdb_event_query_intercept();
 void vdb_event_send(const vdb::Event &e);
 void vdb_events_start();
 void vdb_events_stop();

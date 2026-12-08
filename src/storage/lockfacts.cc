@@ -9,7 +9,7 @@
 #include "mysql/plugin.h"
 #include "sql/handler.h"
 #include "sql/table.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 vdb::ThrLockType thr_lock_of(thr_lock_type lt) {

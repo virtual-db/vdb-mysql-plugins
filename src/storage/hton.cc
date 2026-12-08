@@ -2,29 +2,31 @@
    transaction commit and rollback, savepoints, consistent snapshots, the end
    of a connection, kill, and push_to_engine. Two-phase commit is not
    implemented (product doc 07 §5). */
+#include <memory>
+
 #include "sql/handler.h"
 #include "sql/sql_class.h"
-#include "storage/vdb/common/errors.h"
-#include "storage/vdb/common/session.h"
-#include "storage/vdb/storage/ha_vdb.h"
+#include "common/errors.h"
+#include "common/session.h"
+#include "storage/ha_vdb.h"
 
 namespace {
 
 /* Send a message with an empty or named body on the session's connection.
    A transport failure means vdb-mysql is gone: the transaction is lost. */
-int send_simple(THD *thd, uint8_t op, const google::protobuf::MessageLite &req) {
-  Vdb_session *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
+int send_simple(THD *thd, vdb_proto::Op op, const google::protobuf::MessageLite &req) {
+  auto *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
   if (s == nullptr || !s->conn.is_open()) return 0;
   vdb::Error e;
-  int rc = s->conn.call(op, req, nullptr, &e);
+  const int rc = s->conn.call(op, req, nullptr, &e);
   if (rc < 0) {
     my_error(ER_GET_ERRMSG, MYF(0), HA_ERR_VDB, "VDB is unavailable", "vdb_mysql_storage");
     return HA_ERR_VDB;
   }
   if (rc > 0) {
     std::string msg;
-    unsigned key;
-    int err = vdb_ha_error(e, &msg, &key);
+    unsigned key = 0;
+    const int err = vdb_ha_error(e, &msg, &key);
     if (err == HA_ERR_LOCK_DEADLOCK || err == HA_ERR_LOCK_WAIT_TIMEOUT) return err;
     my_error(ER_GET_ERRMSG, MYF(0), err, msg.c_str(), "vdb_mysql_storage");
     return err;
@@ -34,11 +36,11 @@ int send_simple(THD *thd, uint8_t op, const google::protobuf::MessageLite &req) 
 
 /* commit(all=false) ends a statement; in autocommit it ends the transaction. */
 int vdb_commit(handlerton *, THD *thd, bool all) {
-  Vdb_session *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
+  auto *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
   if (s == nullptr) return 0;
   const bool multi = thd_test_options(thd, OPTION_NOT_AUTOCOMMIT | OPTION_BEGIN);
-  vdb::Empty req;
-  int rc;
+  const vdb::Empty req;
+  int rc = 0;
   if (all || !multi) {
     rc = send_simple(thd, vdb_proto::OP_COMMIT, req);
     s->in_trx = false;
@@ -51,11 +53,11 @@ int vdb_commit(handlerton *, THD *thd, bool all) {
 }
 
 int vdb_rollback(handlerton *, THD *thd, bool all) {
-  Vdb_session *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
+  auto *s = static_cast<Vdb_session *>(thd_get_ha_data(thd, vdb_hton));
   if (s == nullptr) return 0;
   const bool multi = thd_test_options(thd, OPTION_NOT_AUTOCOMMIT | OPTION_BEGIN);
-  vdb::Empty req;
-  int rc;
+  const vdb::Empty req;
+  int rc = 0;
   if (all || !multi) {
     rc = send_simple(thd, vdb_proto::OP_ROLLBACK, req);
     s->in_trx = false;
@@ -93,11 +95,11 @@ bool vdb_savepoint_rollback_can_release_mdl(handlerton *, THD *) { return true; 
 /* START TRANSACTION WITH CONSISTENT SNAPSHOT: take the snapshot pair now. */
 int vdb_start_consistent_snapshot(handlerton *, THD *thd) {
   std::string msg;
-  if (int e = vdb_begin_statement(thd, &msg)) {
+  if (const int e = vdb_begin_statement(thd, &msg)) {
     my_error(ER_GET_ERRMSG, MYF(0), e, msg.c_str(), "vdb_mysql_storage");
     return 1;
   }
-  vdb::Empty req;
+  const vdb::Empty req;
   return send_simple(thd, vdb_proto::OP_SNAPSHOT, req) ? 1 : 0;
 }
 
@@ -109,7 +111,7 @@ int vdb_close_connection(handlerton *, THD *thd) {
 
 /* KILL: sent on the shared kill connection, because the session's own may
    be waiting on a lock. */
-Vdb_conn *kill_conn = nullptr;
+std::unique_ptr<Vdb_conn> kill_conn;
 mysql_mutex_t kill_mutex;
 bool kill_mutex_ready = false;
 
@@ -117,7 +119,7 @@ void vdb_kill_connection(handlerton *, THD *thd) {
   if (!kill_mutex_ready) return;
   mysql_mutex_lock(&kill_mutex);
   std::string err;
-  if (kill_conn == nullptr) kill_conn = new Vdb_conn();
+  if (kill_conn == nullptr) kill_conn = std::make_unique<Vdb_conn>();
   if (kill_conn->is_open() || kill_conn->connect(vdb::CONN_KILL, 0, &err)) {
     vdb::Kill k;
     k.set_conn_id(thd_get_thread_id(thd));
@@ -130,7 +132,6 @@ void vdb_post_ddl(THD *) {}
 
 }  // namespace
 
-handler *vdb_create_handler(handlerton *hton, TABLE_SHARE *table, bool, MEM_ROOT *mem_root);
 int vdb_push_to_engine(THD *thd, AccessPath *root, JOIN *join);
 
 /* Build the handlerton (doc 08 §2). */
@@ -160,8 +161,7 @@ int vdb_storage_init(void *p) {
 int vdb_storage_deinit(void *) {
   if (kill_mutex_ready) {
     mysql_mutex_lock(&kill_mutex);
-    delete kill_conn;
-    kill_conn = nullptr;
+    kill_conn.reset();
     mysql_mutex_unlock(&kill_mutex);
     mysql_mutex_destroy(&kill_mutex);
     kill_mutex_ready = false;
