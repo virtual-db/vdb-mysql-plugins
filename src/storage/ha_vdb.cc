@@ -164,25 +164,17 @@ int ha_vdb_mysql_storage::external_lock(THD *thd, int lock_type) {
     if (bulk) flush_bulk();
     return 0;
   }
-  lock_mode = vdb::LOCK_NONE;
-  if (lock_type == F_WRLCK)
-    lock_mode = vdb::LOCK_EXCLUSIVE;
-  else if (table->reginfo.lock_type == TL_READ_WITH_SHARED_LOCKS)
-    lock_mode = vdb::LOCK_SHARED;
+  note_external_lock(lock_type);
   return begin(thd);
 }
 
 int ha_vdb_mysql_storage::start_stmt(THD *thd, thr_lock_type lock_type) {
-  if (lock_type >= TL_WRITE_ALLOW_WRITE)
-    lock_mode = vdb::LOCK_EXCLUSIVE;
-  else if (lock_type == TL_READ_WITH_SHARED_LOCKS)
-    lock_mode = vdb::LOCK_SHARED;
-  else
-    lock_mode = vdb::LOCK_NONE;
+  note_start_stmt(thd, lock_type);
   return begin(thd);
 }
 
-THR_LOCK_DATA **ha_vdb_mysql_storage::store_lock(THD *, THR_LOCK_DATA **to, enum thr_lock_type lt) {
+THR_LOCK_DATA **ha_vdb_mysql_storage::store_lock(THD *thd, THR_LOCK_DATA **to, enum thr_lock_type lt) {
+  note_store_lock(thd, lt);  // before the rewrite below: the type mysqld passed
   if (lt != TL_IGNORE && lock_data.type == TL_UNLOCK) {
     /* Row locks are vdb-core's: let concurrent writers in, as InnoDB does. */
     if (lt >= TL_WRITE_CONCURRENT_INSERT && lt <= TL_WRITE) lt = TL_WRITE_ALLOW_WRITE;

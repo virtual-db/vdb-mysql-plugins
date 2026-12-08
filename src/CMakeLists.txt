@@ -30,6 +30,7 @@ SET(VDB_SOURCES
   storage/ddl.cc
   storage/stats.cc
   storage/lockwait.cc
+  storage/lockfacts.cc
   storage/images.cc
   auth/relay.cc
   auth/caching_sha2.cc

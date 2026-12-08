@@ -186,6 +186,9 @@ extern QueryReceivedReplyDefaultTypeInternal _QueryReceivedReply_default_instanc
 class Range;
 struct RangeDefaultTypeInternal;
 extern RangeDefaultTypeInternal _Range_default_instance_;
+class ReadLockFacts;
+struct ReadLockFactsDefaultTypeInternal;
+extern ReadLockFactsDefaultTypeInternal _ReadLockFacts_default_instance_;
 class Rewrite;
 struct RewriteDefaultTypeInternal;
 extern RewriteDefaultTypeInternal _Rewrite_default_instance_;
@@ -415,6 +418,104 @@ const std::string& LockMode_Name(T value) {
 }
 const std::string& LockMode_Name(LockMode value);
 bool LockMode_Parse(absl::string_view name, LockMode* value);
+enum ThrLockType : int {
+  THR_LOCK_UNSPECIFIED = 0,
+  TL_IGNORE = 1,
+  TL_UNLOCK = 2,
+  TL_READ_DEFAULT = 3,
+  TL_READ = 4,
+  TL_READ_WITH_SHARED_LOCKS = 5,
+  TL_READ_HIGH_PRIORITY = 6,
+  TL_READ_NO_INSERT = 7,
+  TL_WRITE_ALLOW_WRITE = 8,
+  TL_WRITE_CONCURRENT_DEFAULT = 9,
+  TL_WRITE_CONCURRENT_INSERT = 10,
+  TL_WRITE_DEFAULT = 11,
+  TL_WRITE_LOW_PRIORITY = 12,
+  TL_WRITE = 13,
+  TL_WRITE_ONLY = 14,
+  ThrLockType_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::min(),
+  ThrLockType_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::max(),
+};
+
+bool ThrLockType_IsValid(int value);
+constexpr ThrLockType ThrLockType_MIN = static_cast<ThrLockType>(0);
+constexpr ThrLockType ThrLockType_MAX = static_cast<ThrLockType>(14);
+constexpr int ThrLockType_ARRAYSIZE = 14 + 1;
+const std::string& ThrLockType_Name(ThrLockType value);
+template <typename T>
+const std::string& ThrLockType_Name(T value) {
+  static_assert(std::is_same<T, ThrLockType>::value ||
+                    std::is_integral<T>::value,
+                "Incorrect type passed to ThrLockType_Name().");
+  return ThrLockType_Name(static_cast<ThrLockType>(value));
+}
+const std::string& ThrLockType_Name(ThrLockType value);
+bool ThrLockType_Parse(absl::string_view name, ThrLockType* value);
+enum SqlCommand : int {
+  SQL_COMMAND_UNSPECIFIED = 0,
+  SQL_COMMAND_OTHER = 1,
+  SQL_COMMAND_SELECT = 2,
+  SQL_COMMAND_INSERT_SELECT = 3,
+  SQL_COMMAND_REPLACE_SELECT = 4,
+  SQL_COMMAND_UPDATE = 5,
+  SQL_COMMAND_CREATE_TABLE = 6,
+  SQL_COMMAND_CHECKSUM = 7,
+  SQL_COMMAND_LOCK_TABLES = 8,
+  SQL_COMMAND_FLUSH = 9,
+  SQL_COMMAND_DROP_TABLE = 10,
+  SQL_COMMAND_INSERT = 11,
+  SQL_COMMAND_DELETE = 12,
+  SQL_COMMAND_REPLACE = 13,
+  SQL_COMMAND_UPDATE_MULTI = 14,
+  SQL_COMMAND_DELETE_MULTI = 15,
+  SQL_COMMAND_HA_READ = 16,
+  SqlCommand_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::min(),
+  SqlCommand_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::max(),
+};
+
+bool SqlCommand_IsValid(int value);
+constexpr SqlCommand SqlCommand_MIN = static_cast<SqlCommand>(0);
+constexpr SqlCommand SqlCommand_MAX = static_cast<SqlCommand>(16);
+constexpr int SqlCommand_ARRAYSIZE = 16 + 1;
+const std::string& SqlCommand_Name(SqlCommand value);
+template <typename T>
+const std::string& SqlCommand_Name(T value) {
+  static_assert(std::is_same<T, SqlCommand>::value ||
+                    std::is_integral<T>::value,
+                "Incorrect type passed to SqlCommand_Name().");
+  return SqlCommand_Name(static_cast<SqlCommand>(value));
+}
+const std::string& SqlCommand_Name(SqlCommand value);
+bool SqlCommand_Parse(absl::string_view name, SqlCommand* value);
+enum ExternalLock : int {
+  EXTERNAL_LOCK_UNSPECIFIED = 0,
+  EXTERNAL_LOCK_READ = 1,
+  EXTERNAL_LOCK_WRITE = 2,
+  ExternalLock_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::min(),
+  ExternalLock_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::max(),
+};
+
+bool ExternalLock_IsValid(int value);
+constexpr ExternalLock ExternalLock_MIN = static_cast<ExternalLock>(0);
+constexpr ExternalLock ExternalLock_MAX = static_cast<ExternalLock>(2);
+constexpr int ExternalLock_ARRAYSIZE = 2 + 1;
+const std::string& ExternalLock_Name(ExternalLock value);
+template <typename T>
+const std::string& ExternalLock_Name(T value) {
+  static_assert(std::is_same<T, ExternalLock>::value ||
+                    std::is_integral<T>::value,
+                "Incorrect type passed to ExternalLock_Name().");
+  return ExternalLock_Name(static_cast<ExternalLock>(value));
+}
+const std::string& ExternalLock_Name(ExternalLock value);
+bool ExternalLock_Parse(absl::string_view name, ExternalLock* value);
 enum ScanKind : int {
   SCAN_UNORDERED = 0,
   SCAN_PRIMARY_RANGE = 1,
@@ -1394,6 +1495,7 @@ class RowRef final :
     kPkFieldNumber = 2,
     kWholeFieldNumber = 4,
     kOriginFieldNumber = 1,
+    kNewLockFieldNumber = 5,
   };
   // bytes source_key = 3;
   void clear_source_key() ;
@@ -1451,12 +1553,22 @@ class RowRef final :
   void _internal_set_origin(::vdb::Origin value);
 
   public:
+  // .vdb.LockMode new_lock = 5;
+  void clear_new_lock() ;
+  ::vdb::LockMode new_lock() const;
+  void set_new_lock(::vdb::LockMode value);
+
+  private:
+  ::vdb::LockMode _internal_new_lock() const;
+  void _internal_set_new_lock(::vdb::LockMode value);
+
+  public:
   // @@protoc_insertion_point(class_scope:vdb.RowRef)
  private:
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 4, 2, 0, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<3, 5, 2, 0, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -1467,6 +1579,7 @@ class RowRef final :
     ::vdb::Key* pk_;
     ::vdb::Row* whole_;
     int origin_;
+    int new_lock_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -3419,6 +3532,230 @@ class TableOpenReply final :
   friend struct ::TableStruct_vdb_2eproto;
 };// -------------------------------------------------------------------
 
+class ReadLockFacts final :
+    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.ReadLockFacts) */ {
+ public:
+  inline ReadLockFacts() : ReadLockFacts(nullptr) {}
+  ~ReadLockFacts() override;
+  template<typename = void>
+  explicit PROTOBUF_CONSTEXPR ReadLockFacts(::google::protobuf::internal::ConstantInitialized);
+
+  ReadLockFacts(const ReadLockFacts& from);
+  ReadLockFacts(ReadLockFacts&& from) noexcept
+    : ReadLockFacts() {
+    *this = ::std::move(from);
+  }
+
+  inline ReadLockFacts& operator=(const ReadLockFacts& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ReadLockFacts& operator=(ReadLockFacts&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const std::string& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
+  }
+  inline std::string* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<std::string>();
+  }
+
+  static const ReadLockFacts& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ReadLockFacts* internal_default_instance() {
+    return reinterpret_cast<const ReadLockFacts*>(
+               &_ReadLockFacts_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    16;
+
+  friend void swap(ReadLockFacts& a, ReadLockFacts& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ReadLockFacts* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ReadLockFacts* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ReadLockFacts* New(::google::protobuf::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ReadLockFacts>(arena);
+  }
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
+  void CopyFrom(const ReadLockFacts& from);
+  void MergeFrom(const ReadLockFacts& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  ::size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(ReadLockFacts* other);
+
+  private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() {
+    return "vdb.ReadLockFacts";
+  }
+  protected:
+  explicit ReadLockFacts(::google::protobuf::Arena* arena);
+  public:
+
+  std::string GetTypeName() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kStoreLockTypeFieldNumber = 1,
+    kStoreSqlCommandFieldNumber = 2,
+    kExternalLockFieldNumber = 4,
+    kStoreInLockTablesFieldNumber = 3,
+    kStartStmtFieldNumber = 5,
+    kForHandlerFieldNumber = 8,
+    kStartStmtTypeFieldNumber = 6,
+    kStartStmtSqlCommandFieldNumber = 7,
+  };
+  // .vdb.ThrLockType store_lock_type = 1;
+  void clear_store_lock_type() ;
+  ::vdb::ThrLockType store_lock_type() const;
+  void set_store_lock_type(::vdb::ThrLockType value);
+
+  private:
+  ::vdb::ThrLockType _internal_store_lock_type() const;
+  void _internal_set_store_lock_type(::vdb::ThrLockType value);
+
+  public:
+  // .vdb.SqlCommand store_sql_command = 2;
+  void clear_store_sql_command() ;
+  ::vdb::SqlCommand store_sql_command() const;
+  void set_store_sql_command(::vdb::SqlCommand value);
+
+  private:
+  ::vdb::SqlCommand _internal_store_sql_command() const;
+  void _internal_set_store_sql_command(::vdb::SqlCommand value);
+
+  public:
+  // .vdb.ExternalLock external_lock = 4;
+  void clear_external_lock() ;
+  ::vdb::ExternalLock external_lock() const;
+  void set_external_lock(::vdb::ExternalLock value);
+
+  private:
+  ::vdb::ExternalLock _internal_external_lock() const;
+  void _internal_set_external_lock(::vdb::ExternalLock value);
+
+  public:
+  // bool store_in_lock_tables = 3;
+  void clear_store_in_lock_tables() ;
+  bool store_in_lock_tables() const;
+  void set_store_in_lock_tables(bool value);
+
+  private:
+  bool _internal_store_in_lock_tables() const;
+  void _internal_set_store_in_lock_tables(bool value);
+
+  public:
+  // bool start_stmt = 5;
+  void clear_start_stmt() ;
+  bool start_stmt() const;
+  void set_start_stmt(bool value);
+
+  private:
+  bool _internal_start_stmt() const;
+  void _internal_set_start_stmt(bool value);
+
+  public:
+  // bool for_handler = 8;
+  void clear_for_handler() ;
+  bool for_handler() const;
+  void set_for_handler(bool value);
+
+  private:
+  bool _internal_for_handler() const;
+  void _internal_set_for_handler(bool value);
+
+  public:
+  // .vdb.ThrLockType start_stmt_type = 6;
+  void clear_start_stmt_type() ;
+  ::vdb::ThrLockType start_stmt_type() const;
+  void set_start_stmt_type(::vdb::ThrLockType value);
+
+  private:
+  ::vdb::ThrLockType _internal_start_stmt_type() const;
+  void _internal_set_start_stmt_type(::vdb::ThrLockType value);
+
+  public:
+  // .vdb.SqlCommand start_stmt_sql_command = 7;
+  void clear_start_stmt_sql_command() ;
+  ::vdb::SqlCommand start_stmt_sql_command() const;
+  void set_start_stmt_sql_command(::vdb::SqlCommand value);
+
+  private:
+  ::vdb::SqlCommand _internal_start_stmt_sql_command() const;
+  void _internal_set_start_stmt_sql_command(::vdb::SqlCommand value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:vdb.ReadLockFacts)
+ private:
+  class _Internal;
+
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 8, 0, 0, 2> _table_;
+  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    int store_lock_type_;
+    int store_sql_command_;
+    int external_lock_;
+    bool store_in_lock_tables_;
+    bool start_stmt_;
+    bool for_handler_;
+    int start_stmt_type_;
+    int start_stmt_sql_command_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vdb_2eproto;
+};// -------------------------------------------------------------------
+
 class Setting final :
     public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.Setting) */ {
  public:
@@ -3466,7 +3803,7 @@ class Setting final :
                &_Setting_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(Setting& a, Setting& b) {
     a.Swap(&b);
@@ -3630,7 +3967,7 @@ class StmtBegin final :
                &_StmtBegin_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(StmtBegin& a, StmtBegin& b) {
     a.Swap(&b);
@@ -3698,7 +4035,6 @@ class StmtBegin final :
     kDatabaseFieldNumber = 2,
     kDigestFieldNumber = 12,
     kIsolationFieldNumber = 4,
-    kLockIntentFieldNumber = 6,
     kControlFieldNumber = 3,
     kAutocommitFieldNumber = 5,
     kForeignKeyChecksFieldNumber = 7,
@@ -3782,16 +4118,6 @@ class StmtBegin final :
   void _internal_set_isolation(::vdb::Isolation value);
 
   public:
-  // .vdb.LockMode lock_intent = 6;
-  void clear_lock_intent() ;
-  ::vdb::LockMode lock_intent() const;
-  void set_lock_intent(::vdb::LockMode value);
-
-  private:
-  ::vdb::LockMode _internal_lock_intent() const;
-  void _internal_set_lock_intent(::vdb::LockMode value);
-
-  public:
   // bool control = 3;
   void clear_control() ;
   bool control() const;
@@ -3857,7 +4183,7 @@ class StmtBegin final :
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 12, 1, 51, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<4, 11, 1, 51, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -3867,7 +4193,6 @@ class StmtBegin final :
     ::google::protobuf::internal::ArenaStringPtr database_;
     ::google::protobuf::internal::ArenaStringPtr digest_;
     int isolation_;
-    int lock_intent_;
     bool control_;
     bool autocommit_;
     bool foreign_key_checks_;
@@ -3928,7 +4253,7 @@ class StmtBeginReply final :
                &_StmtBeginReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(StmtBeginReply& a, StmtBeginReply& b) {
     a.Swap(&b);
@@ -4088,7 +4413,7 @@ class Empty final :
                &_Empty_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(Empty& a, Empty& b) {
     a.Swap(&b);
@@ -4236,7 +4561,7 @@ class Savepoint final :
                &_Savepoint_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(Savepoint& a, Savepoint& b) {
     a.Swap(&b);
@@ -4382,7 +4707,7 @@ class ScanOpen final :
                &_ScanOpen_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(ScanOpen& a, ScanOpen& b) {
     a.Swap(&b);
@@ -4448,12 +4773,12 @@ class ScanOpen final :
     kRangesFieldNumber = 5,
     kColumnsFieldNumber = 7,
     kPushedFieldNumber = 8,
+    kFactsFieldNumber = 11,
     kVersionFieldNumber = 2,
     kTableFieldNumber = 1,
     kIndexFieldNumber = 3,
     kKindFieldNumber = 4,
     kBackwardFieldNumber = 6,
-    kLockFieldNumber = 9,
     kMaxRowsFieldNumber = 10,
   };
   // repeated .vdb.Range ranges = 5;
@@ -4508,6 +4833,21 @@ class ScanOpen final :
   std::string* _internal_mutable_pushed();
 
   public:
+  // .vdb.ReadLockFacts facts = 11;
+  bool has_facts() const;
+  void clear_facts() ;
+  const ::vdb::ReadLockFacts& facts() const;
+  PROTOBUF_NODISCARD ::vdb::ReadLockFacts* release_facts();
+  ::vdb::ReadLockFacts* mutable_facts();
+  void set_allocated_facts(::vdb::ReadLockFacts* value);
+  void unsafe_arena_set_allocated_facts(::vdb::ReadLockFacts* value);
+  ::vdb::ReadLockFacts* unsafe_arena_release_facts();
+
+  private:
+  const ::vdb::ReadLockFacts& _internal_facts() const;
+  ::vdb::ReadLockFacts* _internal_mutable_facts();
+
+  public:
   // uint64 version = 2;
   void clear_version() ;
   ::uint64_t version() const;
@@ -4558,16 +4898,6 @@ class ScanOpen final :
   void _internal_set_backward(bool value);
 
   public:
-  // .vdb.LockMode lock = 9;
-  void clear_lock() ;
-  ::vdb::LockMode lock() const;
-  void set_lock(::vdb::LockMode value);
-
-  private:
-  ::vdb::LockMode _internal_lock() const;
-  void _internal_set_lock(::vdb::LockMode value);
-
-  public:
   // uint32 max_rows = 10;
   void clear_max_rows() ;
   ::uint32_t max_rows() const;
@@ -4583,23 +4913,24 @@ class ScanOpen final :
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 10, 1, 35, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<4, 10, 2, 35, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::vdb::Range > ranges_;
     ::google::protobuf::RepeatedField<::uint32_t> columns_;
     mutable ::google::protobuf::internal::CachedSize _columns_cached_byte_size_;
     ::google::protobuf::internal::ArenaStringPtr pushed_;
+    ::vdb::ReadLockFacts* facts_;
     ::uint64_t version_;
     ::uint32_t table_;
     ::uint32_t index_;
     int kind_;
     bool backward_;
-    int lock_;
     ::uint32_t max_rows_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -4653,7 +4984,7 @@ class Batch final :
                &_Batch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(Batch& a, Batch& b) {
     a.Swap(&b);
@@ -4854,7 +5185,7 @@ class ScanOpenReply final :
                &_ScanOpenReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(ScanOpenReply& a, ScanOpenReply& b) {
     a.Swap(&b);
@@ -5096,7 +5427,7 @@ class ScanNext final :
                &_ScanNext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(ScanNext& a, ScanNext& b) {
     a.Swap(&b);
@@ -5260,7 +5591,7 @@ class ScanNextReply final :
                &_ScanNextReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(ScanNextReply& a, ScanNextReply& b) {
     a.Swap(&b);
@@ -5426,7 +5757,7 @@ class ScanClose final :
                &_ScanClose_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(ScanClose& a, ScanClose& b) {
     a.Swap(&b);
@@ -5566,7 +5897,7 @@ class Unlock final :
                &_Unlock_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(Unlock& a, Unlock& b) {
     a.Swap(&b);
@@ -5724,7 +6055,7 @@ class Lookup final :
                &_Lookup_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(Lookup& a, Lookup& b) {
     a.Swap(&b);
@@ -5789,10 +6120,10 @@ class Lookup final :
   enum : int {
     kKeysFieldNumber = 4,
     kColumnsFieldNumber = 5,
+    kFactsFieldNumber = 7,
     kVersionFieldNumber = 2,
     kTableFieldNumber = 1,
     kIndexFieldNumber = 3,
-    kLockFieldNumber = 6,
   };
   // repeated .vdb.Key keys = 4;
   int keys_size() const;
@@ -5830,6 +6161,21 @@ class Lookup final :
   ::google::protobuf::RepeatedField<::uint32_t>* _internal_mutable_columns();
 
   public:
+  // .vdb.ReadLockFacts facts = 7;
+  bool has_facts() const;
+  void clear_facts() ;
+  const ::vdb::ReadLockFacts& facts() const;
+  PROTOBUF_NODISCARD ::vdb::ReadLockFacts* release_facts();
+  ::vdb::ReadLockFacts* mutable_facts();
+  void set_allocated_facts(::vdb::ReadLockFacts* value);
+  void unsafe_arena_set_allocated_facts(::vdb::ReadLockFacts* value);
+  ::vdb::ReadLockFacts* unsafe_arena_release_facts();
+
+  private:
+  const ::vdb::ReadLockFacts& _internal_facts() const;
+  ::vdb::ReadLockFacts* _internal_mutable_facts();
+
+  public:
   // uint64 version = 2;
   void clear_version() ;
   ::uint64_t version() const;
@@ -5860,34 +6206,25 @@ class Lookup final :
   void _internal_set_index(::uint32_t value);
 
   public:
-  // .vdb.LockMode lock = 6;
-  void clear_lock() ;
-  ::vdb::LockMode lock() const;
-  void set_lock(::vdb::LockMode value);
-
-  private:
-  ::vdb::LockMode _internal_lock() const;
-  void _internal_set_lock(::vdb::LockMode value);
-
-  public:
   // @@protoc_insertion_point(class_scope:vdb.Lookup)
  private:
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 6, 1, 0, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<3, 6, 2, 0, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedPtrField< ::vdb::Key > keys_;
     ::google::protobuf::RepeatedField<::uint32_t> columns_;
     mutable ::google::protobuf::internal::CachedSize _columns_cached_byte_size_;
+    ::vdb::ReadLockFacts* facts_;
     ::uint64_t version_;
     ::uint32_t table_;
     ::uint32_t index_;
-    int lock_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -5941,7 +6278,7 @@ class LookupReply final :
                &_LookupReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(LookupReply& a, LookupReply& b) {
     a.Swap(&b);
@@ -6155,7 +6492,7 @@ class LookupNext final :
                &_LookupNext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(LookupNext& a, LookupNext& b) {
     a.Swap(&b);
@@ -6301,7 +6638,7 @@ class Count final :
                &_Count_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(Count& a, Count& b) {
     a.Swap(&b);
@@ -6364,8 +6701,24 @@ class Count final :
   // accessors -------------------------------------------------------
 
   enum : int {
+    kFactsFieldNumber = 2,
     kTableFieldNumber = 1,
   };
+  // .vdb.ReadLockFacts facts = 2;
+  bool has_facts() const;
+  void clear_facts() ;
+  const ::vdb::ReadLockFacts& facts() const;
+  PROTOBUF_NODISCARD ::vdb::ReadLockFacts* release_facts();
+  ::vdb::ReadLockFacts* mutable_facts();
+  void set_allocated_facts(::vdb::ReadLockFacts* value);
+  void unsafe_arena_set_allocated_facts(::vdb::ReadLockFacts* value);
+  ::vdb::ReadLockFacts* unsafe_arena_release_facts();
+
+  private:
+  const ::vdb::ReadLockFacts& _internal_facts() const;
+  ::vdb::ReadLockFacts* _internal_mutable_facts();
+
+  public:
   // uint32 table = 1;
   void clear_table() ;
   ::uint32_t table() const;
@@ -6381,13 +6734,15 @@ class Count final :
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 1, 0, 0, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<1, 2, 1, 0, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
-    ::uint32_t table_;
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
     mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    ::vdb::ReadLockFacts* facts_;
+    ::uint32_t table_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -6441,7 +6796,7 @@ class CountReply final :
                &_CountReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(CountReply& a, CountReply& b) {
     a.Swap(&b);
@@ -6593,7 +6948,7 @@ class Stats final :
                &_Stats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(Stats& a, Stats& b) {
     a.Swap(&b);
@@ -6775,7 +7130,7 @@ class IndexStats final :
                &_IndexStats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(IndexStats& a, IndexStats& b) {
     a.Swap(&b);
@@ -6935,7 +7290,7 @@ class StatsReply final :
                &_StatsReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(StatsReply& a, StatsReply& b) {
     a.Swap(&b);
@@ -7167,7 +7522,7 @@ class Insert final :
                &_Insert_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(Insert& a, Insert& b) {
     a.Swap(&b);
@@ -7342,7 +7697,7 @@ class InsertBatch final :
                &_InsertBatch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(InsertBatch& a, InsertBatch& b) {
     a.Swap(&b);
@@ -7522,7 +7877,7 @@ class WriteResult final :
                &_WriteResult_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(WriteResult& a, WriteResult& b) {
     a.Swap(&b);
@@ -7680,7 +8035,7 @@ class InsertReply final :
                &_InsertReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(InsertReply& a, InsertReply& b) {
     a.Swap(&b);
@@ -7848,7 +8203,7 @@ class Update final :
                &_Update_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    41;
 
   friend void swap(Update& a, Update& b) {
     a.Swap(&b);
@@ -8040,7 +8395,7 @@ class Delete final :
                &_Delete_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    42;
 
   friend void swap(Delete& a, Delete& b) {
     a.Swap(&b);
@@ -8198,7 +8553,7 @@ class AutoIncrement final :
                &_AutoIncrement_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    43;
 
   friend void swap(AutoIncrement& a, AutoIncrement& b) {
     a.Swap(&b);
@@ -8350,7 +8705,7 @@ class AutoIncrementReply final :
                &_AutoIncrementReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    44;
 
   friend void swap(AutoIncrementReply& a, AutoIncrementReply& b) {
     a.Swap(&b);
@@ -8502,7 +8857,7 @@ class Truncate final :
                &_Truncate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    45;
 
   friend void swap(Truncate& a, Truncate& b) {
     a.Swap(&b);
@@ -8642,7 +8997,7 @@ class DeleteAll final :
                &_DeleteAll_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    46;
 
   friend void swap(DeleteAll& a, DeleteAll& b) {
     a.Swap(&b);
@@ -8782,7 +9137,7 @@ class DeleteAllReply final :
                &_DeleteAllReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    47;
 
   friend void swap(DeleteAllReply& a, DeleteAllReply& b) {
     a.Swap(&b);
@@ -8934,7 +9289,7 @@ class ColumnDef final :
                &_ColumnDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    48;
 
   friend void swap(ColumnDef& a, ColumnDef& b) {
     a.Swap(&b);
@@ -9224,7 +9579,7 @@ class IndexDef final :
                &_IndexDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    49;
 
   friend void swap(IndexDef& a, IndexDef& b) {
     a.Swap(&b);
@@ -9478,7 +9833,7 @@ class ForeignKeyDef final :
                &_ForeignKeyDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    50;
 
   friend void swap(ForeignKeyDef& a, ForeignKeyDef& b) {
     a.Swap(&b);
@@ -9747,7 +10102,7 @@ class TableDefinition final :
                &_TableDefinition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    51;
 
   friend void swap(TableDefinition& a, TableDefinition& b) {
     a.Swap(&b);
@@ -10001,7 +10356,7 @@ class Catalog final :
                &_Catalog_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    52;
 
   friend void swap(Catalog& a, Catalog& b) {
     a.Swap(&b);
@@ -10207,7 +10562,7 @@ class CatalogReply final :
                &_CatalogReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    53;
 
   friend void swap(CatalogReply& a, CatalogReply& b) {
     a.Swap(&b);
@@ -10379,7 +10734,7 @@ class Alter final :
                &_Alter_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    54;
 
   friend void swap(Alter& a, Alter& b) {
     a.Swap(&b);
@@ -10607,7 +10962,7 @@ class AlterReply final :
                &_AlterReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    55;
 
   friend void swap(AlterReply& a, AlterReply& b) {
     a.Swap(&b);
@@ -10777,7 +11132,7 @@ class AlterRows final :
                &_AlterRows_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    56;
 
   friend void swap(AlterRows& a, AlterRows& b) {
     a.Swap(&b);
@@ -10917,7 +11272,7 @@ class AlterPut final :
                &_AlterPut_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    57;
 
   friend void swap(AlterPut& a, AlterPut& b) {
     a.Swap(&b);
@@ -11097,7 +11452,7 @@ class Kill final :
                &_Kill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    58;
 
   friend void swap(Kill& a, Kill& b) {
     a.Swap(&b);
@@ -11237,7 +11592,7 @@ class AuthBegin final :
                &_AuthBegin_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(AuthBegin& a, AuthBegin& b) {
     a.Swap(&b);
@@ -11443,7 +11798,7 @@ class AuthBeginReply final :
                &_AuthBeginReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(AuthBeginReply& a, AuthBeginReply& b) {
     a.Swap(&b);
@@ -11649,7 +12004,7 @@ class AuthAnswer final :
                &_AuthAnswer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    61;
 
   friend void swap(AuthAnswer& a, AuthAnswer& b) {
     a.Swap(&b);
@@ -11795,7 +12150,7 @@ class AuthReply final :
                &_AuthReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    62;
 
   friend void swap(AuthReply& a, AuthReply& b) {
     a.Swap(&b);
@@ -12031,7 +12386,7 @@ class AuthPass final :
                &_AuthPass_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    63;
 
   friend void swap(AuthPass& a, AuthPass& b) {
     a.Swap(&b);
@@ -12177,7 +12532,7 @@ class Rewrite final :
                &_Rewrite_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    64;
 
   friend void swap(Rewrite& a, Rewrite& b) {
     a.Swap(&b);
@@ -12335,7 +12690,7 @@ class ByteRange final :
                &_ByteRange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    65;
 
   friend void swap(ByteRange& a, ByteRange& b) {
     a.Swap(&b);
@@ -12487,7 +12842,7 @@ class RewriteReply final :
                &_RewriteReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    66;
 
   friend void swap(RewriteReply& a, RewriteReply& b) {
     a.Swap(&b);
@@ -12647,7 +13002,7 @@ class DdlCaptured final :
                &_DdlCaptured_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    67;
 
   friend void swap(DdlCaptured& a, DdlCaptured& b) {
     a.Swap(&b);
@@ -12889,7 +13244,7 @@ class Event final :
                &_Event_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    68;
 
   friend void swap(Event& a, Event& b) {
     a.Swap(&b);
@@ -13179,7 +13534,7 @@ class QueryReceived final :
                &_QueryReceived_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    69;
 
   friend void swap(QueryReceived& a, QueryReceived& b) {
     a.Swap(&b);
@@ -13355,7 +13710,7 @@ class QueryReceivedReply final :
                &_QueryReceivedReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    70;
 
   friend void swap(QueryReceivedReply& a, QueryReceivedReply& b) {
     a.Swap(&b);
@@ -14250,6 +14605,28 @@ inline void RowRef::set_allocated_whole(::vdb::Row* value) {
 
   _impl_.whole_ = reinterpret_cast<::vdb::Row*>(value);
   // @@protoc_insertion_point(field_set_allocated:vdb.RowRef.whole)
+}
+
+// .vdb.LockMode new_lock = 5;
+inline void RowRef::clear_new_lock() {
+  _impl_.new_lock_ = 0;
+}
+inline ::vdb::LockMode RowRef::new_lock() const {
+  // @@protoc_insertion_point(field_get:vdb.RowRef.new_lock)
+  return _internal_new_lock();
+}
+inline void RowRef::set_new_lock(::vdb::LockMode value) {
+  _internal_set_new_lock(value);
+  // @@protoc_insertion_point(field_set:vdb.RowRef.new_lock)
+}
+inline ::vdb::LockMode RowRef::_internal_new_lock() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return static_cast<::vdb::LockMode>(_impl_.new_lock_);
+}
+inline void RowRef::_internal_set_new_lock(::vdb::LockMode value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.new_lock_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -15597,6 +15974,186 @@ inline void TableOpenReply::_internal_set_identity(::uint32_t value) {
 
 // -------------------------------------------------------------------
 
+// ReadLockFacts
+
+// .vdb.ThrLockType store_lock_type = 1;
+inline void ReadLockFacts::clear_store_lock_type() {
+  _impl_.store_lock_type_ = 0;
+}
+inline ::vdb::ThrLockType ReadLockFacts::store_lock_type() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.store_lock_type)
+  return _internal_store_lock_type();
+}
+inline void ReadLockFacts::set_store_lock_type(::vdb::ThrLockType value) {
+  _internal_set_store_lock_type(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.store_lock_type)
+}
+inline ::vdb::ThrLockType ReadLockFacts::_internal_store_lock_type() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return static_cast<::vdb::ThrLockType>(_impl_.store_lock_type_);
+}
+inline void ReadLockFacts::_internal_set_store_lock_type(::vdb::ThrLockType value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.store_lock_type_ = value;
+}
+
+// .vdb.SqlCommand store_sql_command = 2;
+inline void ReadLockFacts::clear_store_sql_command() {
+  _impl_.store_sql_command_ = 0;
+}
+inline ::vdb::SqlCommand ReadLockFacts::store_sql_command() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.store_sql_command)
+  return _internal_store_sql_command();
+}
+inline void ReadLockFacts::set_store_sql_command(::vdb::SqlCommand value) {
+  _internal_set_store_sql_command(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.store_sql_command)
+}
+inline ::vdb::SqlCommand ReadLockFacts::_internal_store_sql_command() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return static_cast<::vdb::SqlCommand>(_impl_.store_sql_command_);
+}
+inline void ReadLockFacts::_internal_set_store_sql_command(::vdb::SqlCommand value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.store_sql_command_ = value;
+}
+
+// bool store_in_lock_tables = 3;
+inline void ReadLockFacts::clear_store_in_lock_tables() {
+  _impl_.store_in_lock_tables_ = false;
+}
+inline bool ReadLockFacts::store_in_lock_tables() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.store_in_lock_tables)
+  return _internal_store_in_lock_tables();
+}
+inline void ReadLockFacts::set_store_in_lock_tables(bool value) {
+  _internal_set_store_in_lock_tables(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.store_in_lock_tables)
+}
+inline bool ReadLockFacts::_internal_store_in_lock_tables() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.store_in_lock_tables_;
+}
+inline void ReadLockFacts::_internal_set_store_in_lock_tables(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.store_in_lock_tables_ = value;
+}
+
+// .vdb.ExternalLock external_lock = 4;
+inline void ReadLockFacts::clear_external_lock() {
+  _impl_.external_lock_ = 0;
+}
+inline ::vdb::ExternalLock ReadLockFacts::external_lock() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.external_lock)
+  return _internal_external_lock();
+}
+inline void ReadLockFacts::set_external_lock(::vdb::ExternalLock value) {
+  _internal_set_external_lock(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.external_lock)
+}
+inline ::vdb::ExternalLock ReadLockFacts::_internal_external_lock() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return static_cast<::vdb::ExternalLock>(_impl_.external_lock_);
+}
+inline void ReadLockFacts::_internal_set_external_lock(::vdb::ExternalLock value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.external_lock_ = value;
+}
+
+// bool start_stmt = 5;
+inline void ReadLockFacts::clear_start_stmt() {
+  _impl_.start_stmt_ = false;
+}
+inline bool ReadLockFacts::start_stmt() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.start_stmt)
+  return _internal_start_stmt();
+}
+inline void ReadLockFacts::set_start_stmt(bool value) {
+  _internal_set_start_stmt(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.start_stmt)
+}
+inline bool ReadLockFacts::_internal_start_stmt() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.start_stmt_;
+}
+inline void ReadLockFacts::_internal_set_start_stmt(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.start_stmt_ = value;
+}
+
+// .vdb.ThrLockType start_stmt_type = 6;
+inline void ReadLockFacts::clear_start_stmt_type() {
+  _impl_.start_stmt_type_ = 0;
+}
+inline ::vdb::ThrLockType ReadLockFacts::start_stmt_type() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.start_stmt_type)
+  return _internal_start_stmt_type();
+}
+inline void ReadLockFacts::set_start_stmt_type(::vdb::ThrLockType value) {
+  _internal_set_start_stmt_type(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.start_stmt_type)
+}
+inline ::vdb::ThrLockType ReadLockFacts::_internal_start_stmt_type() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return static_cast<::vdb::ThrLockType>(_impl_.start_stmt_type_);
+}
+inline void ReadLockFacts::_internal_set_start_stmt_type(::vdb::ThrLockType value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.start_stmt_type_ = value;
+}
+
+// .vdb.SqlCommand start_stmt_sql_command = 7;
+inline void ReadLockFacts::clear_start_stmt_sql_command() {
+  _impl_.start_stmt_sql_command_ = 0;
+}
+inline ::vdb::SqlCommand ReadLockFacts::start_stmt_sql_command() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.start_stmt_sql_command)
+  return _internal_start_stmt_sql_command();
+}
+inline void ReadLockFacts::set_start_stmt_sql_command(::vdb::SqlCommand value) {
+  _internal_set_start_stmt_sql_command(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.start_stmt_sql_command)
+}
+inline ::vdb::SqlCommand ReadLockFacts::_internal_start_stmt_sql_command() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return static_cast<::vdb::SqlCommand>(_impl_.start_stmt_sql_command_);
+}
+inline void ReadLockFacts::_internal_set_start_stmt_sql_command(::vdb::SqlCommand value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.start_stmt_sql_command_ = value;
+}
+
+// bool for_handler = 8;
+inline void ReadLockFacts::clear_for_handler() {
+  _impl_.for_handler_ = false;
+}
+inline bool ReadLockFacts::for_handler() const {
+  // @@protoc_insertion_point(field_get:vdb.ReadLockFacts.for_handler)
+  return _internal_for_handler();
+}
+inline void ReadLockFacts::set_for_handler(bool value) {
+  _internal_set_for_handler(value);
+  // @@protoc_insertion_point(field_set:vdb.ReadLockFacts.for_handler)
+}
+inline bool ReadLockFacts::_internal_for_handler() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.for_handler_;
+}
+inline void ReadLockFacts::_internal_set_for_handler(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.for_handler_ = value;
+}
+
+// -------------------------------------------------------------------
+
 // Setting
 
 // string name = 1;
@@ -15871,28 +16428,6 @@ inline void StmtBegin::_internal_set_autocommit(bool value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
   ;
   _impl_.autocommit_ = value;
-}
-
-// .vdb.LockMode lock_intent = 6;
-inline void StmtBegin::clear_lock_intent() {
-  _impl_.lock_intent_ = 0;
-}
-inline ::vdb::LockMode StmtBegin::lock_intent() const {
-  // @@protoc_insertion_point(field_get:vdb.StmtBegin.lock_intent)
-  return _internal_lock_intent();
-}
-inline void StmtBegin::set_lock_intent(::vdb::LockMode value) {
-  _internal_set_lock_intent(value);
-  // @@protoc_insertion_point(field_set:vdb.StmtBegin.lock_intent)
-}
-inline ::vdb::LockMode StmtBegin::_internal_lock_intent() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return static_cast<::vdb::LockMode>(_impl_.lock_intent_);
-}
-inline void StmtBegin::_internal_set_lock_intent(::vdb::LockMode value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.lock_intent_ = value;
 }
 
 // bool foreign_key_checks = 7;
@@ -16510,28 +17045,6 @@ inline void ScanOpen::set_allocated_pushed(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:vdb.ScanOpen.pushed)
 }
 
-// .vdb.LockMode lock = 9;
-inline void ScanOpen::clear_lock() {
-  _impl_.lock_ = 0;
-}
-inline ::vdb::LockMode ScanOpen::lock() const {
-  // @@protoc_insertion_point(field_get:vdb.ScanOpen.lock)
-  return _internal_lock();
-}
-inline void ScanOpen::set_lock(::vdb::LockMode value) {
-  _internal_set_lock(value);
-  // @@protoc_insertion_point(field_set:vdb.ScanOpen.lock)
-}
-inline ::vdb::LockMode ScanOpen::_internal_lock() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return static_cast<::vdb::LockMode>(_impl_.lock_);
-}
-inline void ScanOpen::_internal_set_lock(::vdb::LockMode value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.lock_ = value;
-}
-
 // uint32 max_rows = 10;
 inline void ScanOpen::clear_max_rows() {
   _impl_.max_rows_ = 0u;
@@ -16552,6 +17065,102 @@ inline void ScanOpen::_internal_set_max_rows(::uint32_t value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
   ;
   _impl_.max_rows_ = value;
+}
+
+// .vdb.ReadLockFacts facts = 11;
+inline bool ScanOpen::has_facts() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.facts_ != nullptr);
+  return value;
+}
+inline void ScanOpen::clear_facts() {
+  if (_impl_.facts_ != nullptr) _impl_.facts_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline const ::vdb::ReadLockFacts& ScanOpen::_internal_facts() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  const ::vdb::ReadLockFacts* p = _impl_.facts_;
+  return p != nullptr ? *p : reinterpret_cast<const ::vdb::ReadLockFacts&>(::vdb::_ReadLockFacts_default_instance_);
+}
+inline const ::vdb::ReadLockFacts& ScanOpen::facts() const {
+  // @@protoc_insertion_point(field_get:vdb.ScanOpen.facts)
+  return _internal_facts();
+}
+inline void ScanOpen::unsafe_arena_set_allocated_facts(::vdb::ReadLockFacts* value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.facts_);
+  }
+  _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:vdb.ScanOpen.facts)
+}
+inline ::vdb::ReadLockFacts* ScanOpen::release_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::vdb::ReadLockFacts* released = _impl_.facts_;
+  _impl_.facts_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+  released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+  if (GetArenaForAllocation() == nullptr) {
+    delete old;
+  }
+#else   // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return released;
+}
+inline ::vdb::ReadLockFacts* ScanOpen::unsafe_arena_release_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  // @@protoc_insertion_point(field_release:vdb.ScanOpen.facts)
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::vdb::ReadLockFacts* temp = _impl_.facts_;
+  _impl_.facts_ = nullptr;
+  return temp;
+}
+inline ::vdb::ReadLockFacts* ScanOpen::_internal_mutable_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  _impl_._has_bits_[0] |= 0x00000001u;
+  if (_impl_.facts_ == nullptr) {
+    auto* p = CreateMaybeMessage<::vdb::ReadLockFacts>(GetArenaForAllocation());
+    _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(p);
+  }
+  return _impl_.facts_;
+}
+inline ::vdb::ReadLockFacts* ScanOpen::mutable_facts() {
+  ::vdb::ReadLockFacts* _msg = _internal_mutable_facts();
+  // @@protoc_insertion_point(field_mutable:vdb.ScanOpen.facts)
+  return _msg;
+}
+inline void ScanOpen::set_allocated_facts(::vdb::ReadLockFacts* value) {
+  ::google::protobuf::Arena* message_arena = GetArenaForAllocation();
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::vdb::ReadLockFacts*>(_impl_.facts_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena =
+        ::google::protobuf::Arena::InternalGetOwningArena(reinterpret_cast<::vdb::ReadLockFacts*>(value));
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+
+  _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(value);
+  // @@protoc_insertion_point(field_set_allocated:vdb.ScanOpen.facts)
 }
 
 // -------------------------------------------------------------------
@@ -17692,26 +18301,100 @@ inline ::google::protobuf::RepeatedField<::uint32_t>* Lookup::_internal_mutable_
   return &_impl_.columns_;
 }
 
-// .vdb.LockMode lock = 6;
-inline void Lookup::clear_lock() {
-  _impl_.lock_ = 0;
+// .vdb.ReadLockFacts facts = 7;
+inline bool Lookup::has_facts() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.facts_ != nullptr);
+  return value;
 }
-inline ::vdb::LockMode Lookup::lock() const {
-  // @@protoc_insertion_point(field_get:vdb.Lookup.lock)
-  return _internal_lock();
+inline void Lookup::clear_facts() {
+  if (_impl_.facts_ != nullptr) _impl_.facts_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000001u;
 }
-inline void Lookup::set_lock(::vdb::LockMode value) {
-  _internal_set_lock(value);
-  // @@protoc_insertion_point(field_set:vdb.Lookup.lock)
-}
-inline ::vdb::LockMode Lookup::_internal_lock() const {
+inline const ::vdb::ReadLockFacts& Lookup::_internal_facts() const {
   PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return static_cast<::vdb::LockMode>(_impl_.lock_);
+  const ::vdb::ReadLockFacts* p = _impl_.facts_;
+  return p != nullptr ? *p : reinterpret_cast<const ::vdb::ReadLockFacts&>(::vdb::_ReadLockFacts_default_instance_);
 }
-inline void Lookup::_internal_set_lock(::vdb::LockMode value) {
+inline const ::vdb::ReadLockFacts& Lookup::facts() const {
+  // @@protoc_insertion_point(field_get:vdb.Lookup.facts)
+  return _internal_facts();
+}
+inline void Lookup::unsafe_arena_set_allocated_facts(::vdb::ReadLockFacts* value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.lock_ = value;
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.facts_);
+  }
+  _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:vdb.Lookup.facts)
+}
+inline ::vdb::ReadLockFacts* Lookup::release_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::vdb::ReadLockFacts* released = _impl_.facts_;
+  _impl_.facts_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+  released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+  if (GetArenaForAllocation() == nullptr) {
+    delete old;
+  }
+#else   // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return released;
+}
+inline ::vdb::ReadLockFacts* Lookup::unsafe_arena_release_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  // @@protoc_insertion_point(field_release:vdb.Lookup.facts)
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::vdb::ReadLockFacts* temp = _impl_.facts_;
+  _impl_.facts_ = nullptr;
+  return temp;
+}
+inline ::vdb::ReadLockFacts* Lookup::_internal_mutable_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  _impl_._has_bits_[0] |= 0x00000001u;
+  if (_impl_.facts_ == nullptr) {
+    auto* p = CreateMaybeMessage<::vdb::ReadLockFacts>(GetArenaForAllocation());
+    _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(p);
+  }
+  return _impl_.facts_;
+}
+inline ::vdb::ReadLockFacts* Lookup::mutable_facts() {
+  ::vdb::ReadLockFacts* _msg = _internal_mutable_facts();
+  // @@protoc_insertion_point(field_mutable:vdb.Lookup.facts)
+  return _msg;
+}
+inline void Lookup::set_allocated_facts(::vdb::ReadLockFacts* value) {
+  ::google::protobuf::Arena* message_arena = GetArenaForAllocation();
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::vdb::ReadLockFacts*>(_impl_.facts_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena =
+        ::google::protobuf::Arena::InternalGetOwningArena(reinterpret_cast<::vdb::ReadLockFacts*>(value));
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+
+  _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(value);
+  // @@protoc_insertion_point(field_set_allocated:vdb.Lookup.facts)
 }
 
 // -------------------------------------------------------------------
@@ -18086,6 +18769,102 @@ inline void Count::_internal_set_table(::uint32_t value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
   ;
   _impl_.table_ = value;
+}
+
+// .vdb.ReadLockFacts facts = 2;
+inline bool Count::has_facts() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  PROTOBUF_ASSUME(!value || _impl_.facts_ != nullptr);
+  return value;
+}
+inline void Count::clear_facts() {
+  if (_impl_.facts_ != nullptr) _impl_.facts_->Clear();
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline const ::vdb::ReadLockFacts& Count::_internal_facts() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  const ::vdb::ReadLockFacts* p = _impl_.facts_;
+  return p != nullptr ? *p : reinterpret_cast<const ::vdb::ReadLockFacts&>(::vdb::_ReadLockFacts_default_instance_);
+}
+inline const ::vdb::ReadLockFacts& Count::facts() const {
+  // @@protoc_insertion_point(field_get:vdb.Count.facts)
+  return _internal_facts();
+}
+inline void Count::unsafe_arena_set_allocated_facts(::vdb::ReadLockFacts* value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.facts_);
+  }
+  _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(value);
+  if (value != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:vdb.Count.facts)
+}
+inline ::vdb::ReadLockFacts* Count::release_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::vdb::ReadLockFacts* released = _impl_.facts_;
+  _impl_.facts_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+  released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+  if (GetArenaForAllocation() == nullptr) {
+    delete old;
+  }
+#else   // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return released;
+}
+inline ::vdb::ReadLockFacts* Count::unsafe_arena_release_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  // @@protoc_insertion_point(field_release:vdb.Count.facts)
+
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  ::vdb::ReadLockFacts* temp = _impl_.facts_;
+  _impl_.facts_ = nullptr;
+  return temp;
+}
+inline ::vdb::ReadLockFacts* Count::_internal_mutable_facts() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  _impl_._has_bits_[0] |= 0x00000001u;
+  if (_impl_.facts_ == nullptr) {
+    auto* p = CreateMaybeMessage<::vdb::ReadLockFacts>(GetArenaForAllocation());
+    _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(p);
+  }
+  return _impl_.facts_;
+}
+inline ::vdb::ReadLockFacts* Count::mutable_facts() {
+  ::vdb::ReadLockFacts* _msg = _internal_mutable_facts();
+  // @@protoc_insertion_point(field_mutable:vdb.Count.facts)
+  return _msg;
+}
+inline void Count::set_allocated_facts(::vdb::ReadLockFacts* value) {
+  ::google::protobuf::Arena* message_arena = GetArenaForAllocation();
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::vdb::ReadLockFacts*>(_impl_.facts_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena =
+        ::google::protobuf::Arena::InternalGetOwningArena(reinterpret_cast<::vdb::ReadLockFacts*>(value));
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+
+  _impl_.facts_ = reinterpret_cast<::vdb::ReadLockFacts*>(value);
+  // @@protoc_insertion_point(field_set_allocated:vdb.Count.facts)
 }
 
 // -------------------------------------------------------------------
@@ -23954,6 +24733,12 @@ template <>
 struct is_proto_enum<::vdb::Isolation> : std::true_type {};
 template <>
 struct is_proto_enum<::vdb::LockMode> : std::true_type {};
+template <>
+struct is_proto_enum<::vdb::ThrLockType> : std::true_type {};
+template <>
+struct is_proto_enum<::vdb::SqlCommand> : std::true_type {};
+template <>
+struct is_proto_enum<::vdb::ExternalLock> : std::true_type {};
 template <>
 struct is_proto_enum<::vdb::ScanKind> : std::true_type {};
 template <>
