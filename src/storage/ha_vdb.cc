@@ -100,6 +100,9 @@ int ha_vdb_mysql_storage::table_open() {
     }
   }
   fetch.assign(r.fetch().begin(), r.fetch().end());
+  batch_update_ok = r.batch_update();
+  batch_delete_ok = r.batch_delete();
+  batch_rows = r.batch_rows();
   return 0;
 }
 
@@ -145,6 +148,10 @@ int ha_vdb_mysql_storage::close() {
 int ha_vdb_mysql_storage::extra(enum ha_extra_function) { return 0; }
 
 int ha_vdb_mysql_storage::reset() {
+  ubulk = dbulk = false;
+  ubulk_req.Clear();
+  dbulk_req.Clear();
+  ubulk_recs.clear();
   pushed.clear();
   pos_rows.clear();
   pos_refs.clear();
@@ -162,6 +169,9 @@ int ha_vdb_mysql_storage::begin(THD *thd) {
 int ha_vdb_mysql_storage::external_lock(THD *thd, int lock_type) {
   if (lock_type == F_UNLCK) {
     if (bulk) flush_bulk();
+    if (ubulk) flush_ubulk();
+    if (dbulk) flush_dbulk();
+    ubulk = dbulk = false;
     return 0;
   }
   note_external_lock(lock_type);

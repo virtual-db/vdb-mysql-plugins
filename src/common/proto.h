@@ -48,6 +48,8 @@ enum class Op : uint8_t {
   OP_AUTO_INCREMENT = 0x34,
   OP_TRUNCATE = 0x35,
   OP_DELETE_ALL = 0x36,
+  OP_UPDATE_BATCH = 0x37,
+  OP_DELETE_BATCH = 0x38,
   OP_CATALOG = 0x40,
   OP_ALTER = 0x41,
   OP_ALTER_ROWS = 0x42,

@@ -117,6 +117,9 @@ extern DeleteAllDefaultTypeInternal _DeleteAll_default_instance_;
 class DeleteAllReply;
 struct DeleteAllReplyDefaultTypeInternal;
 extern DeleteAllReplyDefaultTypeInternal _DeleteAllReply_default_instance_;
+class DeleteBatch;
+struct DeleteBatchDefaultTypeInternal;
+extern DeleteBatchDefaultTypeInternal _DeleteBatch_default_instance_;
 class Empty;
 struct EmptyDefaultTypeInternal;
 extern EmptyDefaultTypeInternal _Empty_default_instance_;
@@ -252,6 +255,9 @@ extern UnlockDefaultTypeInternal _Unlock_default_instance_;
 class Update;
 struct UpdateDefaultTypeInternal;
 extern UpdateDefaultTypeInternal _Update_default_instance_;
+class UpdateBatch;
+struct UpdateBatchDefaultTypeInternal;
+extern UpdateBatchDefaultTypeInternal _UpdateBatch_default_instance_;
 class Value;
 struct ValueDefaultTypeInternal;
 extern ValueDefaultTypeInternal _Value_default_instance_;
@@ -3417,8 +3423,11 @@ class TableOpenReply final :
     kVersionFieldNumber = 2,
     kTableFieldNumber = 1,
     kKindFieldNumber = 3,
-    kShadowCheckFieldNumber = 6,
     kIdentityFieldNumber = 7,
+    kShadowCheckFieldNumber = 6,
+    kBatchUpdateFieldNumber = 8,
+    kBatchDeleteFieldNumber = 9,
+    kBatchRowsFieldNumber = 10,
   };
   // repeated .vdb.IndexFlags indexes = 4;
   int indexes_size() const;
@@ -3487,16 +3496,6 @@ class TableOpenReply final :
   void _internal_set_kind(::vdb::TableKind value);
 
   public:
-  // bool shadow_check = 6;
-  void clear_shadow_check() ;
-  bool shadow_check() const;
-  void set_shadow_check(bool value);
-
-  private:
-  bool _internal_shadow_check() const;
-  void _internal_set_shadow_check(bool value);
-
-  public:
   // uint32 identity = 7;
   void clear_identity() ;
   ::uint32_t identity() const;
@@ -3507,12 +3506,52 @@ class TableOpenReply final :
   void _internal_set_identity(::uint32_t value);
 
   public:
+  // bool shadow_check = 6;
+  void clear_shadow_check() ;
+  bool shadow_check() const;
+  void set_shadow_check(bool value);
+
+  private:
+  bool _internal_shadow_check() const;
+  void _internal_set_shadow_check(bool value);
+
+  public:
+  // bool batch_update = 8;
+  void clear_batch_update() ;
+  bool batch_update() const;
+  void set_batch_update(bool value);
+
+  private:
+  bool _internal_batch_update() const;
+  void _internal_set_batch_update(bool value);
+
+  public:
+  // bool batch_delete = 9;
+  void clear_batch_delete() ;
+  bool batch_delete() const;
+  void set_batch_delete(bool value);
+
+  private:
+  bool _internal_batch_delete() const;
+  void _internal_set_batch_delete(bool value);
+
+  public:
+  // uint32 batch_rows = 10;
+  void clear_batch_rows() ;
+  ::uint32_t batch_rows() const;
+  void set_batch_rows(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_batch_rows() const;
+  void _internal_set_batch_rows(::uint32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:vdb.TableOpenReply)
  private:
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 7, 1, 0, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<4, 10, 1, 0, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -3523,8 +3562,11 @@ class TableOpenReply final :
     ::uint64_t version_;
     ::uint32_t table_;
     int kind_;
-    bool shadow_check_;
     ::uint32_t identity_;
+    bool shadow_check_;
+    bool batch_update_;
+    bool batch_delete_;
+    ::uint32_t batch_rows_;
     mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -8506,6 +8548,326 @@ class Delete final :
   friend struct ::TableStruct_vdb_2eproto;
 };// -------------------------------------------------------------------
 
+class UpdateBatch final :
+    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.UpdateBatch) */ {
+ public:
+  inline UpdateBatch() : UpdateBatch(nullptr) {}
+  ~UpdateBatch() override;
+  template<typename = void>
+  explicit PROTOBUF_CONSTEXPR UpdateBatch(::google::protobuf::internal::ConstantInitialized);
+
+  UpdateBatch(const UpdateBatch& from);
+  UpdateBatch(UpdateBatch&& from) noexcept
+    : UpdateBatch() {
+    *this = ::std::move(from);
+  }
+
+  inline UpdateBatch& operator=(const UpdateBatch& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UpdateBatch& operator=(UpdateBatch&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const std::string& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
+  }
+  inline std::string* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<std::string>();
+  }
+
+  static const UpdateBatch& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UpdateBatch* internal_default_instance() {
+    return reinterpret_cast<const UpdateBatch*>(
+               &_UpdateBatch_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    43;
+
+  friend void swap(UpdateBatch& a, UpdateBatch& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UpdateBatch* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UpdateBatch* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UpdateBatch* New(::google::protobuf::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UpdateBatch>(arena);
+  }
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
+  void CopyFrom(const UpdateBatch& from);
+  void MergeFrom(const UpdateBatch& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  ::size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(UpdateBatch* other);
+
+  private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() {
+    return "vdb.UpdateBatch";
+  }
+  protected:
+  explicit UpdateBatch(::google::protobuf::Arena* arena);
+  public:
+
+  std::string GetTypeName() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRowsFieldNumber = 2,
+    kTableFieldNumber = 1,
+  };
+  // repeated .vdb.Update rows = 2;
+  int rows_size() const;
+  private:
+  int _internal_rows_size() const;
+
+  public:
+  void clear_rows() ;
+  ::vdb::Update* mutable_rows(int index);
+  ::google::protobuf::RepeatedPtrField< ::vdb::Update >*
+      mutable_rows();
+  private:
+  const ::google::protobuf::RepeatedPtrField<::vdb::Update>& _internal_rows() const;
+  ::google::protobuf::RepeatedPtrField<::vdb::Update>* _internal_mutable_rows();
+  public:
+  const ::vdb::Update& rows(int index) const;
+  ::vdb::Update* add_rows();
+  const ::google::protobuf::RepeatedPtrField< ::vdb::Update >&
+      rows() const;
+  // uint32 table = 1;
+  void clear_table() ;
+  ::uint32_t table() const;
+  void set_table(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_table() const;
+  void _internal_set_table(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:vdb.UpdateBatch)
+ private:
+  class _Internal;
+
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<1, 2, 1, 0, 2> _table_;
+  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::google::protobuf::RepeatedPtrField< ::vdb::Update > rows_;
+    ::uint32_t table_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vdb_2eproto;
+};// -------------------------------------------------------------------
+
+class DeleteBatch final :
+    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.DeleteBatch) */ {
+ public:
+  inline DeleteBatch() : DeleteBatch(nullptr) {}
+  ~DeleteBatch() override;
+  template<typename = void>
+  explicit PROTOBUF_CONSTEXPR DeleteBatch(::google::protobuf::internal::ConstantInitialized);
+
+  DeleteBatch(const DeleteBatch& from);
+  DeleteBatch(DeleteBatch&& from) noexcept
+    : DeleteBatch() {
+    *this = ::std::move(from);
+  }
+
+  inline DeleteBatch& operator=(const DeleteBatch& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline DeleteBatch& operator=(DeleteBatch&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const std::string& unknown_fields() const {
+    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
+  }
+  inline std::string* mutable_unknown_fields() {
+    return _internal_metadata_.mutable_unknown_fields<std::string>();
+  }
+
+  static const DeleteBatch& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const DeleteBatch* internal_default_instance() {
+    return reinterpret_cast<const DeleteBatch*>(
+               &_DeleteBatch_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    44;
+
+  friend void swap(DeleteBatch& a, DeleteBatch& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(DeleteBatch* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(DeleteBatch* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  DeleteBatch* New(::google::protobuf::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<DeleteBatch>(arena);
+  }
+  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
+  void CopyFrom(const DeleteBatch& from);
+  void MergeFrom(const DeleteBatch& from);
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  ::size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void SetCachedSize(int size) const;
+  void InternalSwap(DeleteBatch* other);
+
+  private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() {
+    return "vdb.DeleteBatch";
+  }
+  protected:
+  explicit DeleteBatch(::google::protobuf::Arena* arena);
+  public:
+
+  std::string GetTypeName() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRowsFieldNumber = 2,
+    kTableFieldNumber = 1,
+  };
+  // repeated .vdb.Delete rows = 2;
+  int rows_size() const;
+  private:
+  int _internal_rows_size() const;
+
+  public:
+  void clear_rows() ;
+  ::vdb::Delete* mutable_rows(int index);
+  ::google::protobuf::RepeatedPtrField< ::vdb::Delete >*
+      mutable_rows();
+  private:
+  const ::google::protobuf::RepeatedPtrField<::vdb::Delete>& _internal_rows() const;
+  ::google::protobuf::RepeatedPtrField<::vdb::Delete>* _internal_mutable_rows();
+  public:
+  const ::vdb::Delete& rows(int index) const;
+  ::vdb::Delete* add_rows();
+  const ::google::protobuf::RepeatedPtrField< ::vdb::Delete >&
+      rows() const;
+  // uint32 table = 1;
+  void clear_table() ;
+  ::uint32_t table() const;
+  void set_table(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_table() const;
+  void _internal_set_table(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:vdb.DeleteBatch)
+ private:
+  class _Internal;
+
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<1, 2, 1, 0, 2> _table_;
+  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::google::protobuf::RepeatedPtrField< ::vdb::Delete > rows_;
+    ::uint32_t table_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_vdb_2eproto;
+};// -------------------------------------------------------------------
+
 class AutoIncrement final :
     public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.AutoIncrement) */ {
  public:
@@ -8553,7 +8915,7 @@ class AutoIncrement final :
                &_AutoIncrement_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    45;
 
   friend void swap(AutoIncrement& a, AutoIncrement& b) {
     a.Swap(&b);
@@ -8705,7 +9067,7 @@ class AutoIncrementReply final :
                &_AutoIncrementReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    46;
 
   friend void swap(AutoIncrementReply& a, AutoIncrementReply& b) {
     a.Swap(&b);
@@ -8857,7 +9219,7 @@ class Truncate final :
                &_Truncate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    47;
 
   friend void swap(Truncate& a, Truncate& b) {
     a.Swap(&b);
@@ -8997,7 +9359,7 @@ class DeleteAll final :
                &_DeleteAll_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    48;
 
   friend void swap(DeleteAll& a, DeleteAll& b) {
     a.Swap(&b);
@@ -9137,7 +9499,7 @@ class DeleteAllReply final :
                &_DeleteAllReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    49;
 
   friend void swap(DeleteAllReply& a, DeleteAllReply& b) {
     a.Swap(&b);
@@ -9289,7 +9651,7 @@ class ColumnDef final :
                &_ColumnDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    50;
 
   friend void swap(ColumnDef& a, ColumnDef& b) {
     a.Swap(&b);
@@ -9579,7 +9941,7 @@ class IndexDef final :
                &_IndexDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    51;
 
   friend void swap(IndexDef& a, IndexDef& b) {
     a.Swap(&b);
@@ -9833,7 +10195,7 @@ class ForeignKeyDef final :
                &_ForeignKeyDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    52;
 
   friend void swap(ForeignKeyDef& a, ForeignKeyDef& b) {
     a.Swap(&b);
@@ -10102,7 +10464,7 @@ class TableDefinition final :
                &_TableDefinition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    53;
 
   friend void swap(TableDefinition& a, TableDefinition& b) {
     a.Swap(&b);
@@ -10356,7 +10718,7 @@ class Catalog final :
                &_Catalog_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    54;
 
   friend void swap(Catalog& a, Catalog& b) {
     a.Swap(&b);
@@ -10562,7 +10924,7 @@ class CatalogReply final :
                &_CatalogReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    55;
 
   friend void swap(CatalogReply& a, CatalogReply& b) {
     a.Swap(&b);
@@ -10734,7 +11096,7 @@ class Alter final :
                &_Alter_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    56;
 
   friend void swap(Alter& a, Alter& b) {
     a.Swap(&b);
@@ -10962,7 +11324,7 @@ class AlterReply final :
                &_AlterReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    57;
 
   friend void swap(AlterReply& a, AlterReply& b) {
     a.Swap(&b);
@@ -11132,7 +11494,7 @@ class AlterRows final :
                &_AlterRows_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    58;
 
   friend void swap(AlterRows& a, AlterRows& b) {
     a.Swap(&b);
@@ -11272,7 +11634,7 @@ class AlterPut final :
                &_AlterPut_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    59;
 
   friend void swap(AlterPut& a, AlterPut& b) {
     a.Swap(&b);
@@ -11452,7 +11814,7 @@ class Kill final :
                &_Kill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    60;
 
   friend void swap(Kill& a, Kill& b) {
     a.Swap(&b);
@@ -11592,7 +11954,7 @@ class AuthBegin final :
                &_AuthBegin_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    61;
 
   friend void swap(AuthBegin& a, AuthBegin& b) {
     a.Swap(&b);
@@ -11798,7 +12160,7 @@ class AuthBeginReply final :
                &_AuthBeginReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    62;
 
   friend void swap(AuthBeginReply& a, AuthBeginReply& b) {
     a.Swap(&b);
@@ -12004,7 +12366,7 @@ class AuthAnswer final :
                &_AuthAnswer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    63;
 
   friend void swap(AuthAnswer& a, AuthAnswer& b) {
     a.Swap(&b);
@@ -12150,7 +12512,7 @@ class AuthReply final :
                &_AuthReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    64;
 
   friend void swap(AuthReply& a, AuthReply& b) {
     a.Swap(&b);
@@ -12386,7 +12748,7 @@ class AuthPass final :
                &_AuthPass_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    65;
 
   friend void swap(AuthPass& a, AuthPass& b) {
     a.Swap(&b);
@@ -12532,7 +12894,7 @@ class Rewrite final :
                &_Rewrite_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    66;
 
   friend void swap(Rewrite& a, Rewrite& b) {
     a.Swap(&b);
@@ -12690,7 +13052,7 @@ class ByteRange final :
                &_ByteRange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    67;
 
   friend void swap(ByteRange& a, ByteRange& b) {
     a.Swap(&b);
@@ -12842,7 +13204,7 @@ class RewriteReply final :
                &_RewriteReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    68;
 
   friend void swap(RewriteReply& a, RewriteReply& b) {
     a.Swap(&b);
@@ -13002,7 +13364,7 @@ class DdlCaptured final :
                &_DdlCaptured_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    69;
 
   friend void swap(DdlCaptured& a, DdlCaptured& b) {
     a.Swap(&b);
@@ -13244,7 +13606,7 @@ class Event final :
                &_Event_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    70;
 
   friend void swap(Event& a, Event& b) {
     a.Swap(&b);
@@ -13534,7 +13896,7 @@ class QueryReceived final :
                &_QueryReceived_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    71;
 
   friend void swap(QueryReceived& a, QueryReceived& b) {
     a.Swap(&b);
@@ -13710,7 +14072,7 @@ class QueryReceivedReply final :
                &_QueryReceivedReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    72;
 
   friend void swap(QueryReceivedReply& a, QueryReceivedReply& b) {
     a.Swap(&b);
@@ -15970,6 +16332,72 @@ inline void TableOpenReply::_internal_set_identity(::uint32_t value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
   ;
   _impl_.identity_ = value;
+}
+
+// bool batch_update = 8;
+inline void TableOpenReply::clear_batch_update() {
+  _impl_.batch_update_ = false;
+}
+inline bool TableOpenReply::batch_update() const {
+  // @@protoc_insertion_point(field_get:vdb.TableOpenReply.batch_update)
+  return _internal_batch_update();
+}
+inline void TableOpenReply::set_batch_update(bool value) {
+  _internal_set_batch_update(value);
+  // @@protoc_insertion_point(field_set:vdb.TableOpenReply.batch_update)
+}
+inline bool TableOpenReply::_internal_batch_update() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.batch_update_;
+}
+inline void TableOpenReply::_internal_set_batch_update(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.batch_update_ = value;
+}
+
+// bool batch_delete = 9;
+inline void TableOpenReply::clear_batch_delete() {
+  _impl_.batch_delete_ = false;
+}
+inline bool TableOpenReply::batch_delete() const {
+  // @@protoc_insertion_point(field_get:vdb.TableOpenReply.batch_delete)
+  return _internal_batch_delete();
+}
+inline void TableOpenReply::set_batch_delete(bool value) {
+  _internal_set_batch_delete(value);
+  // @@protoc_insertion_point(field_set:vdb.TableOpenReply.batch_delete)
+}
+inline bool TableOpenReply::_internal_batch_delete() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.batch_delete_;
+}
+inline void TableOpenReply::_internal_set_batch_delete(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.batch_delete_ = value;
+}
+
+// uint32 batch_rows = 10;
+inline void TableOpenReply::clear_batch_rows() {
+  _impl_.batch_rows_ = 0u;
+}
+inline ::uint32_t TableOpenReply::batch_rows() const {
+  // @@protoc_insertion_point(field_get:vdb.TableOpenReply.batch_rows)
+  return _internal_batch_rows();
+}
+inline void TableOpenReply::set_batch_rows(::uint32_t value) {
+  _internal_set_batch_rows(value);
+  // @@protoc_insertion_point(field_set:vdb.TableOpenReply.batch_rows)
+}
+inline ::uint32_t TableOpenReply::_internal_batch_rows() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.batch_rows_;
+}
+inline void TableOpenReply::_internal_set_batch_rows(::uint32_t value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.batch_rows_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -20341,6 +20769,150 @@ inline void Delete::set_allocated_old(::vdb::RowRef* value) {
 
   _impl_.old_ = reinterpret_cast<::vdb::RowRef*>(value);
   // @@protoc_insertion_point(field_set_allocated:vdb.Delete.old)
+}
+
+// -------------------------------------------------------------------
+
+// UpdateBatch
+
+// uint32 table = 1;
+inline void UpdateBatch::clear_table() {
+  _impl_.table_ = 0u;
+}
+inline ::uint32_t UpdateBatch::table() const {
+  // @@protoc_insertion_point(field_get:vdb.UpdateBatch.table)
+  return _internal_table();
+}
+inline void UpdateBatch::set_table(::uint32_t value) {
+  _internal_set_table(value);
+  // @@protoc_insertion_point(field_set:vdb.UpdateBatch.table)
+}
+inline ::uint32_t UpdateBatch::_internal_table() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.table_;
+}
+inline void UpdateBatch::_internal_set_table(::uint32_t value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.table_ = value;
+}
+
+// repeated .vdb.Update rows = 2;
+inline int UpdateBatch::_internal_rows_size() const {
+  return _internal_rows().size();
+}
+inline int UpdateBatch::rows_size() const {
+  return _internal_rows_size();
+}
+inline void UpdateBatch::clear_rows() {
+  _internal_mutable_rows()->Clear();
+}
+inline ::vdb::Update* UpdateBatch::mutable_rows(int index) {
+  // @@protoc_insertion_point(field_mutable:vdb.UpdateBatch.rows)
+  return _internal_mutable_rows()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField< ::vdb::Update >*
+UpdateBatch::mutable_rows() {
+  // @@protoc_insertion_point(field_mutable_list:vdb.UpdateBatch.rows)
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  return _internal_mutable_rows();
+}
+inline const ::vdb::Update& UpdateBatch::rows(int index) const {
+  // @@protoc_insertion_point(field_get:vdb.UpdateBatch.rows)
+    return _internal_rows().Get(index);
+}
+inline ::vdb::Update* UpdateBatch::add_rows() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ::vdb::Update* _add = _internal_mutable_rows()->Add();
+  // @@protoc_insertion_point(field_add:vdb.UpdateBatch.rows)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField< ::vdb::Update >&
+UpdateBatch::rows() const {
+  // @@protoc_insertion_point(field_list:vdb.UpdateBatch.rows)
+  return _internal_rows();
+}
+inline const ::google::protobuf::RepeatedPtrField<::vdb::Update>&
+UpdateBatch::_internal_rows() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.rows_;
+}
+inline ::google::protobuf::RepeatedPtrField<::vdb::Update>*
+UpdateBatch::_internal_mutable_rows() {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return &_impl_.rows_;
+}
+
+// -------------------------------------------------------------------
+
+// DeleteBatch
+
+// uint32 table = 1;
+inline void DeleteBatch::clear_table() {
+  _impl_.table_ = 0u;
+}
+inline ::uint32_t DeleteBatch::table() const {
+  // @@protoc_insertion_point(field_get:vdb.DeleteBatch.table)
+  return _internal_table();
+}
+inline void DeleteBatch::set_table(::uint32_t value) {
+  _internal_set_table(value);
+  // @@protoc_insertion_point(field_set:vdb.DeleteBatch.table)
+}
+inline ::uint32_t DeleteBatch::_internal_table() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.table_;
+}
+inline void DeleteBatch::_internal_set_table(::uint32_t value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.table_ = value;
+}
+
+// repeated .vdb.Delete rows = 2;
+inline int DeleteBatch::_internal_rows_size() const {
+  return _internal_rows().size();
+}
+inline int DeleteBatch::rows_size() const {
+  return _internal_rows_size();
+}
+inline void DeleteBatch::clear_rows() {
+  _internal_mutable_rows()->Clear();
+}
+inline ::vdb::Delete* DeleteBatch::mutable_rows(int index) {
+  // @@protoc_insertion_point(field_mutable:vdb.DeleteBatch.rows)
+  return _internal_mutable_rows()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField< ::vdb::Delete >*
+DeleteBatch::mutable_rows() {
+  // @@protoc_insertion_point(field_mutable_list:vdb.DeleteBatch.rows)
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  return _internal_mutable_rows();
+}
+inline const ::vdb::Delete& DeleteBatch::rows(int index) const {
+  // @@protoc_insertion_point(field_get:vdb.DeleteBatch.rows)
+    return _internal_rows().Get(index);
+}
+inline ::vdb::Delete* DeleteBatch::add_rows() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ::vdb::Delete* _add = _internal_mutable_rows()->Add();
+  // @@protoc_insertion_point(field_add:vdb.DeleteBatch.rows)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField< ::vdb::Delete >&
+DeleteBatch::rows() const {
+  // @@protoc_insertion_point(field_list:vdb.DeleteBatch.rows)
+  return _internal_rows();
+}
+inline const ::google::protobuf::RepeatedPtrField<::vdb::Delete>&
+DeleteBatch::_internal_rows() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.rows_;
+}
+inline ::google::protobuf::RepeatedPtrField<::vdb::Delete>*
+DeleteBatch::_internal_mutable_rows() {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return &_impl_.rows_;
 }
 
 // -------------------------------------------------------------------
