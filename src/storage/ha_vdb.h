@@ -126,6 +126,12 @@ class ha_vdb_mysql_storage : public handler {
   int delete_row(const uchar *buf) override;
   void start_bulk_insert(ha_rows rows) override;
   int end_bulk_insert() override;
+  bool start_bulk_update() override;
+  int bulk_update_row(const uchar *old_data, uchar *new_data, uint *dup_key_found) override;
+  int exec_bulk_update(uint *dup_key_found) override;
+  void end_bulk_update() override;
+  bool start_bulk_delete() override;
+  int end_bulk_delete() override;
   void get_auto_increment(ulonglong offset, ulonglong increment, ulonglong nb_desired, ulonglong *first,
                           ulonglong *nb_reserved) override;
 
@@ -194,6 +200,27 @@ class ha_vdb_mysql_storage : public handler {
   /* Bulk insert and MRR. */
   bool bulk = false;
   vdb::InsertBatch bulk_req;
+
+  /* Batched updates and deletes (UpdateBatch, DeleteBatch): allowed per
+     table by vdb-mysql (TableOpenReply), active between mysqld's
+     start_bulk_* and end_bulk_* calls. Each buffered update keeps its new
+     record, so a duplicate-key error can put that row back in record[0],
+     where mysqld reads the key for the message. */
+  bool batch_update_ok = false, batch_delete_ok = false;
+  uint32_t batch_rows = 0;
+  bool ubulk = false, dbulk = false;
+  vdb::UpdateBatch ubulk_req;
+  vdb::DeleteBatch dbulk_req;
+  struct Saved_record {
+    std::string rec;
+    std::vector<std::string> blobs;  // per table->s->blob_field entry
+  };
+  std::vector<Saved_record> ubulk_recs;
+  bool batch_allowed(int event);
+  int flush_ubulk();
+  int flush_dbulk();
+  void keep_record(const uchar *rec, Saved_record *out);
+  void put_back_record(const Saved_record &in);
   bool mrr_own = false;
   std::vector<char *> mrr_ptrs;
 
