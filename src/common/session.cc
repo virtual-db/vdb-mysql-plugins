@@ -3,7 +3,9 @@
    implementation plan doc 08 §3.2, §3.3). */
 #include "common/session.h"
 
+#include <algorithm>
 #include <memory>
+#include <optional>
 
 #include "mysql/plugin.h"
 #include "sql/auth/sql_security_ctx.h"
@@ -69,6 +71,22 @@ static vdb::Isolation isolation_of(THD *thd) {
   }
 }
 
+/* The session's innodb_lock_wait_timeout in milliseconds, the value InnoDB
+   would wait for a row lock in this statement; 0 (vdb-mysql's default of 50
+   seconds) when the variable cannot be read. */
+static uint32_t lock_wait_ms(THD *thd) {
+  static const System_variable_tracker tracker = System_variable_tracker::make_tracker("innodb_lock_wait_timeout");
+  const std::optional<ulong> secs = tracker.access_system_variable<ulong>(
+      thd,
+      [thd](const System_variable_tracker &, sys_var *var) -> ulong {
+        return *reinterpret_cast<const ulong *>(var->value_ptr(thd, OPT_SESSION, {}));
+      },
+      Suppress_not_found_error::YES);
+  if (!secs.has_value()) return 0;
+  constexpr ulong kMaxSecs = UINT32_MAX / 1000;
+  return static_cast<uint32_t>(std::min(*secs, kMaxSecs) * 1000);
+}
+
 static void add_setting(vdb::StmtBegin *m, const char *name, const char *value, size_t len) {
   vdb::Setting *s = m->add_eval();
   s->set_name(name);
@@ -90,7 +108,7 @@ int vdb_begin_statement(THD *thd, std::string *msg) {
     m.set_isolation(isolation_of(thd));
     m.set_autocommit(!multi);
     m.set_foreign_key_checks(!(thd->variables.option_bits & OPTION_NO_FOREIGN_KEY_CHECKS));
-    m.set_lock_wait_ms(0);  // the core's default: InnoDB's 50 seconds
+    m.set_lock_wait_ms(lock_wait_ms(thd));
     m.set_bka(thd->optimizer_switch_flag(OPTIMIZER_SWITCH_BKA));
     m.set_read_only(thd->tx_read_only);
     const String *tz = thd->variables.time_zone->get_name();
