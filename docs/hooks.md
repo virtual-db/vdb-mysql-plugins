@@ -18,4 +18,4 @@ Which file implements each MySQL hook (implementation plan doc 08 §3 to §5).
 | `storage/lockwait.cc` | `thd_report_row_lock_wait` on a `Waiting` frame |
 | `storage/images.cc` | Sort images for cascaded rows (`ImagesNeeded`, D-86) |
 | `auth/relay.cc`, `auth/caching_sha2.cc`, `auth/native.cc` | `st_mysql_auth.authenticate_user` for both login plug-ins |
-| `statements/*.cc` | `MYSQL_AUDIT_PARSE_PREPARSE`, `MYSQL_AUDIT_QUERY_START`, `MYSQL_AUDIT_QUERY_STATUS_END`, connection events |
+| `statements/*.cc` | `MYSQL_AUDIT_PARSE_PREPARSE`, `MYSQL_AUDIT_QUERY_START`, `MYSQL_AUDIT_QUERY_STATUS_END`, `MYSQL_AUDIT_CONNECTION_CONNECT` (waits for the answer, which can refuse the login), `MYSQL_AUDIT_CONNECTION_DISCONNECT` |
