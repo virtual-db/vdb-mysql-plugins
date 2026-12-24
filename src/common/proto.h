@@ -14,7 +14,7 @@
 namespace vdb_proto {
 
 /* The protocol version this library speaks. */
-inline constexpr uint32_t kVersion = 2;
+inline constexpr uint32_t kVersion = 3;
 /* The largest body accepted: 64 MiB. */
 inline constexpr uint32_t kMaxBody = 64u << 20;
 
@@ -65,6 +65,7 @@ enum class Op : uint8_t {
   OP_DDL_CAPTURED = 0x72,
   OP_EVENT = 0x73,
   OP_QUERY_RECEIVED = 0x74,
+  OP_CONNECT = 0x75,
   OP_IMAGES_NEEDED = 0xFD,
   OP_WAITING = 0xFE,
   OP_ERROR = 0xFF,

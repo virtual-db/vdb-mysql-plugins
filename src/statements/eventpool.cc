@@ -1,6 +1,6 @@
 /* eventpool.cc: the event connections (doc 08 §5, product doc 04 §2.3).
    Four connections serve synchronous calls (Rewrite, Ping, DdlCaptured,
-   QueryReceived); a fifth carries asynchronous Events from a bounded queue,
+   QueryReceived, Connect); a fifth carries asynchronous Events from a bounded queue,
    which drops and counts when full so a statement never waits on audit. */
 #include <atomic>
 #include <condition_variable>
