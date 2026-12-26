@@ -42,11 +42,11 @@ void run_worker() {
       body = std::move(queue.front());
       queue.pop_front();
     }
-    if (!conn.is_open() && !conn.connect(vdb::CONN_EVENT, 0, &err)) {
+    if (!conn.is_open() && !conn.connect(vdb::daemon::CONN_EVENT, 0, &err)) {
       vdb_bump(vdb_st_events_dropped);
       continue;
     }
-    vdb::Event e;
+    vdb::daemon::Event e;
     e.ParseFromString(body);
     if (!conn.send(vdb_proto::OP_EVENT, e)) vdb_bump(vdb_st_events_dropped);
   }
@@ -62,7 +62,7 @@ int with_slot(vdb::Error *err, Fn fn) {
   Slot &s = slots[next.fetch_add(1) % kSync];
   const std::lock_guard<std::mutex> l(s.mu);
   std::string why;
-  if (!s.conn.is_open() && !s.conn.connect(vdb::CONN_EVENT, 0, &why)) {
+  if (!s.conn.is_open() && !s.conn.connect(vdb::daemon::CONN_EVENT, 0, &why)) {
     if (err) err->set_message(why);
     return -1;
   }
@@ -87,7 +87,7 @@ bool vdb_event_query_intercept() {
   return on;
 }
 
-void vdb_event_send(const vdb::Event &e) {
+void vdb_event_send(const vdb::daemon::Event &e) {
   const std::lock_guard<std::mutex> l(qmu);
   if (queue.size() >= kQueueCap || stopping) {
     vdb_bump(vdb_st_events_dropped);

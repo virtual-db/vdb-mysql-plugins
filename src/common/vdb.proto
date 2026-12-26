@@ -1,17 +1,12 @@
-// vdb.proto: the plug-in protocol between vdb.so and vdb-mysql
-// (implementation plan doc 07, D-81). One message per request and reply.
-// Both codecs are generated from this file: Go with protoc-gen-go, C++ with
-// the protoc that MySQL builds in its own tree. Frames, op codes and the
-// version live in the Go package (ops.go, frame.go, version.go) and in
-// vdb-mysql-plugins/src/common/proto.h.
+// vdb.proto: the row and kill messages of the plug-in protocol between
+// vdb.so and VDB. Login and event messages are in vdb-mysql-daemon's
+// daemon.proto. vdb.so is generated from both files.
 syntax = "proto3";
 
 package vdb;
 
-option go_package = "github.com/virtual-db/vdb-mysql-engine/protocol";
+option go_package = "github.com/virtual-db/vdb-mysql-storage/protocol";
 option optimize_for = LITE_RUNTIME;
-
-// ── Logical types (doc 07 §2) ──
 
 // Value is NULL or bytes in MySQL's text form.
 message Value {
@@ -70,30 +65,6 @@ message Warning {
   string text = 2;
 }
 
-// ── All connections (§3.1) ──
-
-enum ConnKind {
-  CONN_DATA = 0;
-  CONN_LOGIN = 1;
-  CONN_EVENT = 2;
-  CONN_KILL = 3;
-}
-
-message Hello {
-  uint32 version = 1;
-  ConnKind kind = 2;
-  string build = 3;
-  uint64 conn_id = 4;
-}
-
-message HelloReply {
-  uint32 version = 1;
-  string build = 2;
-  bool query_intercept = 3;
-}
-
-// ── Errors (§4) ──
-
 message Error {
   uint32 code = 1;
   uint32 index = 2;
@@ -120,8 +91,6 @@ message ImagesReply {
   Error error = 2;
 }
 
-// ── Data channel (§3.2) ──
-
 message TableOpen {
   string database = 1;
   string table = 2;
@@ -139,6 +108,9 @@ message IndexFlags {
   string name = 2;
   bool ordered = 3;
   bool equality_proven = 4;
+  // engine: what a database's plug-in and Go code agree on. Stored and
+  // passed on by the shared libraries, never read.
+  bytes engine = 5;
 }
 
 enum FetchMode {
@@ -165,6 +137,7 @@ message TableOpenReply {
   bool batch_update = 8;
   bool batch_delete = 9;
   uint32 batch_rows = 10; // rows per UpdateBatch or DeleteBatch (VDB_WRITE_BATCH); 0: no batches
+  bytes engine = 11; // as IndexFlags.engine
 }
 
 enum Isolation {
@@ -506,8 +479,6 @@ message DeleteAllReply {
   bool declined = 2;
 }
 
-// ── Catalog definitions ──
-
 message ColumnDef {
   string name = 1;
   string type = 2;
@@ -619,107 +590,6 @@ message AlterPut {
   repeated Images images = 3;
 }
 
-// ── Kill (§3.3) ──
-
 message Kill {
   uint64 conn_id = 1;
-}
-
-// ── Login channel (§3.4) ──
-
-message AuthBegin {
-  string user = 1;
-  string host = 2;
-  string method = 3; // caching_sha2_password or mysql_native_password
-  bool secure = 4;   // client on TLS or a Unix socket
-  bool tls = 5;      // client on TLS (REQUIRE SSL)
-}
-
-message AuthBeginReply {
-  bytes scramble = 1;
-  string method = 2;
-  bool refused = 3;
-  uint32 code = 4;
-  string message = 5;
-}
-
-message AuthAnswer {
-  bytes answer = 1;
-}
-
-enum AuthResult {
-  AUTH_ACCEPTED = 0;
-  AUTH_REFUSED = 1;
-  AUTH_PASSWORD_NEEDED = 2;
-}
-
-message AuthReply {
-  AuthResult result = 1;
-  string account = 2;
-  bool require_ssl = 3;
-  uint32 code = 4;
-  string message = 5;
-  string user = 6;
-  string host = 7;
-}
-
-message AuthPass {
-  bytes password = 1;
-}
-
-// ── Event channel (§3.5) ──
-
-message Rewrite {
-  uint64 conn_id = 1;
-  string statement = 2;
-}
-
-message ByteRange {
-  uint32 start = 1;
-  uint32 end = 2;
-}
-
-message RewriteReply {
-  bool unchanged = 1;
-  repeated ByteRange remove = 2;
-}
-
-message DdlCaptured {
-  uint64 conn_id = 1;
-  string statement = 2;
-  string database = 3;
-  string sql_mode = 4;
-  string definer = 5;
-  uint32 kind = 6; // sql_command_id
-  string object_name = 7;
-}
-
-enum EventKind {
-  EVENT_CONNECT = 0;
-  EVENT_DISCONNECT = 1;
-  EVENT_STATEMENT = 2;
-}
-
-message Event {
-  EventKind kind = 1;
-  uint64 conn_id = 2;
-  string account = 3;
-  string host = 4;
-  string digest = 5;
-  uint64 duration_us = 6;
-  uint64 rows = 7;
-  uint32 error_code = 8;
-  string query = 9;
-  string database = 10;
-  uint64 rows_sent = 11;
-}
-
-message QueryReceived {
-  uint64 conn_id = 1;
-  string statement = 2;
-  string database = 3;
-}
-
-message QueryReceivedReply {
-  string statement = 1;
 }

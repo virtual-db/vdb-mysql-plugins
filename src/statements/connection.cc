@@ -10,8 +10,8 @@ int vdb_on_connection(MYSQL_THD thd, const mysql_event_connection *ev) {
   const bool login = ev->event_subclass == MYSQL_AUDIT_CONNECTION_CONNECT;
   if (!login && ev->event_subclass != MYSQL_AUDIT_CONNECTION_DISCONNECT) return 0;
   if (vdb_statements_skip(thd)) return 0;
-  vdb::Event e;
-  e.set_kind(login ? vdb::EVENT_CONNECT : vdb::EVENT_DISCONNECT);
+  vdb::daemon::Event e;
+  e.set_kind(login ? vdb::daemon::EVENT_CONNECT : vdb::daemon::EVENT_DISCONNECT);
   e.set_conn_id(ev->connection_id);
   if (ev->priv_user.str) e.set_account(ev->priv_user.str, ev->priv_user.length);
   if (ev->host.str && ev->host.length)
