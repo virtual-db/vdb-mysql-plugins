@@ -501,6 +501,7 @@ message IndexDef {
   repeated uint32 part_lens = 5;
   repeated string collations = 6;
   bool fulltext_or_spatial = 7;
+  bytes engine = 8; // as IndexFlags.engine; vdb.so sends it with the definition
 }
 
 message ForeignKeyDef {
@@ -536,6 +537,7 @@ message Catalog {
   uint32 table_id = 3; // drop, rename
   string new_database = 4;
   string new_name = 5;
+  bool whole_database = 6; // a drop that is part of DROP DATABASE of table.database
 }
 
 message CatalogReply {
