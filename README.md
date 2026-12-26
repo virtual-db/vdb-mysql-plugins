@@ -10,7 +10,7 @@ and the scripts that build Oracle's `mysqld` from source so the plug-ins match i
 | `vdb_mysql_auth_native` | Authentication | The same for `mysql_native_password` clients |
 | `vdb_mysql_statements` | Audit | Removes `ENGINE=` from `CREATE TABLE`, records view, routine and trigger DDL, emits statement events |
 
-Every decision lives in Go (`vdb-mysql-engine`, `vdb-core`): the C++ calls MySQL's own functions, moves bytes over the plug-in
+Every decision lives in Go (`vdb-mysql` and its libraries, `vdb-core`): the C++ calls MySQL's own functions, moves bytes over the plug-in
 protocol, and applies the answers. Each file in `src/` says what it implements and which part of the plan it follows.
 
 ## Build
