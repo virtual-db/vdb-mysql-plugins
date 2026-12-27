@@ -35,7 +35,7 @@ std::string object_name(THD *thd) {
 int vdb_on_query_end(MYSQL_THD thd, const mysql_event_query *ev) {
   if (vdb_statements_skip(thd)) return 0;
   if (ev->status == 0 && vdb_is_object_ddl(ev->sql_command_id)) {
-    vdb::DdlCaptured m;
+    vdb::daemon::DdlCaptured m;
     m.set_conn_id(ev->connection_id);
     m.set_statement(ev->query.str, ev->query.length);
     if (thd->db().str) m.set_database(thd->db().str, thd->db().length);
@@ -51,8 +51,8 @@ int vdb_on_query_end(MYSQL_THD thd, const mysql_event_query *ev) {
       return 1;
     }
   }
-  vdb::Event e;
-  e.set_kind(vdb::EVENT_STATEMENT);
+  vdb::daemon::Event e;
+  e.set_kind(vdb::daemon::EVENT_STATEMENT);
   e.set_conn_id(ev->connection_id);
   e.set_account(account_of(thd));
   e.set_query(ev->query.str, ev->query.length);

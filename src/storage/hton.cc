@@ -120,7 +120,7 @@ void vdb_kill_connection(handlerton *, THD *thd) {
   mysql_mutex_lock(&kill_mutex);
   std::string err;
   if (kill_conn == nullptr) kill_conn = std::make_unique<Vdb_conn>();
-  if (kill_conn->is_open() || kill_conn->connect(vdb::CONN_KILL, 0, &err)) {
+  if (kill_conn->is_open() || kill_conn->connect(vdb::daemon::CONN_KILL, 0, &err)) {
     vdb::Kill k;
     k.set_conn_id(thd_get_thread_id(thd));
     kill_conn->call(vdb_proto::OP_KILL, k, nullptr, nullptr);

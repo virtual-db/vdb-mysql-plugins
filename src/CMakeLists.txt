@@ -3,11 +3,12 @@
 DISABLE_MISSING_PROFILE_WARNING()
 ADD_DEFINITIONS(-DMYSQL_SERVER)
 
-# The protocol codec, generated from vdb.proto with MySQL's bundled protoc
+# The protocol codec, generated from vdb.proto and daemon.proto with MySQL's bundled protoc
 # and linked against its libprotobuf-lite (D-81).
 FILE(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/generated)
 MYSQL_PROTOBUF_GENERATE_CPP_LIBRARY(vdb_protocol_lite
   ${CMAKE_CURRENT_SOURCE_DIR}/common/vdb.proto
+  ${CMAKE_CURRENT_SOURCE_DIR}/common/daemon.proto
   OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/generated)
 TARGET_LINK_LIBRARIES(vdb_protocol_lite PUBLIC ext::libprotobuf-lite)
 SET_TARGET_PROPERTIES(vdb_protocol_lite PROPERTIES POSITION_INDEPENDENT_CODE ON)

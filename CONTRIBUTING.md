@@ -8,7 +8,7 @@
 ## What belongs here
 
 Only the C++ plug-ins (`src/`) and the scripts that build `mysqld` with them (`build/`, `Dockerfile`). Logic that
-decides anything (visibility, pushdown, logins, privileges, which clause to remove) belongs in `vdb-mysql-engine` or
+decides anything (visibility, pushdown, logins, privileges, which clause to remove) belongs in `vdb-mysql`, its libraries or
 `vdb-core`; the C++ calls MySQL's functions and forwards results.
 
 ## Rules
@@ -20,6 +20,7 @@ decides anything (visibility, pushdown, logins, privileges, which clause to remo
 - Include this repository's headers by their path in `src/` (`#include "common/conn.h"`).
 - No C++ unit tests: behaviour is tested from Go in `vdb-tests` (the ENGINE, STATS, ALTER, STATEMENTS, PROTO and FAIL
   suites).
-- `src/common/vdb.proto` is a copy of `vdb-mysql-engine/protocol/vdb.proto`; change it there and copy it here.
+- `src/common/vdb.proto` is a copy of `vdb-mysql-storage/protocol/vdb.proto`, and `daemon.proto` of
+  `vdb-mysql-daemon/protocol/daemon.proto`; change them there and copy them here.
 - CI builds `vdb.so` with `VDB_WERROR=ON`: any compiler warning in `src/` fails the Test check. MySQL's own warnings
   do not.

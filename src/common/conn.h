@@ -28,7 +28,7 @@ class Vdb_conn {
 
   /* Connect and send Hello with the connection kind and the mysqld
      connection id. On failure *err says why. */
-  bool connect(vdb::ConnKind kind, uint64_t conn_id, std::string *err);
+  bool connect(vdb::daemon::ConnKind kind, uint64_t conn_id, std::string *err);
 
   /* Send a request and read its reply. Returns 0 on success, 1 when
      vdb-mysql replied with an error (in *err), -1 when the connection failed
