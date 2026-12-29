@@ -15,7 +15,7 @@ int vdb_event_call(vdb_proto::Op op, const google::protobuf::MessageLite &req, g
 /* Whether vdb-mysql has an intercept handler attached (the event
    connection's Hello flag); false when vdb-mysql is unreachable. */
 bool vdb_event_query_intercept();
-void vdb_event_send(const vdb::Event &e);
+void vdb_event_send(const vdb::daemon::Event &e);
 void vdb_events_start();
 void vdb_events_stop();
 extern unsigned long long vdb_st_events_dropped, vdb_st_rewrites;

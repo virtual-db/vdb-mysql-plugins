@@ -1,7 +1,8 @@
 /* eventpool.cc: the event connections (doc 08 §5, product doc 04 §2.3).
    Four connections serve synchronous calls (Rewrite, Ping, DdlCaptured,
-   QueryReceived, Connect); a fifth carries asynchronous Events from a bounded queue,
-   which drops and counts when full so a statement never waits on audit. */
+   QueryReceived, Connect); a fifth carries asynchronous Events from a bounded queue.
+   When it is full a statement waits for room: an event is not dropped while
+   vdb-mysql can be reached. */
 #include <atomic>
 #include <condition_variable>
 #include <deque>
@@ -26,6 +27,7 @@ Slot slots[kSync];
    reported anywhere, so the checks for it are off. */
 std::mutex qmu;
 std::condition_variable qcv;
+std::condition_variable qroom;  // NOLINT(cert-err58-cpp)
 std::deque<std::string> queue;  // NOLINT(cert-err58-cpp)
 bool stopping = false;
 std::thread worker;
@@ -41,12 +43,13 @@ void run_worker() {
       if (stopping && queue.empty()) return;
       body = std::move(queue.front());
       queue.pop_front();
+      qroom.notify_one();
     }
-    if (!conn.is_open() && !conn.connect(vdb::CONN_EVENT, 0, &err)) {
+    if (!conn.is_open() && !conn.connect(vdb::daemon::CONN_EVENT, 0, &err)) {
       vdb_bump(vdb_st_events_dropped);
       continue;
     }
-    vdb::Event e;
+    vdb::daemon::Event e;
     e.ParseFromString(body);
     if (!conn.send(vdb_proto::OP_EVENT, e)) vdb_bump(vdb_st_events_dropped);
   }
@@ -62,7 +65,7 @@ int with_slot(vdb::Error *err, Fn fn) {
   Slot &s = slots[next.fetch_add(1) % kSync];
   const std::lock_guard<std::mutex> l(s.mu);
   std::string why;
-  if (!s.conn.is_open() && !s.conn.connect(vdb::CONN_EVENT, 0, &why)) {
+  if (!s.conn.is_open() && !s.conn.connect(vdb::daemon::CONN_EVENT, 0, &why)) {
     if (err) err->set_message(why);
     return -1;
   }
@@ -87,9 +90,10 @@ bool vdb_event_query_intercept() {
   return on;
 }
 
-void vdb_event_send(const vdb::Event &e) {
-  const std::lock_guard<std::mutex> l(qmu);
-  if (queue.size() >= kQueueCap || stopping) {
+void vdb_event_send(const vdb::daemon::Event &e) {
+  std::unique_lock<std::mutex> l(qmu);
+  qroom.wait(l, [] { return stopping || queue.size() < kQueueCap; });
+  if (stopping) {
     vdb_bump(vdb_st_events_dropped);
     return;
   }
@@ -109,6 +113,7 @@ void vdb_events_stop() {
     stopping = true;
   }
   qcv.notify_all();
+  qroom.notify_all();
   if (worker.joinable()) worker.join();
   for (Slot &s : slots) {
     const std::lock_guard<std::mutex> l(s.mu);

@@ -63,21 +63,6 @@ extern AlterReplyDefaultTypeInternal _AlterReply_default_instance_;
 class AlterRows;
 struct AlterRowsDefaultTypeInternal;
 extern AlterRowsDefaultTypeInternal _AlterRows_default_instance_;
-class AuthAnswer;
-struct AuthAnswerDefaultTypeInternal;
-extern AuthAnswerDefaultTypeInternal _AuthAnswer_default_instance_;
-class AuthBegin;
-struct AuthBeginDefaultTypeInternal;
-extern AuthBeginDefaultTypeInternal _AuthBegin_default_instance_;
-class AuthBeginReply;
-struct AuthBeginReplyDefaultTypeInternal;
-extern AuthBeginReplyDefaultTypeInternal _AuthBeginReply_default_instance_;
-class AuthPass;
-struct AuthPassDefaultTypeInternal;
-extern AuthPassDefaultTypeInternal _AuthPass_default_instance_;
-class AuthReply;
-struct AuthReplyDefaultTypeInternal;
-extern AuthReplyDefaultTypeInternal _AuthReply_default_instance_;
 class AutoIncrement;
 struct AutoIncrementDefaultTypeInternal;
 extern AutoIncrementDefaultTypeInternal _AutoIncrement_default_instance_;
@@ -87,9 +72,6 @@ extern AutoIncrementReplyDefaultTypeInternal _AutoIncrementReply_default_instanc
 class Batch;
 struct BatchDefaultTypeInternal;
 extern BatchDefaultTypeInternal _Batch_default_instance_;
-class ByteRange;
-struct ByteRangeDefaultTypeInternal;
-extern ByteRangeDefaultTypeInternal _ByteRange_default_instance_;
 class Catalog;
 struct CatalogDefaultTypeInternal;
 extern CatalogDefaultTypeInternal _Catalog_default_instance_;
@@ -105,9 +87,6 @@ extern CountDefaultTypeInternal _Count_default_instance_;
 class CountReply;
 struct CountReplyDefaultTypeInternal;
 extern CountReplyDefaultTypeInternal _CountReply_default_instance_;
-class DdlCaptured;
-struct DdlCapturedDefaultTypeInternal;
-extern DdlCapturedDefaultTypeInternal _DdlCaptured_default_instance_;
 class Delete;
 struct DeleteDefaultTypeInternal;
 extern DeleteDefaultTypeInternal _Delete_default_instance_;
@@ -126,18 +105,9 @@ extern EmptyDefaultTypeInternal _Empty_default_instance_;
 class Error;
 struct ErrorDefaultTypeInternal;
 extern ErrorDefaultTypeInternal _Error_default_instance_;
-class Event;
-struct EventDefaultTypeInternal;
-extern EventDefaultTypeInternal _Event_default_instance_;
 class ForeignKeyDef;
 struct ForeignKeyDefDefaultTypeInternal;
 extern ForeignKeyDefDefaultTypeInternal _ForeignKeyDef_default_instance_;
-class Hello;
-struct HelloDefaultTypeInternal;
-extern HelloDefaultTypeInternal _Hello_default_instance_;
-class HelloReply;
-struct HelloReplyDefaultTypeInternal;
-extern HelloReplyDefaultTypeInternal _HelloReply_default_instance_;
 class Images;
 struct ImagesDefaultTypeInternal;
 extern ImagesDefaultTypeInternal _Images_default_instance_;
@@ -180,24 +150,12 @@ extern LookupNextDefaultTypeInternal _LookupNext_default_instance_;
 class LookupReply;
 struct LookupReplyDefaultTypeInternal;
 extern LookupReplyDefaultTypeInternal _LookupReply_default_instance_;
-class QueryReceived;
-struct QueryReceivedDefaultTypeInternal;
-extern QueryReceivedDefaultTypeInternal _QueryReceived_default_instance_;
-class QueryReceivedReply;
-struct QueryReceivedReplyDefaultTypeInternal;
-extern QueryReceivedReplyDefaultTypeInternal _QueryReceivedReply_default_instance_;
 class Range;
 struct RangeDefaultTypeInternal;
 extern RangeDefaultTypeInternal _Range_default_instance_;
 class ReadLockFacts;
 struct ReadLockFactsDefaultTypeInternal;
 extern ReadLockFactsDefaultTypeInternal _ReadLockFacts_default_instance_;
-class Rewrite;
-struct RewriteDefaultTypeInternal;
-extern RewriteDefaultTypeInternal _Rewrite_default_instance_;
-class RewriteReply;
-struct RewriteReplyDefaultTypeInternal;
-extern RewriteReplyDefaultTypeInternal _RewriteReply_default_instance_;
 class Row;
 struct RowDefaultTypeInternal;
 extern RowDefaultTypeInternal _Row_default_instance_;
@@ -300,31 +258,6 @@ const std::string& Origin_Name(T value) {
 }
 const std::string& Origin_Name(Origin value);
 bool Origin_Parse(absl::string_view name, Origin* value);
-enum ConnKind : int {
-  CONN_DATA = 0,
-  CONN_LOGIN = 1,
-  CONN_EVENT = 2,
-  CONN_KILL = 3,
-  ConnKind_INT_MIN_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::min(),
-  ConnKind_INT_MAX_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::max(),
-};
-
-bool ConnKind_IsValid(int value);
-constexpr ConnKind ConnKind_MIN = static_cast<ConnKind>(0);
-constexpr ConnKind ConnKind_MAX = static_cast<ConnKind>(3);
-constexpr int ConnKind_ARRAYSIZE = 3 + 1;
-const std::string& ConnKind_Name(ConnKind value);
-template <typename T>
-const std::string& ConnKind_Name(T value) {
-  static_assert(std::is_same<T, ConnKind>::value ||
-                    std::is_integral<T>::value,
-                "Incorrect type passed to ConnKind_Name().");
-  return ConnKind_Name(static_cast<ConnKind>(value));
-}
-const std::string& ConnKind_Name(ConnKind value);
-bool ConnKind_Parse(absl::string_view name, ConnKind* value);
 enum TableKind : int {
   KIND_MIRRORED = 0,
   KIND_LOCAL = 1,
@@ -652,54 +585,6 @@ const std::string& AlterVerdict_Name(T value) {
 }
 const std::string& AlterVerdict_Name(AlterVerdict value);
 bool AlterVerdict_Parse(absl::string_view name, AlterVerdict* value);
-enum AuthResult : int {
-  AUTH_ACCEPTED = 0,
-  AUTH_REFUSED = 1,
-  AUTH_PASSWORD_NEEDED = 2,
-  AuthResult_INT_MIN_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::min(),
-  AuthResult_INT_MAX_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::max(),
-};
-
-bool AuthResult_IsValid(int value);
-constexpr AuthResult AuthResult_MIN = static_cast<AuthResult>(0);
-constexpr AuthResult AuthResult_MAX = static_cast<AuthResult>(2);
-constexpr int AuthResult_ARRAYSIZE = 2 + 1;
-const std::string& AuthResult_Name(AuthResult value);
-template <typename T>
-const std::string& AuthResult_Name(T value) {
-  static_assert(std::is_same<T, AuthResult>::value ||
-                    std::is_integral<T>::value,
-                "Incorrect type passed to AuthResult_Name().");
-  return AuthResult_Name(static_cast<AuthResult>(value));
-}
-const std::string& AuthResult_Name(AuthResult value);
-bool AuthResult_Parse(absl::string_view name, AuthResult* value);
-enum EventKind : int {
-  EVENT_CONNECT = 0,
-  EVENT_DISCONNECT = 1,
-  EVENT_STATEMENT = 2,
-  EventKind_INT_MIN_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::min(),
-  EventKind_INT_MAX_SENTINEL_DO_NOT_USE_ =
-      std::numeric_limits<::int32_t>::max(),
-};
-
-bool EventKind_IsValid(int value);
-constexpr EventKind EventKind_MIN = static_cast<EventKind>(0);
-constexpr EventKind EventKind_MAX = static_cast<EventKind>(2);
-constexpr int EventKind_ARRAYSIZE = 2 + 1;
-const std::string& EventKind_Name(EventKind value);
-template <typename T>
-const std::string& EventKind_Name(T value) {
-  static_assert(std::is_same<T, EventKind>::value ||
-                    std::is_integral<T>::value,
-                "Incorrect type passed to EventKind_Name().");
-  return EventKind_Name(static_cast<EventKind>(value));
-}
-const std::string& EventKind_Name(EventKind value);
-bool EventKind_Parse(absl::string_view name, EventKind* value);
 
 // ===================================================================
 
@@ -1908,358 +1793,6 @@ class Warning final :
   friend struct ::TableStruct_vdb_2eproto;
 };// -------------------------------------------------------------------
 
-class Hello final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.Hello) */ {
- public:
-  inline Hello() : Hello(nullptr) {}
-  ~Hello() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR Hello(::google::protobuf::internal::ConstantInitialized);
-
-  Hello(const Hello& from);
-  Hello(Hello&& from) noexcept
-    : Hello() {
-    *this = ::std::move(from);
-  }
-
-  inline Hello& operator=(const Hello& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline Hello& operator=(Hello&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const Hello& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const Hello* internal_default_instance() {
-    return reinterpret_cast<const Hello*>(
-               &_Hello_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    7;
-
-  friend void swap(Hello& a, Hello& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(Hello* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(Hello* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  Hello* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<Hello>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const Hello& from);
-  void MergeFrom(const Hello& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(Hello* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.Hello";
-  }
-  protected:
-  explicit Hello(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kBuildFieldNumber = 3,
-    kVersionFieldNumber = 1,
-    kKindFieldNumber = 2,
-    kConnIdFieldNumber = 4,
-  };
-  // string build = 3;
-  void clear_build() ;
-  const std::string& build() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_build(Arg_&& arg, Args_... args);
-  std::string* mutable_build();
-  PROTOBUF_NODISCARD std::string* release_build();
-  void set_allocated_build(std::string* ptr);
-
-  private:
-  const std::string& _internal_build() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_build(
-      const std::string& value);
-  std::string* _internal_mutable_build();
-
-  public:
-  // uint32 version = 1;
-  void clear_version() ;
-  ::uint32_t version() const;
-  void set_version(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_version() const;
-  void _internal_set_version(::uint32_t value);
-
-  public:
-  // .vdb.ConnKind kind = 2;
-  void clear_kind() ;
-  ::vdb::ConnKind kind() const;
-  void set_kind(::vdb::ConnKind value);
-
-  private:
-  ::vdb::ConnKind _internal_kind() const;
-  void _internal_set_kind(::vdb::ConnKind value);
-
-  public:
-  // uint64 conn_id = 4;
-  void clear_conn_id() ;
-  ::uint64_t conn_id() const;
-  void set_conn_id(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_conn_id() const;
-  void _internal_set_conn_id(::uint64_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.Hello)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 4, 0, 23, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr build_;
-    ::uint32_t version_;
-    int kind_;
-    ::uint64_t conn_id_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class HelloReply final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.HelloReply) */ {
- public:
-  inline HelloReply() : HelloReply(nullptr) {}
-  ~HelloReply() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR HelloReply(::google::protobuf::internal::ConstantInitialized);
-
-  HelloReply(const HelloReply& from);
-  HelloReply(HelloReply&& from) noexcept
-    : HelloReply() {
-    *this = ::std::move(from);
-  }
-
-  inline HelloReply& operator=(const HelloReply& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline HelloReply& operator=(HelloReply&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const HelloReply& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const HelloReply* internal_default_instance() {
-    return reinterpret_cast<const HelloReply*>(
-               &_HelloReply_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    8;
-
-  friend void swap(HelloReply& a, HelloReply& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(HelloReply* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(HelloReply* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  HelloReply* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<HelloReply>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const HelloReply& from);
-  void MergeFrom(const HelloReply& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(HelloReply* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.HelloReply";
-  }
-  protected:
-  explicit HelloReply(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kBuildFieldNumber = 2,
-    kVersionFieldNumber = 1,
-    kQueryInterceptFieldNumber = 3,
-  };
-  // string build = 2;
-  void clear_build() ;
-  const std::string& build() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_build(Arg_&& arg, Args_... args);
-  std::string* mutable_build();
-  PROTOBUF_NODISCARD std::string* release_build();
-  void set_allocated_build(std::string* ptr);
-
-  private:
-  const std::string& _internal_build() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_build(
-      const std::string& value);
-  std::string* _internal_mutable_build();
-
-  public:
-  // uint32 version = 1;
-  void clear_version() ;
-  ::uint32_t version() const;
-  void set_version(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_version() const;
-  void _internal_set_version(::uint32_t value);
-
-  public:
-  // bool query_intercept = 3;
-  void clear_query_intercept() ;
-  bool query_intercept() const;
-  void set_query_intercept(bool value);
-
-  private:
-  bool _internal_query_intercept() const;
-  void _internal_set_query_intercept(bool value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.HelloReply)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3, 0, 28, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr build_;
-    ::uint32_t version_;
-    bool query_intercept_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
 class Error final :
     public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.Error) */ {
  public:
@@ -2307,7 +1840,7 @@ class Error final :
                &_Error_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    7;
 
   friend void swap(Error& a, Error& b) {
     a.Swap(&b);
@@ -2507,7 +2040,7 @@ class Waiting final :
                &_Waiting_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    8;
 
   friend void swap(Waiting& a, Waiting& b) {
     a.Swap(&b);
@@ -2647,7 +2180,7 @@ class ImagesNeeded final :
                &_ImagesNeeded_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    9;
 
   friend void swap(ImagesNeeded& a, ImagesNeeded& b) {
     a.Swap(&b);
@@ -2843,7 +2376,7 @@ class ImagesReply final :
                &_ImagesReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    10;
 
   friend void swap(ImagesReply& a, ImagesReply& b) {
     a.Swap(&b);
@@ -3009,7 +2542,7 @@ class TableOpen final :
                &_TableOpen_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    11;
 
   friend void swap(TableOpen& a, TableOpen& b) {
     a.Swap(&b);
@@ -3173,7 +2706,7 @@ class IndexFlags final :
                &_IndexFlags_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    12;
 
   friend void swap(IndexFlags& a, IndexFlags& b) {
     a.Swap(&b);
@@ -3237,6 +2770,7 @@ class IndexFlags final :
 
   enum : int {
     kNameFieldNumber = 2,
+    kEngineFieldNumber = 5,
     kIdFieldNumber = 1,
     kOrderedFieldNumber = 3,
     kEqualityProvenFieldNumber = 4,
@@ -3255,6 +2789,22 @@ class IndexFlags final :
   inline PROTOBUF_ALWAYS_INLINE void _internal_set_name(
       const std::string& value);
   std::string* _internal_mutable_name();
+
+  public:
+  // bytes engine = 5;
+  void clear_engine() ;
+  const std::string& engine() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_engine(Arg_&& arg, Args_... args);
+  std::string* mutable_engine();
+  PROTOBUF_NODISCARD std::string* release_engine();
+  void set_allocated_engine(std::string* ptr);
+
+  private:
+  const std::string& _internal_engine() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_engine(
+      const std::string& value);
+  std::string* _internal_mutable_engine();
 
   public:
   // uint32 id = 1;
@@ -3292,12 +2842,13 @@ class IndexFlags final :
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 4, 0, 27, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<3, 5, 0, 27, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::google::protobuf::internal::ArenaStringPtr name_;
+    ::google::protobuf::internal::ArenaStringPtr engine_;
     ::uint32_t id_;
     bool ordered_;
     bool equality_proven_;
@@ -3355,7 +2906,7 @@ class TableOpenReply final :
                &_TableOpenReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    13;
 
   friend void swap(TableOpenReply& a, TableOpenReply& b) {
     a.Swap(&b);
@@ -3420,6 +2971,7 @@ class TableOpenReply final :
   enum : int {
     kIndexesFieldNumber = 4,
     kFetchFieldNumber = 5,
+    kEngineFieldNumber = 11,
     kVersionFieldNumber = 2,
     kTableFieldNumber = 1,
     kKindFieldNumber = 3,
@@ -3464,6 +3016,22 @@ class TableOpenReply final :
   private:
   const ::google::protobuf::RepeatedField<int>& _internal_fetch() const;
   ::google::protobuf::RepeatedField<int>* _internal_mutable_fetch();
+
+  public:
+  // bytes engine = 11;
+  void clear_engine() ;
+  const std::string& engine() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_engine(Arg_&& arg, Args_... args);
+  std::string* mutable_engine();
+  PROTOBUF_NODISCARD std::string* release_engine();
+  void set_allocated_engine(std::string* ptr);
+
+  private:
+  const std::string& _internal_engine() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_engine(
+      const std::string& value);
+  std::string* _internal_mutable_engine();
 
   public:
   // uint64 version = 2;
@@ -3551,7 +3119,7 @@ class TableOpenReply final :
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 10, 1, 0, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<4, 11, 1, 0, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -3559,6 +3127,7 @@ class TableOpenReply final :
     ::google::protobuf::RepeatedPtrField< ::vdb::IndexFlags > indexes_;
     ::google::protobuf::RepeatedField<int> fetch_;
     mutable ::google::protobuf::internal::CachedSize _fetch_cached_byte_size_;
+    ::google::protobuf::internal::ArenaStringPtr engine_;
     ::uint64_t version_;
     ::uint32_t table_;
     int kind_;
@@ -3621,7 +3190,7 @@ class ReadLockFacts final :
                &_ReadLockFacts_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    14;
 
   friend void swap(ReadLockFacts& a, ReadLockFacts& b) {
     a.Swap(&b);
@@ -3845,7 +3414,7 @@ class Setting final :
                &_Setting_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    15;
 
   friend void swap(Setting& a, Setting& b) {
     a.Swap(&b);
@@ -4009,7 +3578,7 @@ class StmtBegin final :
                &_StmtBegin_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    16;
 
   friend void swap(StmtBegin& a, StmtBegin& b) {
     a.Swap(&b);
@@ -4295,7 +3864,7 @@ class StmtBeginReply final :
                &_StmtBeginReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    17;
 
   friend void swap(StmtBeginReply& a, StmtBeginReply& b) {
     a.Swap(&b);
@@ -4455,7 +4024,7 @@ class Empty final :
                &_Empty_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    18;
 
   friend void swap(Empty& a, Empty& b) {
     a.Swap(&b);
@@ -4603,7 +4172,7 @@ class Savepoint final :
                &_Savepoint_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    19;
 
   friend void swap(Savepoint& a, Savepoint& b) {
     a.Swap(&b);
@@ -4749,7 +4318,7 @@ class ScanOpen final :
                &_ScanOpen_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    20;
 
   friend void swap(ScanOpen& a, ScanOpen& b) {
     a.Swap(&b);
@@ -5026,7 +4595,7 @@ class Batch final :
                &_Batch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    21;
 
   friend void swap(Batch& a, Batch& b) {
     a.Swap(&b);
@@ -5227,7 +4796,7 @@ class ScanOpenReply final :
                &_ScanOpenReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    22;
 
   friend void swap(ScanOpenReply& a, ScanOpenReply& b) {
     a.Swap(&b);
@@ -5469,7 +5038,7 @@ class ScanNext final :
                &_ScanNext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    23;
 
   friend void swap(ScanNext& a, ScanNext& b) {
     a.Swap(&b);
@@ -5633,7 +5202,7 @@ class ScanNextReply final :
                &_ScanNextReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    24;
 
   friend void swap(ScanNextReply& a, ScanNextReply& b) {
     a.Swap(&b);
@@ -5799,7 +5368,7 @@ class ScanClose final :
                &_ScanClose_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    25;
 
   friend void swap(ScanClose& a, ScanClose& b) {
     a.Swap(&b);
@@ -5939,7 +5508,7 @@ class Unlock final :
                &_Unlock_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    26;
 
   friend void swap(Unlock& a, Unlock& b) {
     a.Swap(&b);
@@ -6097,7 +5666,7 @@ class Lookup final :
                &_Lookup_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    27;
 
   friend void swap(Lookup& a, Lookup& b) {
     a.Swap(&b);
@@ -6320,7 +5889,7 @@ class LookupReply final :
                &_LookupReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    28;
 
   friend void swap(LookupReply& a, LookupReply& b) {
     a.Swap(&b);
@@ -6534,7 +6103,7 @@ class LookupNext final :
                &_LookupNext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    29;
 
   friend void swap(LookupNext& a, LookupNext& b) {
     a.Swap(&b);
@@ -6680,7 +6249,7 @@ class Count final :
                &_Count_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    30;
 
   friend void swap(Count& a, Count& b) {
     a.Swap(&b);
@@ -6838,7 +6407,7 @@ class CountReply final :
                &_CountReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    31;
 
   friend void swap(CountReply& a, CountReply& b) {
     a.Swap(&b);
@@ -6990,7 +6559,7 @@ class Stats final :
                &_Stats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    32;
 
   friend void swap(Stats& a, Stats& b) {
     a.Swap(&b);
@@ -7172,7 +6741,7 @@ class IndexStats final :
                &_IndexStats_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    33;
 
   friend void swap(IndexStats& a, IndexStats& b) {
     a.Swap(&b);
@@ -7332,7 +6901,7 @@ class StatsReply final :
                &_StatsReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    34;
 
   friend void swap(StatsReply& a, StatsReply& b) {
     a.Swap(&b);
@@ -7564,7 +7133,7 @@ class Insert final :
                &_Insert_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    35;
 
   friend void swap(Insert& a, Insert& b) {
     a.Swap(&b);
@@ -7739,7 +7308,7 @@ class InsertBatch final :
                &_InsertBatch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    36;
 
   friend void swap(InsertBatch& a, InsertBatch& b) {
     a.Swap(&b);
@@ -7919,7 +7488,7 @@ class WriteResult final :
                &_WriteResult_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    37;
 
   friend void swap(WriteResult& a, WriteResult& b) {
     a.Swap(&b);
@@ -8077,7 +7646,7 @@ class InsertReply final :
                &_InsertReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    38;
 
   friend void swap(InsertReply& a, InsertReply& b) {
     a.Swap(&b);
@@ -8245,7 +7814,7 @@ class Update final :
                &_Update_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    39;
 
   friend void swap(Update& a, Update& b) {
     a.Swap(&b);
@@ -8437,7 +8006,7 @@ class Delete final :
                &_Delete_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    40;
 
   friend void swap(Delete& a, Delete& b) {
     a.Swap(&b);
@@ -8595,7 +8164,7 @@ class UpdateBatch final :
                &_UpdateBatch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    41;
 
   friend void swap(UpdateBatch& a, UpdateBatch& b) {
     a.Swap(&b);
@@ -8755,7 +8324,7 @@ class DeleteBatch final :
                &_DeleteBatch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    42;
 
   friend void swap(DeleteBatch& a, DeleteBatch& b) {
     a.Swap(&b);
@@ -8915,7 +8484,7 @@ class AutoIncrement final :
                &_AutoIncrement_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    43;
 
   friend void swap(AutoIncrement& a, AutoIncrement& b) {
     a.Swap(&b);
@@ -9067,7 +8636,7 @@ class AutoIncrementReply final :
                &_AutoIncrementReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    44;
 
   friend void swap(AutoIncrementReply& a, AutoIncrementReply& b) {
     a.Swap(&b);
@@ -9219,7 +8788,7 @@ class Truncate final :
                &_Truncate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    45;
 
   friend void swap(Truncate& a, Truncate& b) {
     a.Swap(&b);
@@ -9359,7 +8928,7 @@ class DeleteAll final :
                &_DeleteAll_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    46;
 
   friend void swap(DeleteAll& a, DeleteAll& b) {
     a.Swap(&b);
@@ -9499,7 +9068,7 @@ class DeleteAllReply final :
                &_DeleteAllReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    47;
 
   friend void swap(DeleteAllReply& a, DeleteAllReply& b) {
     a.Swap(&b);
@@ -9651,7 +9220,7 @@ class ColumnDef final :
                &_ColumnDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    48;
 
   friend void swap(ColumnDef& a, ColumnDef& b) {
     a.Swap(&b);
@@ -9941,7 +9510,7 @@ class IndexDef final :
                &_IndexDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    49;
 
   friend void swap(IndexDef& a, IndexDef& b) {
     a.Swap(&b);
@@ -10008,6 +9577,7 @@ class IndexDef final :
     kPartLensFieldNumber = 5,
     kCollationsFieldNumber = 6,
     kNameFieldNumber = 1,
+    kEngineFieldNumber = 8,
     kPrimaryFieldNumber = 2,
     kUniqueFieldNumber = 3,
     kFulltextOrSpatialFieldNumber = 7,
@@ -10092,6 +9662,22 @@ class IndexDef final :
   std::string* _internal_mutable_name();
 
   public:
+  // bytes engine = 8;
+  void clear_engine() ;
+  const std::string& engine() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_engine(Arg_&& arg, Args_... args);
+  std::string* mutable_engine();
+  PROTOBUF_NODISCARD std::string* release_engine();
+  void set_allocated_engine(std::string* ptr);
+
+  private:
+  const std::string& _internal_engine() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_engine(
+      const std::string& value);
+  std::string* _internal_mutable_engine();
+
+  public:
   // bool primary = 2;
   void clear_primary() ;
   bool primary() const;
@@ -10127,7 +9713,7 @@ class IndexDef final :
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 7, 0, 35, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<3, 8, 0, 43, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -10138,6 +9724,7 @@ class IndexDef final :
     mutable ::google::protobuf::internal::CachedSize _part_lens_cached_byte_size_;
     ::google::protobuf::RepeatedPtrField<std::string> collations_;
     ::google::protobuf::internal::ArenaStringPtr name_;
+    ::google::protobuf::internal::ArenaStringPtr engine_;
     bool primary_;
     bool unique_;
     bool fulltext_or_spatial_;
@@ -10195,7 +9782,7 @@ class ForeignKeyDef final :
                &_ForeignKeyDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    50;
 
   friend void swap(ForeignKeyDef& a, ForeignKeyDef& b) {
     a.Swap(&b);
@@ -10464,7 +10051,7 @@ class TableDefinition final :
                &_TableDefinition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    51;
 
   friend void swap(TableDefinition& a, TableDefinition& b) {
     a.Swap(&b);
@@ -10718,7 +10305,7 @@ class Catalog final :
                &_Catalog_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    52;
 
   friend void swap(Catalog& a, Catalog& b) {
     a.Swap(&b);
@@ -10786,6 +10373,7 @@ class Catalog final :
     kTableFieldNumber = 2,
     kKindFieldNumber = 1,
     kTableIdFieldNumber = 3,
+    kWholeDatabaseFieldNumber = 6,
   };
   // string new_database = 4;
   void clear_new_database() ;
@@ -10854,12 +10442,22 @@ class Catalog final :
   void _internal_set_table_id(::uint32_t value);
 
   public:
+  // bool whole_database = 6;
+  void clear_whole_database() ;
+  bool whole_database() const;
+  void set_whole_database(bool value);
+
+  private:
+  bool _internal_whole_database() const;
+  void _internal_set_whole_database(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:vdb.Catalog)
  private:
   class _Internal;
 
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 5, 1, 40, 2> _table_;
+  static const ::google::protobuf::internal::TcParseTable<3, 6, 1, 40, 2> _table_;
   template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
@@ -10871,6 +10469,7 @@ class Catalog final :
     ::vdb::TableDefinition* table_;
     int kind_;
     ::uint32_t table_id_;
+    bool whole_database_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -10924,7 +10523,7 @@ class CatalogReply final :
                &_CatalogReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    53;
 
   friend void swap(CatalogReply& a, CatalogReply& b) {
     a.Swap(&b);
@@ -11096,7 +10695,7 @@ class Alter final :
                &_Alter_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    54;
 
   friend void swap(Alter& a, Alter& b) {
     a.Swap(&b);
@@ -11324,7 +10923,7 @@ class AlterReply final :
                &_AlterReply_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    55;
 
   friend void swap(AlterReply& a, AlterReply& b) {
     a.Swap(&b);
@@ -11494,7 +11093,7 @@ class AlterRows final :
                &_AlterRows_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    56;
 
   friend void swap(AlterRows& a, AlterRows& b) {
     a.Swap(&b);
@@ -11634,7 +11233,7 @@ class AlterPut final :
                &_AlterPut_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    57;
 
   friend void swap(AlterPut& a, AlterPut& b) {
     a.Swap(&b);
@@ -11814,7 +11413,7 @@ class Kill final :
                &_Kill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    58;
 
   friend void swap(Kill& a, Kill& b) {
     a.Swap(&b);
@@ -11900,2270 +11499,6 @@ class Kill final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::uint64_t conn_id_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class AuthBegin final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.AuthBegin) */ {
- public:
-  inline AuthBegin() : AuthBegin(nullptr) {}
-  ~AuthBegin() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR AuthBegin(::google::protobuf::internal::ConstantInitialized);
-
-  AuthBegin(const AuthBegin& from);
-  AuthBegin(AuthBegin&& from) noexcept
-    : AuthBegin() {
-    *this = ::std::move(from);
-  }
-
-  inline AuthBegin& operator=(const AuthBegin& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline AuthBegin& operator=(AuthBegin&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const AuthBegin& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const AuthBegin* internal_default_instance() {
-    return reinterpret_cast<const AuthBegin*>(
-               &_AuthBegin_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    61;
-
-  friend void swap(AuthBegin& a, AuthBegin& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(AuthBegin* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(AuthBegin* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  AuthBegin* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<AuthBegin>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const AuthBegin& from);
-  void MergeFrom(const AuthBegin& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(AuthBegin* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.AuthBegin";
-  }
-  protected:
-  explicit AuthBegin(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kUserFieldNumber = 1,
-    kHostFieldNumber = 2,
-    kMethodFieldNumber = 3,
-    kSecureFieldNumber = 4,
-    kTlsFieldNumber = 5,
-  };
-  // string user = 1;
-  void clear_user() ;
-  const std::string& user() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_user(Arg_&& arg, Args_... args);
-  std::string* mutable_user();
-  PROTOBUF_NODISCARD std::string* release_user();
-  void set_allocated_user(std::string* ptr);
-
-  private:
-  const std::string& _internal_user() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_user(
-      const std::string& value);
-  std::string* _internal_mutable_user();
-
-  public:
-  // string host = 2;
-  void clear_host() ;
-  const std::string& host() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_host(Arg_&& arg, Args_... args);
-  std::string* mutable_host();
-  PROTOBUF_NODISCARD std::string* release_host();
-  void set_allocated_host(std::string* ptr);
-
-  private:
-  const std::string& _internal_host() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_host(
-      const std::string& value);
-  std::string* _internal_mutable_host();
-
-  public:
-  // string method = 3;
-  void clear_method() ;
-  const std::string& method() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_method(Arg_&& arg, Args_... args);
-  std::string* mutable_method();
-  PROTOBUF_NODISCARD std::string* release_method();
-  void set_allocated_method(std::string* ptr);
-
-  private:
-  const std::string& _internal_method() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_method(
-      const std::string& value);
-  std::string* _internal_mutable_method();
-
-  public:
-  // bool secure = 4;
-  void clear_secure() ;
-  bool secure() const;
-  void set_secure(bool value);
-
-  private:
-  bool _internal_secure() const;
-  void _internal_set_secure(bool value);
-
-  public:
-  // bool tls = 5;
-  void clear_tls() ;
-  bool tls() const;
-  void set_tls(bool value);
-
-  private:
-  bool _internal_tls() const;
-  void _internal_set_tls(bool value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.AuthBegin)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 5, 0, 36, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr user_;
-    ::google::protobuf::internal::ArenaStringPtr host_;
-    ::google::protobuf::internal::ArenaStringPtr method_;
-    bool secure_;
-    bool tls_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class AuthBeginReply final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.AuthBeginReply) */ {
- public:
-  inline AuthBeginReply() : AuthBeginReply(nullptr) {}
-  ~AuthBeginReply() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR AuthBeginReply(::google::protobuf::internal::ConstantInitialized);
-
-  AuthBeginReply(const AuthBeginReply& from);
-  AuthBeginReply(AuthBeginReply&& from) noexcept
-    : AuthBeginReply() {
-    *this = ::std::move(from);
-  }
-
-  inline AuthBeginReply& operator=(const AuthBeginReply& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline AuthBeginReply& operator=(AuthBeginReply&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const AuthBeginReply& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const AuthBeginReply* internal_default_instance() {
-    return reinterpret_cast<const AuthBeginReply*>(
-               &_AuthBeginReply_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    62;
-
-  friend void swap(AuthBeginReply& a, AuthBeginReply& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(AuthBeginReply* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(AuthBeginReply* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  AuthBeginReply* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<AuthBeginReply>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const AuthBeginReply& from);
-  void MergeFrom(const AuthBeginReply& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(AuthBeginReply* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.AuthBeginReply";
-  }
-  protected:
-  explicit AuthBeginReply(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kScrambleFieldNumber = 1,
-    kMethodFieldNumber = 2,
-    kMessageFieldNumber = 5,
-    kRefusedFieldNumber = 3,
-    kCodeFieldNumber = 4,
-  };
-  // bytes scramble = 1;
-  void clear_scramble() ;
-  const std::string& scramble() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_scramble(Arg_&& arg, Args_... args);
-  std::string* mutable_scramble();
-  PROTOBUF_NODISCARD std::string* release_scramble();
-  void set_allocated_scramble(std::string* ptr);
-
-  private:
-  const std::string& _internal_scramble() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_scramble(
-      const std::string& value);
-  std::string* _internal_mutable_scramble();
-
-  public:
-  // string method = 2;
-  void clear_method() ;
-  const std::string& method() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_method(Arg_&& arg, Args_... args);
-  std::string* mutable_method();
-  PROTOBUF_NODISCARD std::string* release_method();
-  void set_allocated_method(std::string* ptr);
-
-  private:
-  const std::string& _internal_method() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_method(
-      const std::string& value);
-  std::string* _internal_mutable_method();
-
-  public:
-  // string message = 5;
-  void clear_message() ;
-  const std::string& message() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_message(Arg_&& arg, Args_... args);
-  std::string* mutable_message();
-  PROTOBUF_NODISCARD std::string* release_message();
-  void set_allocated_message(std::string* ptr);
-
-  private:
-  const std::string& _internal_message() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(
-      const std::string& value);
-  std::string* _internal_mutable_message();
-
-  public:
-  // bool refused = 3;
-  void clear_refused() ;
-  bool refused() const;
-  void set_refused(bool value);
-
-  private:
-  bool _internal_refused() const;
-  void _internal_set_refused(bool value);
-
-  public:
-  // uint32 code = 4;
-  void clear_code() ;
-  ::uint32_t code() const;
-  void set_code(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_code() const;
-  void _internal_set_code(::uint32_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.AuthBeginReply)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 5, 0, 40, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr scramble_;
-    ::google::protobuf::internal::ArenaStringPtr method_;
-    ::google::protobuf::internal::ArenaStringPtr message_;
-    bool refused_;
-    ::uint32_t code_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class AuthAnswer final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.AuthAnswer) */ {
- public:
-  inline AuthAnswer() : AuthAnswer(nullptr) {}
-  ~AuthAnswer() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR AuthAnswer(::google::protobuf::internal::ConstantInitialized);
-
-  AuthAnswer(const AuthAnswer& from);
-  AuthAnswer(AuthAnswer&& from) noexcept
-    : AuthAnswer() {
-    *this = ::std::move(from);
-  }
-
-  inline AuthAnswer& operator=(const AuthAnswer& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline AuthAnswer& operator=(AuthAnswer&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const AuthAnswer& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const AuthAnswer* internal_default_instance() {
-    return reinterpret_cast<const AuthAnswer*>(
-               &_AuthAnswer_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    63;
-
-  friend void swap(AuthAnswer& a, AuthAnswer& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(AuthAnswer* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(AuthAnswer* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  AuthAnswer* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<AuthAnswer>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const AuthAnswer& from);
-  void MergeFrom(const AuthAnswer& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(AuthAnswer* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.AuthAnswer";
-  }
-  protected:
-  explicit AuthAnswer(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kAnswerFieldNumber = 1,
-  };
-  // bytes answer = 1;
-  void clear_answer() ;
-  const std::string& answer() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_answer(Arg_&& arg, Args_... args);
-  std::string* mutable_answer();
-  PROTOBUF_NODISCARD std::string* release_answer();
-  void set_allocated_answer(std::string* ptr);
-
-  private:
-  const std::string& _internal_answer() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_answer(
-      const std::string& value);
-  std::string* _internal_mutable_answer();
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.AuthAnswer)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 1, 0, 0, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr answer_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class AuthReply final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.AuthReply) */ {
- public:
-  inline AuthReply() : AuthReply(nullptr) {}
-  ~AuthReply() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR AuthReply(::google::protobuf::internal::ConstantInitialized);
-
-  AuthReply(const AuthReply& from);
-  AuthReply(AuthReply&& from) noexcept
-    : AuthReply() {
-    *this = ::std::move(from);
-  }
-
-  inline AuthReply& operator=(const AuthReply& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline AuthReply& operator=(AuthReply&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const AuthReply& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const AuthReply* internal_default_instance() {
-    return reinterpret_cast<const AuthReply*>(
-               &_AuthReply_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    64;
-
-  friend void swap(AuthReply& a, AuthReply& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(AuthReply* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(AuthReply* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  AuthReply* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<AuthReply>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const AuthReply& from);
-  void MergeFrom(const AuthReply& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(AuthReply* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.AuthReply";
-  }
-  protected:
-  explicit AuthReply(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kAccountFieldNumber = 2,
-    kMessageFieldNumber = 5,
-    kUserFieldNumber = 6,
-    kHostFieldNumber = 7,
-    kResultFieldNumber = 1,
-    kRequireSslFieldNumber = 3,
-    kCodeFieldNumber = 4,
-  };
-  // string account = 2;
-  void clear_account() ;
-  const std::string& account() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_account(Arg_&& arg, Args_... args);
-  std::string* mutable_account();
-  PROTOBUF_NODISCARD std::string* release_account();
-  void set_allocated_account(std::string* ptr);
-
-  private:
-  const std::string& _internal_account() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_account(
-      const std::string& value);
-  std::string* _internal_mutable_account();
-
-  public:
-  // string message = 5;
-  void clear_message() ;
-  const std::string& message() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_message(Arg_&& arg, Args_... args);
-  std::string* mutable_message();
-  PROTOBUF_NODISCARD std::string* release_message();
-  void set_allocated_message(std::string* ptr);
-
-  private:
-  const std::string& _internal_message() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_message(
-      const std::string& value);
-  std::string* _internal_mutable_message();
-
-  public:
-  // string user = 6;
-  void clear_user() ;
-  const std::string& user() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_user(Arg_&& arg, Args_... args);
-  std::string* mutable_user();
-  PROTOBUF_NODISCARD std::string* release_user();
-  void set_allocated_user(std::string* ptr);
-
-  private:
-  const std::string& _internal_user() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_user(
-      const std::string& value);
-  std::string* _internal_mutable_user();
-
-  public:
-  // string host = 7;
-  void clear_host() ;
-  const std::string& host() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_host(Arg_&& arg, Args_... args);
-  std::string* mutable_host();
-  PROTOBUF_NODISCARD std::string* release_host();
-  void set_allocated_host(std::string* ptr);
-
-  private:
-  const std::string& _internal_host() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_host(
-      const std::string& value);
-  std::string* _internal_mutable_host();
-
-  public:
-  // .vdb.AuthResult result = 1;
-  void clear_result() ;
-  ::vdb::AuthResult result() const;
-  void set_result(::vdb::AuthResult value);
-
-  private:
-  ::vdb::AuthResult _internal_result() const;
-  void _internal_set_result(::vdb::AuthResult value);
-
-  public:
-  // bool require_ssl = 3;
-  void clear_require_ssl() ;
-  bool require_ssl() const;
-  void set_require_ssl(bool value);
-
-  private:
-  bool _internal_require_ssl() const;
-  void _internal_set_require_ssl(bool value);
-
-  public:
-  // uint32 code = 4;
-  void clear_code() ;
-  ::uint32_t code() const;
-  void set_code(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_code() const;
-  void _internal_set_code(::uint32_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.AuthReply)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 7, 0, 44, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr account_;
-    ::google::protobuf::internal::ArenaStringPtr message_;
-    ::google::protobuf::internal::ArenaStringPtr user_;
-    ::google::protobuf::internal::ArenaStringPtr host_;
-    int result_;
-    bool require_ssl_;
-    ::uint32_t code_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class AuthPass final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.AuthPass) */ {
- public:
-  inline AuthPass() : AuthPass(nullptr) {}
-  ~AuthPass() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR AuthPass(::google::protobuf::internal::ConstantInitialized);
-
-  AuthPass(const AuthPass& from);
-  AuthPass(AuthPass&& from) noexcept
-    : AuthPass() {
-    *this = ::std::move(from);
-  }
-
-  inline AuthPass& operator=(const AuthPass& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline AuthPass& operator=(AuthPass&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const AuthPass& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const AuthPass* internal_default_instance() {
-    return reinterpret_cast<const AuthPass*>(
-               &_AuthPass_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    65;
-
-  friend void swap(AuthPass& a, AuthPass& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(AuthPass* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(AuthPass* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  AuthPass* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<AuthPass>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const AuthPass& from);
-  void MergeFrom(const AuthPass& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(AuthPass* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.AuthPass";
-  }
-  protected:
-  explicit AuthPass(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kPasswordFieldNumber = 1,
-  };
-  // bytes password = 1;
-  void clear_password() ;
-  const std::string& password() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_password(Arg_&& arg, Args_... args);
-  std::string* mutable_password();
-  PROTOBUF_NODISCARD std::string* release_password();
-  void set_allocated_password(std::string* ptr);
-
-  private:
-  const std::string& _internal_password() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_password(
-      const std::string& value);
-  std::string* _internal_mutable_password();
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.AuthPass)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 1, 0, 0, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr password_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class Rewrite final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.Rewrite) */ {
- public:
-  inline Rewrite() : Rewrite(nullptr) {}
-  ~Rewrite() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR Rewrite(::google::protobuf::internal::ConstantInitialized);
-
-  Rewrite(const Rewrite& from);
-  Rewrite(Rewrite&& from) noexcept
-    : Rewrite() {
-    *this = ::std::move(from);
-  }
-
-  inline Rewrite& operator=(const Rewrite& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline Rewrite& operator=(Rewrite&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const Rewrite& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const Rewrite* internal_default_instance() {
-    return reinterpret_cast<const Rewrite*>(
-               &_Rewrite_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    66;
-
-  friend void swap(Rewrite& a, Rewrite& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(Rewrite* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(Rewrite* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  Rewrite* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<Rewrite>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const Rewrite& from);
-  void MergeFrom(const Rewrite& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(Rewrite* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.Rewrite";
-  }
-  protected:
-  explicit Rewrite(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kStatementFieldNumber = 2,
-    kConnIdFieldNumber = 1,
-  };
-  // string statement = 2;
-  void clear_statement() ;
-  const std::string& statement() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_statement(Arg_&& arg, Args_... args);
-  std::string* mutable_statement();
-  PROTOBUF_NODISCARD std::string* release_statement();
-  void set_allocated_statement(std::string* ptr);
-
-  private:
-  const std::string& _internal_statement() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_statement(
-      const std::string& value);
-  std::string* _internal_mutable_statement();
-
-  public:
-  // uint64 conn_id = 1;
-  void clear_conn_id() ;
-  ::uint64_t conn_id() const;
-  void set_conn_id(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_conn_id() const;
-  void _internal_set_conn_id(::uint64_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.Rewrite)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2, 0, 29, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr statement_;
-    ::uint64_t conn_id_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class ByteRange final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.ByteRange) */ {
- public:
-  inline ByteRange() : ByteRange(nullptr) {}
-  ~ByteRange() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR ByteRange(::google::protobuf::internal::ConstantInitialized);
-
-  ByteRange(const ByteRange& from);
-  ByteRange(ByteRange&& from) noexcept
-    : ByteRange() {
-    *this = ::std::move(from);
-  }
-
-  inline ByteRange& operator=(const ByteRange& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline ByteRange& operator=(ByteRange&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const ByteRange& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const ByteRange* internal_default_instance() {
-    return reinterpret_cast<const ByteRange*>(
-               &_ByteRange_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    67;
-
-  friend void swap(ByteRange& a, ByteRange& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(ByteRange* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(ByteRange* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  ByteRange* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<ByteRange>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const ByteRange& from);
-  void MergeFrom(const ByteRange& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(ByteRange* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.ByteRange";
-  }
-  protected:
-  explicit ByteRange(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kStartFieldNumber = 1,
-    kEndFieldNumber = 2,
-  };
-  // uint32 start = 1;
-  void clear_start() ;
-  ::uint32_t start() const;
-  void set_start(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_start() const;
-  void _internal_set_start(::uint32_t value);
-
-  public:
-  // uint32 end = 2;
-  void clear_end() ;
-  ::uint32_t end() const;
-  void set_end(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_end() const;
-  void _internal_set_end(::uint32_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.ByteRange)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2, 0, 0, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::uint32_t start_;
-    ::uint32_t end_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class RewriteReply final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.RewriteReply) */ {
- public:
-  inline RewriteReply() : RewriteReply(nullptr) {}
-  ~RewriteReply() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR RewriteReply(::google::protobuf::internal::ConstantInitialized);
-
-  RewriteReply(const RewriteReply& from);
-  RewriteReply(RewriteReply&& from) noexcept
-    : RewriteReply() {
-    *this = ::std::move(from);
-  }
-
-  inline RewriteReply& operator=(const RewriteReply& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline RewriteReply& operator=(RewriteReply&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const RewriteReply& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const RewriteReply* internal_default_instance() {
-    return reinterpret_cast<const RewriteReply*>(
-               &_RewriteReply_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    68;
-
-  friend void swap(RewriteReply& a, RewriteReply& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(RewriteReply* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(RewriteReply* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  RewriteReply* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<RewriteReply>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const RewriteReply& from);
-  void MergeFrom(const RewriteReply& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(RewriteReply* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.RewriteReply";
-  }
-  protected:
-  explicit RewriteReply(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kRemoveFieldNumber = 2,
-    kUnchangedFieldNumber = 1,
-  };
-  // repeated .vdb.ByteRange remove = 2;
-  int remove_size() const;
-  private:
-  int _internal_remove_size() const;
-
-  public:
-  void clear_remove() ;
-  ::vdb::ByteRange* mutable_remove(int index);
-  ::google::protobuf::RepeatedPtrField< ::vdb::ByteRange >*
-      mutable_remove();
-  private:
-  const ::google::protobuf::RepeatedPtrField<::vdb::ByteRange>& _internal_remove() const;
-  ::google::protobuf::RepeatedPtrField<::vdb::ByteRange>* _internal_mutable_remove();
-  public:
-  const ::vdb::ByteRange& remove(int index) const;
-  ::vdb::ByteRange* add_remove();
-  const ::google::protobuf::RepeatedPtrField< ::vdb::ByteRange >&
-      remove() const;
-  // bool unchanged = 1;
-  void clear_unchanged() ;
-  bool unchanged() const;
-  void set_unchanged(bool value);
-
-  private:
-  bool _internal_unchanged() const;
-  void _internal_set_unchanged(bool value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.RewriteReply)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2, 1, 0, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::RepeatedPtrField< ::vdb::ByteRange > remove_;
-    bool unchanged_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class DdlCaptured final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.DdlCaptured) */ {
- public:
-  inline DdlCaptured() : DdlCaptured(nullptr) {}
-  ~DdlCaptured() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR DdlCaptured(::google::protobuf::internal::ConstantInitialized);
-
-  DdlCaptured(const DdlCaptured& from);
-  DdlCaptured(DdlCaptured&& from) noexcept
-    : DdlCaptured() {
-    *this = ::std::move(from);
-  }
-
-  inline DdlCaptured& operator=(const DdlCaptured& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline DdlCaptured& operator=(DdlCaptured&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const DdlCaptured& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const DdlCaptured* internal_default_instance() {
-    return reinterpret_cast<const DdlCaptured*>(
-               &_DdlCaptured_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    69;
-
-  friend void swap(DdlCaptured& a, DdlCaptured& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(DdlCaptured* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(DdlCaptured* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  DdlCaptured* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<DdlCaptured>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const DdlCaptured& from);
-  void MergeFrom(const DdlCaptured& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(DdlCaptured* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.DdlCaptured";
-  }
-  protected:
-  explicit DdlCaptured(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kStatementFieldNumber = 2,
-    kDatabaseFieldNumber = 3,
-    kSqlModeFieldNumber = 4,
-    kDefinerFieldNumber = 5,
-    kObjectNameFieldNumber = 7,
-    kConnIdFieldNumber = 1,
-    kKindFieldNumber = 6,
-  };
-  // string statement = 2;
-  void clear_statement() ;
-  const std::string& statement() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_statement(Arg_&& arg, Args_... args);
-  std::string* mutable_statement();
-  PROTOBUF_NODISCARD std::string* release_statement();
-  void set_allocated_statement(std::string* ptr);
-
-  private:
-  const std::string& _internal_statement() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_statement(
-      const std::string& value);
-  std::string* _internal_mutable_statement();
-
-  public:
-  // string database = 3;
-  void clear_database() ;
-  const std::string& database() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_database(Arg_&& arg, Args_... args);
-  std::string* mutable_database();
-  PROTOBUF_NODISCARD std::string* release_database();
-  void set_allocated_database(std::string* ptr);
-
-  private:
-  const std::string& _internal_database() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_database(
-      const std::string& value);
-  std::string* _internal_mutable_database();
-
-  public:
-  // string sql_mode = 4;
-  void clear_sql_mode() ;
-  const std::string& sql_mode() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_sql_mode(Arg_&& arg, Args_... args);
-  std::string* mutable_sql_mode();
-  PROTOBUF_NODISCARD std::string* release_sql_mode();
-  void set_allocated_sql_mode(std::string* ptr);
-
-  private:
-  const std::string& _internal_sql_mode() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_sql_mode(
-      const std::string& value);
-  std::string* _internal_mutable_sql_mode();
-
-  public:
-  // string definer = 5;
-  void clear_definer() ;
-  const std::string& definer() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_definer(Arg_&& arg, Args_... args);
-  std::string* mutable_definer();
-  PROTOBUF_NODISCARD std::string* release_definer();
-  void set_allocated_definer(std::string* ptr);
-
-  private:
-  const std::string& _internal_definer() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_definer(
-      const std::string& value);
-  std::string* _internal_mutable_definer();
-
-  public:
-  // string object_name = 7;
-  void clear_object_name() ;
-  const std::string& object_name() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_object_name(Arg_&& arg, Args_... args);
-  std::string* mutable_object_name();
-  PROTOBUF_NODISCARD std::string* release_object_name();
-  void set_allocated_object_name(std::string* ptr);
-
-  private:
-  const std::string& _internal_object_name() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_object_name(
-      const std::string& value);
-  std::string* _internal_mutable_object_name();
-
-  public:
-  // uint64 conn_id = 1;
-  void clear_conn_id() ;
-  ::uint64_t conn_id() const;
-  void set_conn_id(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_conn_id() const;
-  void _internal_set_conn_id(::uint64_t value);
-
-  public:
-  // uint32 kind = 6;
-  void clear_kind() ;
-  ::uint32_t kind() const;
-  void set_kind(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_kind() const;
-  void _internal_set_kind(::uint32_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.DdlCaptured)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 7, 0, 67, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr statement_;
-    ::google::protobuf::internal::ArenaStringPtr database_;
-    ::google::protobuf::internal::ArenaStringPtr sql_mode_;
-    ::google::protobuf::internal::ArenaStringPtr definer_;
-    ::google::protobuf::internal::ArenaStringPtr object_name_;
-    ::uint64_t conn_id_;
-    ::uint32_t kind_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class Event final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.Event) */ {
- public:
-  inline Event() : Event(nullptr) {}
-  ~Event() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR Event(::google::protobuf::internal::ConstantInitialized);
-
-  Event(const Event& from);
-  Event(Event&& from) noexcept
-    : Event() {
-    *this = ::std::move(from);
-  }
-
-  inline Event& operator=(const Event& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline Event& operator=(Event&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const Event& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const Event* internal_default_instance() {
-    return reinterpret_cast<const Event*>(
-               &_Event_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    70;
-
-  friend void swap(Event& a, Event& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(Event* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(Event* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  Event* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<Event>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const Event& from);
-  void MergeFrom(const Event& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(Event* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.Event";
-  }
-  protected:
-  explicit Event(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kAccountFieldNumber = 3,
-    kHostFieldNumber = 4,
-    kDigestFieldNumber = 5,
-    kQueryFieldNumber = 9,
-    kDatabaseFieldNumber = 10,
-    kConnIdFieldNumber = 2,
-    kKindFieldNumber = 1,
-    kErrorCodeFieldNumber = 8,
-    kDurationUsFieldNumber = 6,
-    kRowsFieldNumber = 7,
-    kRowsSentFieldNumber = 11,
-  };
-  // string account = 3;
-  void clear_account() ;
-  const std::string& account() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_account(Arg_&& arg, Args_... args);
-  std::string* mutable_account();
-  PROTOBUF_NODISCARD std::string* release_account();
-  void set_allocated_account(std::string* ptr);
-
-  private:
-  const std::string& _internal_account() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_account(
-      const std::string& value);
-  std::string* _internal_mutable_account();
-
-  public:
-  // string host = 4;
-  void clear_host() ;
-  const std::string& host() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_host(Arg_&& arg, Args_... args);
-  std::string* mutable_host();
-  PROTOBUF_NODISCARD std::string* release_host();
-  void set_allocated_host(std::string* ptr);
-
-  private:
-  const std::string& _internal_host() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_host(
-      const std::string& value);
-  std::string* _internal_mutable_host();
-
-  public:
-  // string digest = 5;
-  void clear_digest() ;
-  const std::string& digest() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_digest(Arg_&& arg, Args_... args);
-  std::string* mutable_digest();
-  PROTOBUF_NODISCARD std::string* release_digest();
-  void set_allocated_digest(std::string* ptr);
-
-  private:
-  const std::string& _internal_digest() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_digest(
-      const std::string& value);
-  std::string* _internal_mutable_digest();
-
-  public:
-  // string query = 9;
-  void clear_query() ;
-  const std::string& query() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_query(Arg_&& arg, Args_... args);
-  std::string* mutable_query();
-  PROTOBUF_NODISCARD std::string* release_query();
-  void set_allocated_query(std::string* ptr);
-
-  private:
-  const std::string& _internal_query() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_query(
-      const std::string& value);
-  std::string* _internal_mutable_query();
-
-  public:
-  // string database = 10;
-  void clear_database() ;
-  const std::string& database() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_database(Arg_&& arg, Args_... args);
-  std::string* mutable_database();
-  PROTOBUF_NODISCARD std::string* release_database();
-  void set_allocated_database(std::string* ptr);
-
-  private:
-  const std::string& _internal_database() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_database(
-      const std::string& value);
-  std::string* _internal_mutable_database();
-
-  public:
-  // uint64 conn_id = 2;
-  void clear_conn_id() ;
-  ::uint64_t conn_id() const;
-  void set_conn_id(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_conn_id() const;
-  void _internal_set_conn_id(::uint64_t value);
-
-  public:
-  // .vdb.EventKind kind = 1;
-  void clear_kind() ;
-  ::vdb::EventKind kind() const;
-  void set_kind(::vdb::EventKind value);
-
-  private:
-  ::vdb::EventKind _internal_kind() const;
-  void _internal_set_kind(::vdb::EventKind value);
-
-  public:
-  // uint32 error_code = 8;
-  void clear_error_code() ;
-  ::uint32_t error_code() const;
-  void set_error_code(::uint32_t value);
-
-  private:
-  ::uint32_t _internal_error_code() const;
-  void _internal_set_error_code(::uint32_t value);
-
-  public:
-  // uint64 duration_us = 6;
-  void clear_duration_us() ;
-  ::uint64_t duration_us() const;
-  void set_duration_us(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_duration_us() const;
-  void _internal_set_duration_us(::uint64_t value);
-
-  public:
-  // uint64 rows = 7;
-  void clear_rows() ;
-  ::uint64_t rows() const;
-  void set_rows(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_rows() const;
-  void _internal_set_rows(::uint64_t value);
-
-  public:
-  // uint64 rows_sent = 11;
-  void clear_rows_sent() ;
-  ::uint64_t rows_sent() const;
-  void set_rows_sent(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_rows_sent() const;
-  void _internal_set_rows_sent(::uint64_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.Event)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 11, 0, 56, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr account_;
-    ::google::protobuf::internal::ArenaStringPtr host_;
-    ::google::protobuf::internal::ArenaStringPtr digest_;
-    ::google::protobuf::internal::ArenaStringPtr query_;
-    ::google::protobuf::internal::ArenaStringPtr database_;
-    ::uint64_t conn_id_;
-    int kind_;
-    ::uint32_t error_code_;
-    ::uint64_t duration_us_;
-    ::uint64_t rows_;
-    ::uint64_t rows_sent_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class QueryReceived final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.QueryReceived) */ {
- public:
-  inline QueryReceived() : QueryReceived(nullptr) {}
-  ~QueryReceived() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR QueryReceived(::google::protobuf::internal::ConstantInitialized);
-
-  QueryReceived(const QueryReceived& from);
-  QueryReceived(QueryReceived&& from) noexcept
-    : QueryReceived() {
-    *this = ::std::move(from);
-  }
-
-  inline QueryReceived& operator=(const QueryReceived& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline QueryReceived& operator=(QueryReceived&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const QueryReceived& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const QueryReceived* internal_default_instance() {
-    return reinterpret_cast<const QueryReceived*>(
-               &_QueryReceived_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    71;
-
-  friend void swap(QueryReceived& a, QueryReceived& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(QueryReceived* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(QueryReceived* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  QueryReceived* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<QueryReceived>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const QueryReceived& from);
-  void MergeFrom(const QueryReceived& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(QueryReceived* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.QueryReceived";
-  }
-  protected:
-  explicit QueryReceived(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kStatementFieldNumber = 2,
-    kDatabaseFieldNumber = 3,
-    kConnIdFieldNumber = 1,
-  };
-  // string statement = 2;
-  void clear_statement() ;
-  const std::string& statement() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_statement(Arg_&& arg, Args_... args);
-  std::string* mutable_statement();
-  PROTOBUF_NODISCARD std::string* release_statement();
-  void set_allocated_statement(std::string* ptr);
-
-  private:
-  const std::string& _internal_statement() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_statement(
-      const std::string& value);
-  std::string* _internal_mutable_statement();
-
-  public:
-  // string database = 3;
-  void clear_database() ;
-  const std::string& database() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_database(Arg_&& arg, Args_... args);
-  std::string* mutable_database();
-  PROTOBUF_NODISCARD std::string* release_database();
-  void set_allocated_database(std::string* ptr);
-
-  private:
-  const std::string& _internal_database() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_database(
-      const std::string& value);
-  std::string* _internal_mutable_database();
-
-  public:
-  // uint64 conn_id = 1;
-  void clear_conn_id() ;
-  ::uint64_t conn_id() const;
-  void set_conn_id(::uint64_t value);
-
-  private:
-  ::uint64_t _internal_conn_id() const;
-  void _internal_set_conn_id(::uint64_t value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.QueryReceived)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3, 0, 43, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr statement_;
-    ::google::protobuf::internal::ArenaStringPtr database_;
-    ::uint64_t conn_id_;
-    mutable ::google::protobuf::internal::CachedSize _cached_size_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_vdb_2eproto;
-};// -------------------------------------------------------------------
-
-class QueryReceivedReply final :
-    public ::google::protobuf::MessageLite /* @@protoc_insertion_point(class_definition:vdb.QueryReceivedReply) */ {
- public:
-  inline QueryReceivedReply() : QueryReceivedReply(nullptr) {}
-  ~QueryReceivedReply() override;
-  template<typename = void>
-  explicit PROTOBUF_CONSTEXPR QueryReceivedReply(::google::protobuf::internal::ConstantInitialized);
-
-  QueryReceivedReply(const QueryReceivedReply& from);
-  QueryReceivedReply(QueryReceivedReply&& from) noexcept
-    : QueryReceivedReply() {
-    *this = ::std::move(from);
-  }
-
-  inline QueryReceivedReply& operator=(const QueryReceivedReply& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline QueryReceivedReply& operator=(QueryReceivedReply&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const std::string& unknown_fields() const {
-    return _internal_metadata_.unknown_fields<std::string>(::google::protobuf::internal::GetEmptyString);
-  }
-  inline std::string* mutable_unknown_fields() {
-    return _internal_metadata_.mutable_unknown_fields<std::string>();
-  }
-
-  static const QueryReceivedReply& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const QueryReceivedReply* internal_default_instance() {
-    return reinterpret_cast<const QueryReceivedReply*>(
-               &_QueryReceivedReply_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    72;
-
-  friend void swap(QueryReceivedReply& a, QueryReceivedReply& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(QueryReceivedReply* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(QueryReceivedReply* other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  QueryReceivedReply* New(::google::protobuf::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<QueryReceivedReply>(arena);
-  }
-  void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)  final;
-  void CopyFrom(const QueryReceivedReply& from);
-  void MergeFrom(const QueryReceivedReply& from);
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  ::size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::google::protobuf::internal::ParseContext* ctx) final;
-  ::uint8_t* _InternalSerialize(
-      ::uint8_t* target, ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* arena);
-  void SharedDtor();
-  void SetCachedSize(int size) const;
-  void InternalSwap(QueryReceivedReply* other);
-
-  private:
-  friend class ::google::protobuf::internal::AnyMetadata;
-  static ::absl::string_view FullMessageName() {
-    return "vdb.QueryReceivedReply";
-  }
-  protected:
-  explicit QueryReceivedReply(::google::protobuf::Arena* arena);
-  public:
-
-  std::string GetTypeName() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kStatementFieldNumber = 1,
-  };
-  // string statement = 1;
-  void clear_statement() ;
-  const std::string& statement() const;
-  template <typename Arg_ = const std::string&, typename... Args_>
-  void set_statement(Arg_&& arg, Args_... args);
-  std::string* mutable_statement();
-  PROTOBUF_NODISCARD std::string* release_statement();
-  void set_allocated_statement(std::string* ptr);
-
-  private:
-  const std::string& _internal_statement() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_statement(
-      const std::string& value);
-  std::string* _internal_mutable_statement();
-
-  public:
-  // @@protoc_insertion_point(class_scope:vdb.QueryReceivedReply)
- private:
-  class _Internal;
-
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 1, 0, 40, 2> _table_;
-  template <typename T> friend class ::google::protobuf::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::google::protobuf::internal::ArenaStringPtr statement_;
     mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -15170,226 +12505,6 @@ inline void Warning::set_allocated_text(std::string* value) {
 
 // -------------------------------------------------------------------
 
-// Hello
-
-// uint32 version = 1;
-inline void Hello::clear_version() {
-  _impl_.version_ = 0u;
-}
-inline ::uint32_t Hello::version() const {
-  // @@protoc_insertion_point(field_get:vdb.Hello.version)
-  return _internal_version();
-}
-inline void Hello::set_version(::uint32_t value) {
-  _internal_set_version(value);
-  // @@protoc_insertion_point(field_set:vdb.Hello.version)
-}
-inline ::uint32_t Hello::_internal_version() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.version_;
-}
-inline void Hello::_internal_set_version(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.version_ = value;
-}
-
-// .vdb.ConnKind kind = 2;
-inline void Hello::clear_kind() {
-  _impl_.kind_ = 0;
-}
-inline ::vdb::ConnKind Hello::kind() const {
-  // @@protoc_insertion_point(field_get:vdb.Hello.kind)
-  return _internal_kind();
-}
-inline void Hello::set_kind(::vdb::ConnKind value) {
-  _internal_set_kind(value);
-  // @@protoc_insertion_point(field_set:vdb.Hello.kind)
-}
-inline ::vdb::ConnKind Hello::_internal_kind() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return static_cast<::vdb::ConnKind>(_impl_.kind_);
-}
-inline void Hello::_internal_set_kind(::vdb::ConnKind value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.kind_ = value;
-}
-
-// string build = 3;
-inline void Hello::clear_build() {
-  _impl_.build_.ClearToEmpty();
-}
-inline const std::string& Hello::build() const {
-  // @@protoc_insertion_point(field_get:vdb.Hello.build)
-  return _internal_build();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Hello::set_build(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.build_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Hello.build)
-}
-inline std::string* Hello::mutable_build() {
-  std::string* _s = _internal_mutable_build();
-  // @@protoc_insertion_point(field_mutable:vdb.Hello.build)
-  return _s;
-}
-inline const std::string& Hello::_internal_build() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.build_.Get();
-}
-inline void Hello::_internal_set_build(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.build_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Hello::_internal_mutable_build() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.build_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Hello::release_build() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Hello.build)
-  return _impl_.build_.Release();
-}
-inline void Hello::set_allocated_build(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.build_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.build_.IsDefault()) {
-          _impl_.build_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Hello.build)
-}
-
-// uint64 conn_id = 4;
-inline void Hello::clear_conn_id() {
-  _impl_.conn_id_ = ::uint64_t{0u};
-}
-inline ::uint64_t Hello::conn_id() const {
-  // @@protoc_insertion_point(field_get:vdb.Hello.conn_id)
-  return _internal_conn_id();
-}
-inline void Hello::set_conn_id(::uint64_t value) {
-  _internal_set_conn_id(value);
-  // @@protoc_insertion_point(field_set:vdb.Hello.conn_id)
-}
-inline ::uint64_t Hello::_internal_conn_id() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.conn_id_;
-}
-inline void Hello::_internal_set_conn_id(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.conn_id_ = value;
-}
-
-// -------------------------------------------------------------------
-
-// HelloReply
-
-// uint32 version = 1;
-inline void HelloReply::clear_version() {
-  _impl_.version_ = 0u;
-}
-inline ::uint32_t HelloReply::version() const {
-  // @@protoc_insertion_point(field_get:vdb.HelloReply.version)
-  return _internal_version();
-}
-inline void HelloReply::set_version(::uint32_t value) {
-  _internal_set_version(value);
-  // @@protoc_insertion_point(field_set:vdb.HelloReply.version)
-}
-inline ::uint32_t HelloReply::_internal_version() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.version_;
-}
-inline void HelloReply::_internal_set_version(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.version_ = value;
-}
-
-// string build = 2;
-inline void HelloReply::clear_build() {
-  _impl_.build_.ClearToEmpty();
-}
-inline const std::string& HelloReply::build() const {
-  // @@protoc_insertion_point(field_get:vdb.HelloReply.build)
-  return _internal_build();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void HelloReply::set_build(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.build_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.HelloReply.build)
-}
-inline std::string* HelloReply::mutable_build() {
-  std::string* _s = _internal_mutable_build();
-  // @@protoc_insertion_point(field_mutable:vdb.HelloReply.build)
-  return _s;
-}
-inline const std::string& HelloReply::_internal_build() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.build_.Get();
-}
-inline void HelloReply::_internal_set_build(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.build_.Set(value, GetArenaForAllocation());
-}
-inline std::string* HelloReply::_internal_mutable_build() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.build_.Mutable( GetArenaForAllocation());
-}
-inline std::string* HelloReply::release_build() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.HelloReply.build)
-  return _impl_.build_.Release();
-}
-inline void HelloReply::set_allocated_build(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.build_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.build_.IsDefault()) {
-          _impl_.build_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.HelloReply.build)
-}
-
-// bool query_intercept = 3;
-inline void HelloReply::clear_query_intercept() {
-  _impl_.query_intercept_ = false;
-}
-inline bool HelloReply::query_intercept() const {
-  // @@protoc_insertion_point(field_get:vdb.HelloReply.query_intercept)
-  return _internal_query_intercept();
-}
-inline void HelloReply::set_query_intercept(bool value) {
-  _internal_set_query_intercept(value);
-  // @@protoc_insertion_point(field_set:vdb.HelloReply.query_intercept)
-}
-inline bool HelloReply::_internal_query_intercept() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.query_intercept_;
-}
-inline void HelloReply::_internal_set_query_intercept(bool value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.query_intercept_ = value;
-}
-
-// -------------------------------------------------------------------
-
 // Error
 
 // uint32 code = 1;
@@ -16133,6 +13248,57 @@ inline void IndexFlags::_internal_set_equality_proven(bool value) {
   _impl_.equality_proven_ = value;
 }
 
+// bytes engine = 5;
+inline void IndexFlags::clear_engine() {
+  _impl_.engine_.ClearToEmpty();
+}
+inline const std::string& IndexFlags::engine() const {
+  // @@protoc_insertion_point(field_get:vdb.IndexFlags.engine)
+  return _internal_engine();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void IndexFlags::set_engine(Arg_&& arg,
+                                                     Args_... args) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.engine_.SetBytes(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:vdb.IndexFlags.engine)
+}
+inline std::string* IndexFlags::mutable_engine() {
+  std::string* _s = _internal_mutable_engine();
+  // @@protoc_insertion_point(field_mutable:vdb.IndexFlags.engine)
+  return _s;
+}
+inline const std::string& IndexFlags::_internal_engine() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.engine_.Get();
+}
+inline void IndexFlags::_internal_set_engine(const std::string& value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.engine_.Set(value, GetArenaForAllocation());
+}
+inline std::string* IndexFlags::_internal_mutable_engine() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  return _impl_.engine_.Mutable( GetArenaForAllocation());
+}
+inline std::string* IndexFlags::release_engine() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  // @@protoc_insertion_point(field_release:vdb.IndexFlags.engine)
+  return _impl_.engine_.Release();
+}
+inline void IndexFlags::set_allocated_engine(std::string* value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  _impl_.engine_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.engine_.IsDefault()) {
+          _impl_.engine_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:vdb.IndexFlags.engine)
+}
+
 // -------------------------------------------------------------------
 
 // TableOpenReply
@@ -16398,6 +13564,57 @@ inline void TableOpenReply::_internal_set_batch_rows(::uint32_t value) {
   PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
   ;
   _impl_.batch_rows_ = value;
+}
+
+// bytes engine = 11;
+inline void TableOpenReply::clear_engine() {
+  _impl_.engine_.ClearToEmpty();
+}
+inline const std::string& TableOpenReply::engine() const {
+  // @@protoc_insertion_point(field_get:vdb.TableOpenReply.engine)
+  return _internal_engine();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void TableOpenReply::set_engine(Arg_&& arg,
+                                                     Args_... args) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.engine_.SetBytes(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:vdb.TableOpenReply.engine)
+}
+inline std::string* TableOpenReply::mutable_engine() {
+  std::string* _s = _internal_mutable_engine();
+  // @@protoc_insertion_point(field_mutable:vdb.TableOpenReply.engine)
+  return _s;
+}
+inline const std::string& TableOpenReply::_internal_engine() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.engine_.Get();
+}
+inline void TableOpenReply::_internal_set_engine(const std::string& value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.engine_.Set(value, GetArenaForAllocation());
+}
+inline std::string* TableOpenReply::_internal_mutable_engine() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  return _impl_.engine_.Mutable( GetArenaForAllocation());
+}
+inline std::string* TableOpenReply::release_engine() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  // @@protoc_insertion_point(field_release:vdb.TableOpenReply.engine)
+  return _impl_.engine_.Release();
+}
+inline void TableOpenReply::set_allocated_engine(std::string* value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  _impl_.engine_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.engine_.IsDefault()) {
+          _impl_.engine_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:vdb.TableOpenReply.engine)
 }
 
 // -------------------------------------------------------------------
@@ -21848,6 +19065,57 @@ inline void IndexDef::_internal_set_fulltext_or_spatial(bool value) {
   _impl_.fulltext_or_spatial_ = value;
 }
 
+// bytes engine = 8;
+inline void IndexDef::clear_engine() {
+  _impl_.engine_.ClearToEmpty();
+}
+inline const std::string& IndexDef::engine() const {
+  // @@protoc_insertion_point(field_get:vdb.IndexDef.engine)
+  return _internal_engine();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void IndexDef::set_engine(Arg_&& arg,
+                                                     Args_... args) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.engine_.SetBytes(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:vdb.IndexDef.engine)
+}
+inline std::string* IndexDef::mutable_engine() {
+  std::string* _s = _internal_mutable_engine();
+  // @@protoc_insertion_point(field_mutable:vdb.IndexDef.engine)
+  return _s;
+}
+inline const std::string& IndexDef::_internal_engine() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.engine_.Get();
+}
+inline void IndexDef::_internal_set_engine(const std::string& value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.engine_.Set(value, GetArenaForAllocation());
+}
+inline std::string* IndexDef::_internal_mutable_engine() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  return _impl_.engine_.Mutable( GetArenaForAllocation());
+}
+inline std::string* IndexDef::release_engine() {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  // @@protoc_insertion_point(field_release:vdb.IndexDef.engine)
+  return _impl_.engine_.Release();
+}
+inline void IndexDef::set_allocated_engine(std::string* value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  _impl_.engine_.SetAllocated(value, GetArenaForAllocation());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.engine_.IsDefault()) {
+          _impl_.engine_.Set("", GetArenaForAllocation());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:vdb.IndexDef.engine)
+}
+
 // -------------------------------------------------------------------
 
 // ForeignKeyDef
@@ -22772,6 +20040,28 @@ inline void Catalog::set_allocated_new_name(std::string* value) {
   // @@protoc_insertion_point(field_set_allocated:vdb.Catalog.new_name)
 }
 
+// bool whole_database = 6;
+inline void Catalog::clear_whole_database() {
+  _impl_.whole_database_ = false;
+}
+inline bool Catalog::whole_database() const {
+  // @@protoc_insertion_point(field_get:vdb.Catalog.whole_database)
+  return _internal_whole_database();
+}
+inline void Catalog::set_whole_database(bool value) {
+  _internal_set_whole_database(value);
+  // @@protoc_insertion_point(field_set:vdb.Catalog.whole_database)
+}
+inline bool Catalog::_internal_whole_database() const {
+  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
+  return _impl_.whole_database_;
+}
+inline void Catalog::_internal_set_whole_database(bool value) {
+  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
+  ;
+  _impl_.whole_database_ = value;
+}
+
 // -------------------------------------------------------------------
 
 // CatalogReply
@@ -23422,1866 +20712,6 @@ inline void Kill::_internal_set_conn_id(::uint64_t value) {
   _impl_.conn_id_ = value;
 }
 
-// -------------------------------------------------------------------
-
-// AuthBegin
-
-// string user = 1;
-inline void AuthBegin::clear_user() {
-  _impl_.user_.ClearToEmpty();
-}
-inline const std::string& AuthBegin::user() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBegin.user)
-  return _internal_user();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthBegin::set_user(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.user_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthBegin.user)
-}
-inline std::string* AuthBegin::mutable_user() {
-  std::string* _s = _internal_mutable_user();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthBegin.user)
-  return _s;
-}
-inline const std::string& AuthBegin::_internal_user() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.user_.Get();
-}
-inline void AuthBegin::_internal_set_user(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.user_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthBegin::_internal_mutable_user() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.user_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthBegin::release_user() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthBegin.user)
-  return _impl_.user_.Release();
-}
-inline void AuthBegin::set_allocated_user(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.user_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.user_.IsDefault()) {
-          _impl_.user_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthBegin.user)
-}
-
-// string host = 2;
-inline void AuthBegin::clear_host() {
-  _impl_.host_.ClearToEmpty();
-}
-inline const std::string& AuthBegin::host() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBegin.host)
-  return _internal_host();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthBegin::set_host(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.host_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthBegin.host)
-}
-inline std::string* AuthBegin::mutable_host() {
-  std::string* _s = _internal_mutable_host();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthBegin.host)
-  return _s;
-}
-inline const std::string& AuthBegin::_internal_host() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.host_.Get();
-}
-inline void AuthBegin::_internal_set_host(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.host_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthBegin::_internal_mutable_host() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.host_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthBegin::release_host() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthBegin.host)
-  return _impl_.host_.Release();
-}
-inline void AuthBegin::set_allocated_host(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.host_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.host_.IsDefault()) {
-          _impl_.host_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthBegin.host)
-}
-
-// string method = 3;
-inline void AuthBegin::clear_method() {
-  _impl_.method_.ClearToEmpty();
-}
-inline const std::string& AuthBegin::method() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBegin.method)
-  return _internal_method();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthBegin::set_method(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.method_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthBegin.method)
-}
-inline std::string* AuthBegin::mutable_method() {
-  std::string* _s = _internal_mutable_method();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthBegin.method)
-  return _s;
-}
-inline const std::string& AuthBegin::_internal_method() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.method_.Get();
-}
-inline void AuthBegin::_internal_set_method(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.method_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthBegin::_internal_mutable_method() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.method_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthBegin::release_method() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthBegin.method)
-  return _impl_.method_.Release();
-}
-inline void AuthBegin::set_allocated_method(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.method_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.method_.IsDefault()) {
-          _impl_.method_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthBegin.method)
-}
-
-// bool secure = 4;
-inline void AuthBegin::clear_secure() {
-  _impl_.secure_ = false;
-}
-inline bool AuthBegin::secure() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBegin.secure)
-  return _internal_secure();
-}
-inline void AuthBegin::set_secure(bool value) {
-  _internal_set_secure(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthBegin.secure)
-}
-inline bool AuthBegin::_internal_secure() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.secure_;
-}
-inline void AuthBegin::_internal_set_secure(bool value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.secure_ = value;
-}
-
-// bool tls = 5;
-inline void AuthBegin::clear_tls() {
-  _impl_.tls_ = false;
-}
-inline bool AuthBegin::tls() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBegin.tls)
-  return _internal_tls();
-}
-inline void AuthBegin::set_tls(bool value) {
-  _internal_set_tls(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthBegin.tls)
-}
-inline bool AuthBegin::_internal_tls() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.tls_;
-}
-inline void AuthBegin::_internal_set_tls(bool value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.tls_ = value;
-}
-
-// -------------------------------------------------------------------
-
-// AuthBeginReply
-
-// bytes scramble = 1;
-inline void AuthBeginReply::clear_scramble() {
-  _impl_.scramble_.ClearToEmpty();
-}
-inline const std::string& AuthBeginReply::scramble() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBeginReply.scramble)
-  return _internal_scramble();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthBeginReply::set_scramble(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.scramble_.SetBytes(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthBeginReply.scramble)
-}
-inline std::string* AuthBeginReply::mutable_scramble() {
-  std::string* _s = _internal_mutable_scramble();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthBeginReply.scramble)
-  return _s;
-}
-inline const std::string& AuthBeginReply::_internal_scramble() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.scramble_.Get();
-}
-inline void AuthBeginReply::_internal_set_scramble(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.scramble_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthBeginReply::_internal_mutable_scramble() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.scramble_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthBeginReply::release_scramble() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthBeginReply.scramble)
-  return _impl_.scramble_.Release();
-}
-inline void AuthBeginReply::set_allocated_scramble(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.scramble_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.scramble_.IsDefault()) {
-          _impl_.scramble_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthBeginReply.scramble)
-}
-
-// string method = 2;
-inline void AuthBeginReply::clear_method() {
-  _impl_.method_.ClearToEmpty();
-}
-inline const std::string& AuthBeginReply::method() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBeginReply.method)
-  return _internal_method();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthBeginReply::set_method(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.method_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthBeginReply.method)
-}
-inline std::string* AuthBeginReply::mutable_method() {
-  std::string* _s = _internal_mutable_method();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthBeginReply.method)
-  return _s;
-}
-inline const std::string& AuthBeginReply::_internal_method() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.method_.Get();
-}
-inline void AuthBeginReply::_internal_set_method(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.method_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthBeginReply::_internal_mutable_method() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.method_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthBeginReply::release_method() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthBeginReply.method)
-  return _impl_.method_.Release();
-}
-inline void AuthBeginReply::set_allocated_method(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.method_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.method_.IsDefault()) {
-          _impl_.method_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthBeginReply.method)
-}
-
-// bool refused = 3;
-inline void AuthBeginReply::clear_refused() {
-  _impl_.refused_ = false;
-}
-inline bool AuthBeginReply::refused() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBeginReply.refused)
-  return _internal_refused();
-}
-inline void AuthBeginReply::set_refused(bool value) {
-  _internal_set_refused(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthBeginReply.refused)
-}
-inline bool AuthBeginReply::_internal_refused() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.refused_;
-}
-inline void AuthBeginReply::_internal_set_refused(bool value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.refused_ = value;
-}
-
-// uint32 code = 4;
-inline void AuthBeginReply::clear_code() {
-  _impl_.code_ = 0u;
-}
-inline ::uint32_t AuthBeginReply::code() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBeginReply.code)
-  return _internal_code();
-}
-inline void AuthBeginReply::set_code(::uint32_t value) {
-  _internal_set_code(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthBeginReply.code)
-}
-inline ::uint32_t AuthBeginReply::_internal_code() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.code_;
-}
-inline void AuthBeginReply::_internal_set_code(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.code_ = value;
-}
-
-// string message = 5;
-inline void AuthBeginReply::clear_message() {
-  _impl_.message_.ClearToEmpty();
-}
-inline const std::string& AuthBeginReply::message() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthBeginReply.message)
-  return _internal_message();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthBeginReply::set_message(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.message_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthBeginReply.message)
-}
-inline std::string* AuthBeginReply::mutable_message() {
-  std::string* _s = _internal_mutable_message();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthBeginReply.message)
-  return _s;
-}
-inline const std::string& AuthBeginReply::_internal_message() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.message_.Get();
-}
-inline void AuthBeginReply::_internal_set_message(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.message_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthBeginReply::_internal_mutable_message() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.message_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthBeginReply::release_message() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthBeginReply.message)
-  return _impl_.message_.Release();
-}
-inline void AuthBeginReply::set_allocated_message(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.message_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.message_.IsDefault()) {
-          _impl_.message_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthBeginReply.message)
-}
-
-// -------------------------------------------------------------------
-
-// AuthAnswer
-
-// bytes answer = 1;
-inline void AuthAnswer::clear_answer() {
-  _impl_.answer_.ClearToEmpty();
-}
-inline const std::string& AuthAnswer::answer() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthAnswer.answer)
-  return _internal_answer();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthAnswer::set_answer(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.answer_.SetBytes(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthAnswer.answer)
-}
-inline std::string* AuthAnswer::mutable_answer() {
-  std::string* _s = _internal_mutable_answer();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthAnswer.answer)
-  return _s;
-}
-inline const std::string& AuthAnswer::_internal_answer() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.answer_.Get();
-}
-inline void AuthAnswer::_internal_set_answer(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.answer_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthAnswer::_internal_mutable_answer() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.answer_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthAnswer::release_answer() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthAnswer.answer)
-  return _impl_.answer_.Release();
-}
-inline void AuthAnswer::set_allocated_answer(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.answer_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.answer_.IsDefault()) {
-          _impl_.answer_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthAnswer.answer)
-}
-
-// -------------------------------------------------------------------
-
-// AuthReply
-
-// .vdb.AuthResult result = 1;
-inline void AuthReply::clear_result() {
-  _impl_.result_ = 0;
-}
-inline ::vdb::AuthResult AuthReply::result() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.result)
-  return _internal_result();
-}
-inline void AuthReply::set_result(::vdb::AuthResult value) {
-  _internal_set_result(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.result)
-}
-inline ::vdb::AuthResult AuthReply::_internal_result() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return static_cast<::vdb::AuthResult>(_impl_.result_);
-}
-inline void AuthReply::_internal_set_result(::vdb::AuthResult value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.result_ = value;
-}
-
-// string account = 2;
-inline void AuthReply::clear_account() {
-  _impl_.account_.ClearToEmpty();
-}
-inline const std::string& AuthReply::account() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.account)
-  return _internal_account();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthReply::set_account(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.account_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.account)
-}
-inline std::string* AuthReply::mutable_account() {
-  std::string* _s = _internal_mutable_account();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthReply.account)
-  return _s;
-}
-inline const std::string& AuthReply::_internal_account() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.account_.Get();
-}
-inline void AuthReply::_internal_set_account(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.account_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthReply::_internal_mutable_account() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.account_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthReply::release_account() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthReply.account)
-  return _impl_.account_.Release();
-}
-inline void AuthReply::set_allocated_account(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.account_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.account_.IsDefault()) {
-          _impl_.account_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthReply.account)
-}
-
-// bool require_ssl = 3;
-inline void AuthReply::clear_require_ssl() {
-  _impl_.require_ssl_ = false;
-}
-inline bool AuthReply::require_ssl() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.require_ssl)
-  return _internal_require_ssl();
-}
-inline void AuthReply::set_require_ssl(bool value) {
-  _internal_set_require_ssl(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.require_ssl)
-}
-inline bool AuthReply::_internal_require_ssl() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.require_ssl_;
-}
-inline void AuthReply::_internal_set_require_ssl(bool value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.require_ssl_ = value;
-}
-
-// uint32 code = 4;
-inline void AuthReply::clear_code() {
-  _impl_.code_ = 0u;
-}
-inline ::uint32_t AuthReply::code() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.code)
-  return _internal_code();
-}
-inline void AuthReply::set_code(::uint32_t value) {
-  _internal_set_code(value);
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.code)
-}
-inline ::uint32_t AuthReply::_internal_code() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.code_;
-}
-inline void AuthReply::_internal_set_code(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.code_ = value;
-}
-
-// string message = 5;
-inline void AuthReply::clear_message() {
-  _impl_.message_.ClearToEmpty();
-}
-inline const std::string& AuthReply::message() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.message)
-  return _internal_message();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthReply::set_message(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.message_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.message)
-}
-inline std::string* AuthReply::mutable_message() {
-  std::string* _s = _internal_mutable_message();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthReply.message)
-  return _s;
-}
-inline const std::string& AuthReply::_internal_message() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.message_.Get();
-}
-inline void AuthReply::_internal_set_message(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.message_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthReply::_internal_mutable_message() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.message_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthReply::release_message() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthReply.message)
-  return _impl_.message_.Release();
-}
-inline void AuthReply::set_allocated_message(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.message_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.message_.IsDefault()) {
-          _impl_.message_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthReply.message)
-}
-
-// string user = 6;
-inline void AuthReply::clear_user() {
-  _impl_.user_.ClearToEmpty();
-}
-inline const std::string& AuthReply::user() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.user)
-  return _internal_user();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthReply::set_user(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.user_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.user)
-}
-inline std::string* AuthReply::mutable_user() {
-  std::string* _s = _internal_mutable_user();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthReply.user)
-  return _s;
-}
-inline const std::string& AuthReply::_internal_user() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.user_.Get();
-}
-inline void AuthReply::_internal_set_user(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.user_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthReply::_internal_mutable_user() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.user_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthReply::release_user() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthReply.user)
-  return _impl_.user_.Release();
-}
-inline void AuthReply::set_allocated_user(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.user_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.user_.IsDefault()) {
-          _impl_.user_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthReply.user)
-}
-
-// string host = 7;
-inline void AuthReply::clear_host() {
-  _impl_.host_.ClearToEmpty();
-}
-inline const std::string& AuthReply::host() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthReply.host)
-  return _internal_host();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthReply::set_host(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.host_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthReply.host)
-}
-inline std::string* AuthReply::mutable_host() {
-  std::string* _s = _internal_mutable_host();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthReply.host)
-  return _s;
-}
-inline const std::string& AuthReply::_internal_host() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.host_.Get();
-}
-inline void AuthReply::_internal_set_host(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.host_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthReply::_internal_mutable_host() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.host_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthReply::release_host() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthReply.host)
-  return _impl_.host_.Release();
-}
-inline void AuthReply::set_allocated_host(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.host_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.host_.IsDefault()) {
-          _impl_.host_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthReply.host)
-}
-
-// -------------------------------------------------------------------
-
-// AuthPass
-
-// bytes password = 1;
-inline void AuthPass::clear_password() {
-  _impl_.password_.ClearToEmpty();
-}
-inline const std::string& AuthPass::password() const {
-  // @@protoc_insertion_point(field_get:vdb.AuthPass.password)
-  return _internal_password();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void AuthPass::set_password(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.password_.SetBytes(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.AuthPass.password)
-}
-inline std::string* AuthPass::mutable_password() {
-  std::string* _s = _internal_mutable_password();
-  // @@protoc_insertion_point(field_mutable:vdb.AuthPass.password)
-  return _s;
-}
-inline const std::string& AuthPass::_internal_password() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.password_.Get();
-}
-inline void AuthPass::_internal_set_password(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.password_.Set(value, GetArenaForAllocation());
-}
-inline std::string* AuthPass::_internal_mutable_password() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.password_.Mutable( GetArenaForAllocation());
-}
-inline std::string* AuthPass::release_password() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.AuthPass.password)
-  return _impl_.password_.Release();
-}
-inline void AuthPass::set_allocated_password(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.password_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.password_.IsDefault()) {
-          _impl_.password_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.AuthPass.password)
-}
-
-// -------------------------------------------------------------------
-
-// Rewrite
-
-// uint64 conn_id = 1;
-inline void Rewrite::clear_conn_id() {
-  _impl_.conn_id_ = ::uint64_t{0u};
-}
-inline ::uint64_t Rewrite::conn_id() const {
-  // @@protoc_insertion_point(field_get:vdb.Rewrite.conn_id)
-  return _internal_conn_id();
-}
-inline void Rewrite::set_conn_id(::uint64_t value) {
-  _internal_set_conn_id(value);
-  // @@protoc_insertion_point(field_set:vdb.Rewrite.conn_id)
-}
-inline ::uint64_t Rewrite::_internal_conn_id() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.conn_id_;
-}
-inline void Rewrite::_internal_set_conn_id(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.conn_id_ = value;
-}
-
-// string statement = 2;
-inline void Rewrite::clear_statement() {
-  _impl_.statement_.ClearToEmpty();
-}
-inline const std::string& Rewrite::statement() const {
-  // @@protoc_insertion_point(field_get:vdb.Rewrite.statement)
-  return _internal_statement();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Rewrite::set_statement(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Rewrite.statement)
-}
-inline std::string* Rewrite::mutable_statement() {
-  std::string* _s = _internal_mutable_statement();
-  // @@protoc_insertion_point(field_mutable:vdb.Rewrite.statement)
-  return _s;
-}
-inline const std::string& Rewrite::_internal_statement() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.statement_.Get();
-}
-inline void Rewrite::_internal_set_statement(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Rewrite::_internal_mutable_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.statement_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Rewrite::release_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Rewrite.statement)
-  return _impl_.statement_.Release();
-}
-inline void Rewrite::set_allocated_statement(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.statement_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.statement_.IsDefault()) {
-          _impl_.statement_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Rewrite.statement)
-}
-
-// -------------------------------------------------------------------
-
-// ByteRange
-
-// uint32 start = 1;
-inline void ByteRange::clear_start() {
-  _impl_.start_ = 0u;
-}
-inline ::uint32_t ByteRange::start() const {
-  // @@protoc_insertion_point(field_get:vdb.ByteRange.start)
-  return _internal_start();
-}
-inline void ByteRange::set_start(::uint32_t value) {
-  _internal_set_start(value);
-  // @@protoc_insertion_point(field_set:vdb.ByteRange.start)
-}
-inline ::uint32_t ByteRange::_internal_start() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.start_;
-}
-inline void ByteRange::_internal_set_start(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.start_ = value;
-}
-
-// uint32 end = 2;
-inline void ByteRange::clear_end() {
-  _impl_.end_ = 0u;
-}
-inline ::uint32_t ByteRange::end() const {
-  // @@protoc_insertion_point(field_get:vdb.ByteRange.end)
-  return _internal_end();
-}
-inline void ByteRange::set_end(::uint32_t value) {
-  _internal_set_end(value);
-  // @@protoc_insertion_point(field_set:vdb.ByteRange.end)
-}
-inline ::uint32_t ByteRange::_internal_end() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.end_;
-}
-inline void ByteRange::_internal_set_end(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.end_ = value;
-}
-
-// -------------------------------------------------------------------
-
-// RewriteReply
-
-// bool unchanged = 1;
-inline void RewriteReply::clear_unchanged() {
-  _impl_.unchanged_ = false;
-}
-inline bool RewriteReply::unchanged() const {
-  // @@protoc_insertion_point(field_get:vdb.RewriteReply.unchanged)
-  return _internal_unchanged();
-}
-inline void RewriteReply::set_unchanged(bool value) {
-  _internal_set_unchanged(value);
-  // @@protoc_insertion_point(field_set:vdb.RewriteReply.unchanged)
-}
-inline bool RewriteReply::_internal_unchanged() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.unchanged_;
-}
-inline void RewriteReply::_internal_set_unchanged(bool value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.unchanged_ = value;
-}
-
-// repeated .vdb.ByteRange remove = 2;
-inline int RewriteReply::_internal_remove_size() const {
-  return _internal_remove().size();
-}
-inline int RewriteReply::remove_size() const {
-  return _internal_remove_size();
-}
-inline void RewriteReply::clear_remove() {
-  _internal_mutable_remove()->Clear();
-}
-inline ::vdb::ByteRange* RewriteReply::mutable_remove(int index) {
-  // @@protoc_insertion_point(field_mutable:vdb.RewriteReply.remove)
-  return _internal_mutable_remove()->Mutable(index);
-}
-inline ::google::protobuf::RepeatedPtrField< ::vdb::ByteRange >*
-RewriteReply::mutable_remove() {
-  // @@protoc_insertion_point(field_mutable_list:vdb.RewriteReply.remove)
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  return _internal_mutable_remove();
-}
-inline const ::vdb::ByteRange& RewriteReply::remove(int index) const {
-  // @@protoc_insertion_point(field_get:vdb.RewriteReply.remove)
-    return _internal_remove().Get(index);
-}
-inline ::vdb::ByteRange* RewriteReply::add_remove() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ::vdb::ByteRange* _add = _internal_mutable_remove()->Add();
-  // @@protoc_insertion_point(field_add:vdb.RewriteReply.remove)
-  return _add;
-}
-inline const ::google::protobuf::RepeatedPtrField< ::vdb::ByteRange >&
-RewriteReply::remove() const {
-  // @@protoc_insertion_point(field_list:vdb.RewriteReply.remove)
-  return _internal_remove();
-}
-inline const ::google::protobuf::RepeatedPtrField<::vdb::ByteRange>&
-RewriteReply::_internal_remove() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.remove_;
-}
-inline ::google::protobuf::RepeatedPtrField<::vdb::ByteRange>*
-RewriteReply::_internal_mutable_remove() {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return &_impl_.remove_;
-}
-
-// -------------------------------------------------------------------
-
-// DdlCaptured
-
-// uint64 conn_id = 1;
-inline void DdlCaptured::clear_conn_id() {
-  _impl_.conn_id_ = ::uint64_t{0u};
-}
-inline ::uint64_t DdlCaptured::conn_id() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.conn_id)
-  return _internal_conn_id();
-}
-inline void DdlCaptured::set_conn_id(::uint64_t value) {
-  _internal_set_conn_id(value);
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.conn_id)
-}
-inline ::uint64_t DdlCaptured::_internal_conn_id() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.conn_id_;
-}
-inline void DdlCaptured::_internal_set_conn_id(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.conn_id_ = value;
-}
-
-// string statement = 2;
-inline void DdlCaptured::clear_statement() {
-  _impl_.statement_.ClearToEmpty();
-}
-inline const std::string& DdlCaptured::statement() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.statement)
-  return _internal_statement();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void DdlCaptured::set_statement(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.statement)
-}
-inline std::string* DdlCaptured::mutable_statement() {
-  std::string* _s = _internal_mutable_statement();
-  // @@protoc_insertion_point(field_mutable:vdb.DdlCaptured.statement)
-  return _s;
-}
-inline const std::string& DdlCaptured::_internal_statement() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.statement_.Get();
-}
-inline void DdlCaptured::_internal_set_statement(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(value, GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::_internal_mutable_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.statement_.Mutable( GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::release_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.DdlCaptured.statement)
-  return _impl_.statement_.Release();
-}
-inline void DdlCaptured::set_allocated_statement(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.statement_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.statement_.IsDefault()) {
-          _impl_.statement_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.DdlCaptured.statement)
-}
-
-// string database = 3;
-inline void DdlCaptured::clear_database() {
-  _impl_.database_.ClearToEmpty();
-}
-inline const std::string& DdlCaptured::database() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.database)
-  return _internal_database();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void DdlCaptured::set_database(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.database_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.database)
-}
-inline std::string* DdlCaptured::mutable_database() {
-  std::string* _s = _internal_mutable_database();
-  // @@protoc_insertion_point(field_mutable:vdb.DdlCaptured.database)
-  return _s;
-}
-inline const std::string& DdlCaptured::_internal_database() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.database_.Get();
-}
-inline void DdlCaptured::_internal_set_database(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.database_.Set(value, GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::_internal_mutable_database() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.database_.Mutable( GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::release_database() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.DdlCaptured.database)
-  return _impl_.database_.Release();
-}
-inline void DdlCaptured::set_allocated_database(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.database_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.database_.IsDefault()) {
-          _impl_.database_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.DdlCaptured.database)
-}
-
-// string sql_mode = 4;
-inline void DdlCaptured::clear_sql_mode() {
-  _impl_.sql_mode_.ClearToEmpty();
-}
-inline const std::string& DdlCaptured::sql_mode() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.sql_mode)
-  return _internal_sql_mode();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void DdlCaptured::set_sql_mode(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.sql_mode_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.sql_mode)
-}
-inline std::string* DdlCaptured::mutable_sql_mode() {
-  std::string* _s = _internal_mutable_sql_mode();
-  // @@protoc_insertion_point(field_mutable:vdb.DdlCaptured.sql_mode)
-  return _s;
-}
-inline const std::string& DdlCaptured::_internal_sql_mode() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.sql_mode_.Get();
-}
-inline void DdlCaptured::_internal_set_sql_mode(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.sql_mode_.Set(value, GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::_internal_mutable_sql_mode() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.sql_mode_.Mutable( GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::release_sql_mode() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.DdlCaptured.sql_mode)
-  return _impl_.sql_mode_.Release();
-}
-inline void DdlCaptured::set_allocated_sql_mode(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.sql_mode_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.sql_mode_.IsDefault()) {
-          _impl_.sql_mode_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.DdlCaptured.sql_mode)
-}
-
-// string definer = 5;
-inline void DdlCaptured::clear_definer() {
-  _impl_.definer_.ClearToEmpty();
-}
-inline const std::string& DdlCaptured::definer() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.definer)
-  return _internal_definer();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void DdlCaptured::set_definer(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.definer_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.definer)
-}
-inline std::string* DdlCaptured::mutable_definer() {
-  std::string* _s = _internal_mutable_definer();
-  // @@protoc_insertion_point(field_mutable:vdb.DdlCaptured.definer)
-  return _s;
-}
-inline const std::string& DdlCaptured::_internal_definer() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.definer_.Get();
-}
-inline void DdlCaptured::_internal_set_definer(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.definer_.Set(value, GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::_internal_mutable_definer() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.definer_.Mutable( GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::release_definer() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.DdlCaptured.definer)
-  return _impl_.definer_.Release();
-}
-inline void DdlCaptured::set_allocated_definer(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.definer_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.definer_.IsDefault()) {
-          _impl_.definer_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.DdlCaptured.definer)
-}
-
-// uint32 kind = 6;
-inline void DdlCaptured::clear_kind() {
-  _impl_.kind_ = 0u;
-}
-inline ::uint32_t DdlCaptured::kind() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.kind)
-  return _internal_kind();
-}
-inline void DdlCaptured::set_kind(::uint32_t value) {
-  _internal_set_kind(value);
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.kind)
-}
-inline ::uint32_t DdlCaptured::_internal_kind() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.kind_;
-}
-inline void DdlCaptured::_internal_set_kind(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.kind_ = value;
-}
-
-// string object_name = 7;
-inline void DdlCaptured::clear_object_name() {
-  _impl_.object_name_.ClearToEmpty();
-}
-inline const std::string& DdlCaptured::object_name() const {
-  // @@protoc_insertion_point(field_get:vdb.DdlCaptured.object_name)
-  return _internal_object_name();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void DdlCaptured::set_object_name(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.object_name_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.DdlCaptured.object_name)
-}
-inline std::string* DdlCaptured::mutable_object_name() {
-  std::string* _s = _internal_mutable_object_name();
-  // @@protoc_insertion_point(field_mutable:vdb.DdlCaptured.object_name)
-  return _s;
-}
-inline const std::string& DdlCaptured::_internal_object_name() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.object_name_.Get();
-}
-inline void DdlCaptured::_internal_set_object_name(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.object_name_.Set(value, GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::_internal_mutable_object_name() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.object_name_.Mutable( GetArenaForAllocation());
-}
-inline std::string* DdlCaptured::release_object_name() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.DdlCaptured.object_name)
-  return _impl_.object_name_.Release();
-}
-inline void DdlCaptured::set_allocated_object_name(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.object_name_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.object_name_.IsDefault()) {
-          _impl_.object_name_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.DdlCaptured.object_name)
-}
-
-// -------------------------------------------------------------------
-
-// Event
-
-// .vdb.EventKind kind = 1;
-inline void Event::clear_kind() {
-  _impl_.kind_ = 0;
-}
-inline ::vdb::EventKind Event::kind() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.kind)
-  return _internal_kind();
-}
-inline void Event::set_kind(::vdb::EventKind value) {
-  _internal_set_kind(value);
-  // @@protoc_insertion_point(field_set:vdb.Event.kind)
-}
-inline ::vdb::EventKind Event::_internal_kind() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return static_cast<::vdb::EventKind>(_impl_.kind_);
-}
-inline void Event::_internal_set_kind(::vdb::EventKind value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.kind_ = value;
-}
-
-// uint64 conn_id = 2;
-inline void Event::clear_conn_id() {
-  _impl_.conn_id_ = ::uint64_t{0u};
-}
-inline ::uint64_t Event::conn_id() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.conn_id)
-  return _internal_conn_id();
-}
-inline void Event::set_conn_id(::uint64_t value) {
-  _internal_set_conn_id(value);
-  // @@protoc_insertion_point(field_set:vdb.Event.conn_id)
-}
-inline ::uint64_t Event::_internal_conn_id() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.conn_id_;
-}
-inline void Event::_internal_set_conn_id(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.conn_id_ = value;
-}
-
-// string account = 3;
-inline void Event::clear_account() {
-  _impl_.account_.ClearToEmpty();
-}
-inline const std::string& Event::account() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.account)
-  return _internal_account();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Event::set_account(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.account_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Event.account)
-}
-inline std::string* Event::mutable_account() {
-  std::string* _s = _internal_mutable_account();
-  // @@protoc_insertion_point(field_mutable:vdb.Event.account)
-  return _s;
-}
-inline const std::string& Event::_internal_account() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.account_.Get();
-}
-inline void Event::_internal_set_account(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.account_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Event::_internal_mutable_account() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.account_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Event::release_account() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Event.account)
-  return _impl_.account_.Release();
-}
-inline void Event::set_allocated_account(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.account_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.account_.IsDefault()) {
-          _impl_.account_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Event.account)
-}
-
-// string host = 4;
-inline void Event::clear_host() {
-  _impl_.host_.ClearToEmpty();
-}
-inline const std::string& Event::host() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.host)
-  return _internal_host();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Event::set_host(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.host_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Event.host)
-}
-inline std::string* Event::mutable_host() {
-  std::string* _s = _internal_mutable_host();
-  // @@protoc_insertion_point(field_mutable:vdb.Event.host)
-  return _s;
-}
-inline const std::string& Event::_internal_host() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.host_.Get();
-}
-inline void Event::_internal_set_host(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.host_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Event::_internal_mutable_host() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.host_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Event::release_host() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Event.host)
-  return _impl_.host_.Release();
-}
-inline void Event::set_allocated_host(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.host_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.host_.IsDefault()) {
-          _impl_.host_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Event.host)
-}
-
-// string digest = 5;
-inline void Event::clear_digest() {
-  _impl_.digest_.ClearToEmpty();
-}
-inline const std::string& Event::digest() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.digest)
-  return _internal_digest();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Event::set_digest(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.digest_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Event.digest)
-}
-inline std::string* Event::mutable_digest() {
-  std::string* _s = _internal_mutable_digest();
-  // @@protoc_insertion_point(field_mutable:vdb.Event.digest)
-  return _s;
-}
-inline const std::string& Event::_internal_digest() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.digest_.Get();
-}
-inline void Event::_internal_set_digest(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.digest_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Event::_internal_mutable_digest() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.digest_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Event::release_digest() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Event.digest)
-  return _impl_.digest_.Release();
-}
-inline void Event::set_allocated_digest(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.digest_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.digest_.IsDefault()) {
-          _impl_.digest_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Event.digest)
-}
-
-// uint64 duration_us = 6;
-inline void Event::clear_duration_us() {
-  _impl_.duration_us_ = ::uint64_t{0u};
-}
-inline ::uint64_t Event::duration_us() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.duration_us)
-  return _internal_duration_us();
-}
-inline void Event::set_duration_us(::uint64_t value) {
-  _internal_set_duration_us(value);
-  // @@protoc_insertion_point(field_set:vdb.Event.duration_us)
-}
-inline ::uint64_t Event::_internal_duration_us() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.duration_us_;
-}
-inline void Event::_internal_set_duration_us(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.duration_us_ = value;
-}
-
-// uint64 rows = 7;
-inline void Event::clear_rows() {
-  _impl_.rows_ = ::uint64_t{0u};
-}
-inline ::uint64_t Event::rows() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.rows)
-  return _internal_rows();
-}
-inline void Event::set_rows(::uint64_t value) {
-  _internal_set_rows(value);
-  // @@protoc_insertion_point(field_set:vdb.Event.rows)
-}
-inline ::uint64_t Event::_internal_rows() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.rows_;
-}
-inline void Event::_internal_set_rows(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.rows_ = value;
-}
-
-// uint32 error_code = 8;
-inline void Event::clear_error_code() {
-  _impl_.error_code_ = 0u;
-}
-inline ::uint32_t Event::error_code() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.error_code)
-  return _internal_error_code();
-}
-inline void Event::set_error_code(::uint32_t value) {
-  _internal_set_error_code(value);
-  // @@protoc_insertion_point(field_set:vdb.Event.error_code)
-}
-inline ::uint32_t Event::_internal_error_code() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.error_code_;
-}
-inline void Event::_internal_set_error_code(::uint32_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.error_code_ = value;
-}
-
-// string query = 9;
-inline void Event::clear_query() {
-  _impl_.query_.ClearToEmpty();
-}
-inline const std::string& Event::query() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.query)
-  return _internal_query();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Event::set_query(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.query_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Event.query)
-}
-inline std::string* Event::mutable_query() {
-  std::string* _s = _internal_mutable_query();
-  // @@protoc_insertion_point(field_mutable:vdb.Event.query)
-  return _s;
-}
-inline const std::string& Event::_internal_query() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.query_.Get();
-}
-inline void Event::_internal_set_query(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.query_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Event::_internal_mutable_query() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.query_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Event::release_query() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Event.query)
-  return _impl_.query_.Release();
-}
-inline void Event::set_allocated_query(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.query_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.query_.IsDefault()) {
-          _impl_.query_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Event.query)
-}
-
-// string database = 10;
-inline void Event::clear_database() {
-  _impl_.database_.ClearToEmpty();
-}
-inline const std::string& Event::database() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.database)
-  return _internal_database();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void Event::set_database(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.database_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.Event.database)
-}
-inline std::string* Event::mutable_database() {
-  std::string* _s = _internal_mutable_database();
-  // @@protoc_insertion_point(field_mutable:vdb.Event.database)
-  return _s;
-}
-inline const std::string& Event::_internal_database() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.database_.Get();
-}
-inline void Event::_internal_set_database(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.database_.Set(value, GetArenaForAllocation());
-}
-inline std::string* Event::_internal_mutable_database() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.database_.Mutable( GetArenaForAllocation());
-}
-inline std::string* Event::release_database() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.Event.database)
-  return _impl_.database_.Release();
-}
-inline void Event::set_allocated_database(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.database_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.database_.IsDefault()) {
-          _impl_.database_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.Event.database)
-}
-
-// uint64 rows_sent = 11;
-inline void Event::clear_rows_sent() {
-  _impl_.rows_sent_ = ::uint64_t{0u};
-}
-inline ::uint64_t Event::rows_sent() const {
-  // @@protoc_insertion_point(field_get:vdb.Event.rows_sent)
-  return _internal_rows_sent();
-}
-inline void Event::set_rows_sent(::uint64_t value) {
-  _internal_set_rows_sent(value);
-  // @@protoc_insertion_point(field_set:vdb.Event.rows_sent)
-}
-inline ::uint64_t Event::_internal_rows_sent() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.rows_sent_;
-}
-inline void Event::_internal_set_rows_sent(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.rows_sent_ = value;
-}
-
-// -------------------------------------------------------------------
-
-// QueryReceived
-
-// uint64 conn_id = 1;
-inline void QueryReceived::clear_conn_id() {
-  _impl_.conn_id_ = ::uint64_t{0u};
-}
-inline ::uint64_t QueryReceived::conn_id() const {
-  // @@protoc_insertion_point(field_get:vdb.QueryReceived.conn_id)
-  return _internal_conn_id();
-}
-inline void QueryReceived::set_conn_id(::uint64_t value) {
-  _internal_set_conn_id(value);
-  // @@protoc_insertion_point(field_set:vdb.QueryReceived.conn_id)
-}
-inline ::uint64_t QueryReceived::_internal_conn_id() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.conn_id_;
-}
-inline void QueryReceived::_internal_set_conn_id(::uint64_t value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.conn_id_ = value;
-}
-
-// string statement = 2;
-inline void QueryReceived::clear_statement() {
-  _impl_.statement_.ClearToEmpty();
-}
-inline const std::string& QueryReceived::statement() const {
-  // @@protoc_insertion_point(field_get:vdb.QueryReceived.statement)
-  return _internal_statement();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void QueryReceived::set_statement(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.QueryReceived.statement)
-}
-inline std::string* QueryReceived::mutable_statement() {
-  std::string* _s = _internal_mutable_statement();
-  // @@protoc_insertion_point(field_mutable:vdb.QueryReceived.statement)
-  return _s;
-}
-inline const std::string& QueryReceived::_internal_statement() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.statement_.Get();
-}
-inline void QueryReceived::_internal_set_statement(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(value, GetArenaForAllocation());
-}
-inline std::string* QueryReceived::_internal_mutable_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.statement_.Mutable( GetArenaForAllocation());
-}
-inline std::string* QueryReceived::release_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.QueryReceived.statement)
-  return _impl_.statement_.Release();
-}
-inline void QueryReceived::set_allocated_statement(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.statement_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.statement_.IsDefault()) {
-          _impl_.statement_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.QueryReceived.statement)
-}
-
-// string database = 3;
-inline void QueryReceived::clear_database() {
-  _impl_.database_.ClearToEmpty();
-}
-inline const std::string& QueryReceived::database() const {
-  // @@protoc_insertion_point(field_get:vdb.QueryReceived.database)
-  return _internal_database();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void QueryReceived::set_database(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.database_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.QueryReceived.database)
-}
-inline std::string* QueryReceived::mutable_database() {
-  std::string* _s = _internal_mutable_database();
-  // @@protoc_insertion_point(field_mutable:vdb.QueryReceived.database)
-  return _s;
-}
-inline const std::string& QueryReceived::_internal_database() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.database_.Get();
-}
-inline void QueryReceived::_internal_set_database(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.database_.Set(value, GetArenaForAllocation());
-}
-inline std::string* QueryReceived::_internal_mutable_database() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.database_.Mutable( GetArenaForAllocation());
-}
-inline std::string* QueryReceived::release_database() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.QueryReceived.database)
-  return _impl_.database_.Release();
-}
-inline void QueryReceived::set_allocated_database(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.database_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.database_.IsDefault()) {
-          _impl_.database_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.QueryReceived.database)
-}
-
-// -------------------------------------------------------------------
-
-// QueryReceivedReply
-
-// string statement = 1;
-inline void QueryReceivedReply::clear_statement() {
-  _impl_.statement_.ClearToEmpty();
-}
-inline const std::string& QueryReceivedReply::statement() const {
-  // @@protoc_insertion_point(field_get:vdb.QueryReceivedReply.statement)
-  return _internal_statement();
-}
-template <typename Arg_, typename... Args_>
-inline PROTOBUF_ALWAYS_INLINE void QueryReceivedReply::set_statement(Arg_&& arg,
-                                                     Args_... args) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(static_cast<Arg_&&>(arg), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:vdb.QueryReceivedReply.statement)
-}
-inline std::string* QueryReceivedReply::mutable_statement() {
-  std::string* _s = _internal_mutable_statement();
-  // @@protoc_insertion_point(field_mutable:vdb.QueryReceivedReply.statement)
-  return _s;
-}
-inline const std::string& QueryReceivedReply::_internal_statement() const {
-  PROTOBUF_TSAN_READ(&_impl_._tsan_detect_race);
-  return _impl_.statement_.Get();
-}
-inline void QueryReceivedReply::_internal_set_statement(const std::string& value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  _impl_.statement_.Set(value, GetArenaForAllocation());
-}
-inline std::string* QueryReceivedReply::_internal_mutable_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  ;
-  return _impl_.statement_.Mutable( GetArenaForAllocation());
-}
-inline std::string* QueryReceivedReply::release_statement() {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  // @@protoc_insertion_point(field_release:vdb.QueryReceivedReply.statement)
-  return _impl_.statement_.Release();
-}
-inline void QueryReceivedReply::set_allocated_statement(std::string* value) {
-  PROTOBUF_TSAN_WRITE(&_impl_._tsan_detect_race);
-  _impl_.statement_.SetAllocated(value, GetArenaForAllocation());
-  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
-        if (_impl_.statement_.IsDefault()) {
-          _impl_.statement_.Set("", GetArenaForAllocation());
-        }
-  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:vdb.QueryReceivedReply.statement)
-}
-
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
 #endif  // __GNUC__
@@ -25295,8 +20725,6 @@ namespace protobuf {
 
 template <>
 struct is_proto_enum<::vdb::Origin> : std::true_type {};
-template <>
-struct is_proto_enum<::vdb::ConnKind> : std::true_type {};
 template <>
 struct is_proto_enum<::vdb::TableKind> : std::true_type {};
 template <>
@@ -25321,10 +20749,6 @@ template <>
 struct is_proto_enum<::vdb::AlterKind> : std::true_type {};
 template <>
 struct is_proto_enum<::vdb::AlterVerdict> : std::true_type {};
-template <>
-struct is_proto_enum<::vdb::AuthResult> : std::true_type {};
-template <>
-struct is_proto_enum<::vdb::EventKind> : std::true_type {};
 
 }  // namespace protobuf
 }  // namespace google

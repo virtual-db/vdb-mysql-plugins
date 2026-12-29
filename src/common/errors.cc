@@ -2,6 +2,8 @@
 #include "common/errors.h"
 
 #include "my_base.h"
+#include "sql/current_thd.h"
+#include "sql/sql_class.h"
 
 int vdb_ha_error(const vdb::Error &e, std::string *msg, unsigned *errkey) {
   *msg = e.message();
@@ -20,6 +22,8 @@ int vdb_ha_error(const vdb::Error &e, std::string *msg, unsigned *errkey) {
     case vdb_proto::E_LOCK_WAIT_TIMEOUT:
       return HA_ERR_LOCK_WAIT_TIMEOUT;
     case vdb_proto::E_DEADLOCK:
+      /* InnoDB rolls the victim's whole transaction back. */
+      current_thd->mark_transaction_to_rollback(true);
       return HA_ERR_LOCK_DEADLOCK;
     case vdb_proto::E_DELTA_FULL:
       return HA_ERR_RECORD_FILE_FULL;

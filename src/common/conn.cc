@@ -19,7 +19,7 @@ void Vdb_conn::close() {
   fd_ = -1;
 }
 
-bool Vdb_conn::connect(vdb::ConnKind kind, uint64_t conn_id, std::string *err) {
+bool Vdb_conn::connect(vdb::daemon::ConnKind kind, uint64_t conn_id, std::string *err) {
   close();
   const char *path = vdb_socket_path ? vdb_socket_path : "/run/vdb/vdb.sock";
   sockaddr_un a{};
@@ -41,12 +41,12 @@ bool Vdb_conn::connect(vdb::ConnKind kind, uint64_t conn_id, std::string *err) {
     return false;
   }
   fd_ = fd;
-  vdb::Hello hello;
+  vdb::daemon::Hello hello;
   hello.set_version(vdb_proto::kVersion);
   hello.set_kind(kind);
   hello.set_build(vdb_build);
   hello.set_conn_id(conn_id);
-  vdb::HelloReply reply;
+  vdb::daemon::HelloReply reply;
   vdb::Error e;
   const int rc = call(vdb_proto::OP_HELLO, hello, &reply, &e);
   if (rc != 0) {

@@ -1,0 +1,142 @@
+// daemon.proto: the Hello, login and event messages of the plug-in protocol
+// between vdb.so and VDB. Row messages are in vdb-mysql-storage's vdb.proto.
+// The package differs from that file's so one program can link both.
+syntax = "proto3";
+
+package vdb.daemon;
+
+option go_package = "github.com/virtual-db/vdb-mysql-daemon/protocol";
+option optimize_for = LITE_RUNTIME;
+
+message Warning {
+  uint32 code = 1;
+  string text = 2;
+}
+
+enum ConnKind {
+  CONN_DATA = 0;
+  CONN_LOGIN = 1;
+  CONN_EVENT = 2;
+  CONN_KILL = 3;
+}
+
+message Hello {
+  uint32 version = 1;
+  ConnKind kind = 2;
+  string build = 3;
+  uint64 conn_id = 4;
+}
+
+message HelloReply {
+  uint32 version = 1;
+  string build = 2;
+  bool query_intercept = 3;
+}
+
+message Error {
+  uint32 code = 1;
+  uint32 index = 2;
+  string constraint = 3;
+  uint64 holder = 4;
+  string message = 5;
+}
+
+// Empty is the body of requests and replies that carry nothing.
+message Empty {
+  repeated Warning warnings = 1;
+}
+
+message AuthBegin {
+  string user = 1;
+  string host = 2;
+  string method = 3; // caching_sha2_password or mysql_native_password
+  bool secure = 4;   // client on TLS or a Unix socket
+  bool tls = 5;      // client on TLS (REQUIRE SSL)
+}
+
+message AuthBeginReply {
+  bytes scramble = 1;
+  string method = 2;
+  bool refused = 3;
+  uint32 code = 4;
+  string message = 5;
+}
+
+message AuthAnswer {
+  bytes answer = 1;
+}
+
+enum AuthResult {
+  AUTH_ACCEPTED = 0;
+  AUTH_REFUSED = 1;
+  AUTH_PASSWORD_NEEDED = 2;
+}
+
+message AuthReply {
+  AuthResult result = 1;
+  string account = 2;
+  bool require_ssl = 3;
+  uint32 code = 4;
+  string message = 5;
+  string user = 6;
+  string host = 7;
+}
+
+message AuthPass {
+  bytes password = 1;
+}
+
+message Rewrite {
+  uint64 conn_id = 1;
+  string statement = 2;
+}
+
+message ByteRange {
+  uint32 start = 1;
+  uint32 end = 2;
+}
+
+message RewriteReply {
+  bool unchanged = 1;
+  repeated ByteRange remove = 2;
+}
+
+message DdlCaptured {
+  uint64 conn_id = 1;
+  string statement = 2;
+  string database = 3;
+  string sql_mode = 4;
+  string definer = 5;
+  uint32 kind = 6; // sql_command_id
+  string object_name = 7;
+}
+
+enum EventKind {
+  EVENT_CONNECT = 0;
+  EVENT_DISCONNECT = 1;
+  EVENT_STATEMENT = 2;
+}
+
+message Event {
+  EventKind kind = 1;
+  uint64 conn_id = 2;
+  string account = 3;
+  string host = 4;
+  string digest = 5;
+  uint64 duration_us = 6;
+  uint64 rows = 7;
+  uint32 error_code = 8;
+  string query = 9;
+  string database = 10;
+  uint64 rows_sent = 11;
+}
+
+message QueryReceived {
+  uint64 conn_id = 1;
+  string statement = 2;
+  string database = 3;
+}
+
+message QueryReceivedReply {
+  string statement = 1;
+}

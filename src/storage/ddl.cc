@@ -79,7 +79,15 @@ void vdb_table_definition(THD *thd, TABLE *t, const dd::Table *dd, vdb::TableDef
   out->set_name(s->table_name.str, s->table_name.length);
   Table_ref tl(t, s->db.str, s->db.length, s->table_name.str, s->table_name.length, s->table_name.str, TL_READ);
   String text;
-  if (!store_create_info(thd, &tl, &text, nullptr, false, true) && text.length() > 0)
+  /* During CREATE TABLE ... SELECT, store_create_info reads its
+     HA_CREATE_INFO argument without checking it for one. This one asks for
+     what none would print, and its handlerton keeps START TRANSACTION off. */
+  static handlerton no_atomic_ddl;
+  HA_CREATE_INFO as_show;
+  as_show.used_fields = ~0ULL;
+  as_show.used_fields &= ~static_cast<uint64_t>(HA_CREATE_USED_AUTOEXTEND_SIZE);
+  as_show.db_type = &no_atomic_ddl;
+  if (!store_create_info(thd, &tl, &text, &as_show, false, true) && text.length() > 0)
     out->set_definition(text.ptr(), text.length());
   my_bitmap_map *old = dbug_tmp_use_all_columns(t, t->read_set);
   const ptrdiff_t defoff = s->default_values - t->record[0];

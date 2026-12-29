@@ -46,7 +46,7 @@ Vdb_conn *vdb_data_conn(THD *thd, std::string *err) {
   Vdb_session *s = vdb_get_session(thd);
   if (!s->conn.is_open()) {
     s->stmt_open = false;
-    if (!s->conn.connect(vdb::CONN_DATA, thd_get_thread_id(thd), err)) return nullptr;
+    if (!s->conn.connect(vdb::daemon::CONN_DATA, thd_get_thread_id(thd), err)) return nullptr;
   }
   return &s->conn;
 }

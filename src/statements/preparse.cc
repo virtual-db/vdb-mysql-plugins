@@ -64,10 +64,10 @@ int vdb_on_preparse(MYSQL_THD thd, const mysql_event_parse *ev) {
   std::string query(ev->query.str, ev->query.length);
   bool intercept = false;
   if (first_keyword(query) == "CREATE") {
-    vdb::Rewrite m;
+    vdb::daemon::Rewrite m;
     m.set_conn_id(thd_get_thread_id(thd));
     m.set_statement(query);
-    vdb::RewriteReply r;
+    vdb::daemon::RewriteReply r;
     vdb::Error e;
     if (vdb_event_call(vdb_proto::OP_REWRITE, m, &r, &e, &intercept) == 0 && !r.unchanged()) {
       std::string out;
@@ -86,11 +86,11 @@ int vdb_on_preparse(MYSQL_THD thd, const mysql_event_parse *ev) {
     intercept = vdb_event_query_intercept();
   }
   if (intercept) {
-    vdb::QueryReceived m;
+    vdb::daemon::QueryReceived m;
     m.set_conn_id(thd_get_thread_id(thd));
     m.set_statement(query);
     if (thd->db().str) m.set_database(thd->db().str, thd->db().length);
-    vdb::QueryReceivedReply r;
+    vdb::daemon::QueryReceivedReply r;
     vdb::Error e;
     const int rc = vdb_event_call(vdb_proto::OP_QUERY_RECEIVED, m, &r, &e, nullptr);
     if (rc == 1) {
